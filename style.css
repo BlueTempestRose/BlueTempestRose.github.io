@@ -225,22 +225,6 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-.hero-art-badge {
-  position: absolute;
-  left: 1.1rem;
-  bottom: 1rem;
-  z-index: 2;
-  font-family: 'Fira Code', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-
-.hero-art-badge b {
-  color: var(--accent-2);
-}
-
 /* Stat strip */
 .stats {
   max-width: 1120px;
@@ -943,25 +927,6 @@ button, input, select, textarea {
   letter-spacing: 0.05em;
 }
 
-.life-extras {
-  margin-top: 1.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px dashed var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.life-extras span {
-  font-family: 'Fira Code', monospace;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.3rem 0.8rem;
-}
-
 /* Deep dive dialog */
 .detail-dialog {
   width: min(880px, calc(100% - 2rem));
@@ -1397,6 +1362,11 @@ body[data-spotlight] [data-hi].spot-on {
   box-shadow: 0 0 0 1px var(--spot, #38bdf8), 0 0 28px color-mix(in srgb, var(--spot, #38bdf8) 45%, transparent);
 }
 
+.spot-word {
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
 .logo-chip[data-hi],
 .brand-mark[data-hi],
 .toolkit span[data-hi] {
@@ -1451,10 +1421,6 @@ body[data-spotlight] [data-hi].spot-on {
   position: relative;
 }
 
-.life-extras span[data-hi] {
-  cursor: pointer;
-}
-
 @media (max-width: 640px) {
   .spotlight-bar {
     width: calc(100% - 2rem);
@@ -1470,7 +1436,6 @@ body[data-spotlight] [data-hi].spot-on {
 .project-card,
 .stat,
 .logo-chip,
-.life-extras,
 .life-caption {
   background: var(--paper);
   border-color: var(--paper-line);
@@ -1509,7 +1474,6 @@ body[data-spotlight] [data-hi].spot-on {
 .stat-num,
 .stat-label,
 .logo-chip span,
-.life-extras span,
 .life-caption h3 {
   color: var(--paper-ink);
 }
@@ -1529,15 +1493,13 @@ body[data-spotlight] [data-hi].spot-on {
 
 .toolkit,
 .card-details,
-.project-bottom,
-.life-extras {
+.project-bottom {
   border-color: var(--paper-line);
 }
 
 .toolkit span,
 .tag,
-.date-badge,
-.life-extras span {
+.date-badge {
   background: #e7f3ff;
   border-color: #9dc9ec;
   color: #0c4a6e;
@@ -1580,12 +1542,6 @@ body[data-spotlight] [data-hi].spot-on {
 
 .project-link {
   color: #0369a1;
-}
-
-.life-extras {
-  border: 1px solid var(--paper-line);
-  border-radius: var(--radius);
-  padding: 1rem 1.2rem;
 }
 
 .life-caption {

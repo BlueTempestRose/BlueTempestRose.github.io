@@ -100,7 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
     rogo: '#a3e635',
     python: '#facc15',
     case: '#f472b6',
-    proffie: '#22d3ee'
+    proffie: '#22d3ee',
+    opencode: '#e879f9'
   };
 
   const spotBar = document.getElementById('spotlightBar');
@@ -133,16 +134,59 @@ document.addEventListener('DOMContentLoaded', () => {
     if (spotBar) spotBar.hidden = false;
   }
 
-  document.querySelectorAll('.logo-chip[data-hi], .brand-mark[data-hi], .toolkit span[data-hi], .tag[data-hi], .life-extras span[data-hi]').forEach(item => {
+  document.querySelectorAll('.logo-chip[data-hi], .brand-mark[data-hi], .toolkit span[data-hi], .tag[data-hi]').forEach(item => {
+    const keys = (item.getAttribute('data-hi') || '').split(' ');
+    if (keys.includes('neutral')) return;
     item.setAttribute('title', 'Highlight this across the site');
     item.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const key = item.getAttribute('data-hi').split(' ')[0];
+      const key = keys[0];
       const label = (item.innerText || item.getAttribute('aria-label') || key).trim();
       setSpotlight(key, label);
     });
   });
 
   if (spotClear) spotClear.addEventListener('click', () => setSpotlight(activeSpot, null));
+
+  // Email fallback: copy the address with a synchronous path first, so the button always responds.
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'lukecha210@gmail.com';
+      const originalLabel = copyEmailBtn.textContent;
+      const flash = (label) => {
+        copyEmailBtn.textContent = label;
+        window.setTimeout(() => {
+          copyEmailBtn.textContent = originalLabel;
+        }, 2200);
+      };
+
+      let copied = false;
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        helper.style.top = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        copied = document.execCommand('copy');
+        helper.remove();
+      } catch (err) {
+        copied = false;
+      }
+
+      if (copied) {
+        flash('Email copied');
+      } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email)
+          .then(() => flash('Email copied'))
+          .catch(() => flash('Copy: ' + email));
+      } else {
+        flash('Copy: ' + email);
+      }
+    });
+  }
 });

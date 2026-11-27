@@ -42,7 +42,8 @@
           Investment banking intern in Bank of America's Financial Institutions Group, with a return offer, and someone who likes finding the bottleneck. I build tools, models, and systems that make the next thing easier.
         </p>
         <div class="hero-actions">
-          <a href="mailto:lukecha210@gmail.com" class="btn btn-primary">Email me</a>
+          <a href="mailto:lukecha210@gmail.com?subject=Portfolio%20site&amp;body=Hi%20Luke%2C%0A%0A" class="btn btn-primary">Email me</a>
+          <button id="copyEmailBtn" class="btn btn-secondary" type="button" data-email="lukecha210@gmail.com">Copy email</button>
           <a href="https://www.linkedin.com/in/luke-cha" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &#8599;</a>
           <a href="#projects" class="btn btn-secondary">See the work &#8595;</a>
         </div>
@@ -50,7 +51,6 @@
 
       <div class="hero-art">
         <img class="headshot-img" src="assets/headshot.jpg" alt="Headshot of Luke Cha" />
-        <div class="hero-art-badge">Built to remove the <b>bottleneck</b></div>
       </div>
     </div>
   </header>
@@ -88,6 +88,7 @@
       <div class="logo-chip" data-hi="python"><img src="assets/logo-python.svg" alt=""><span>Python</span></div>
       <div class="logo-chip" data-hi="case"><img src="assets/logo-case.svg" alt=""><span>Valuation</span></div>
       <div class="logo-chip" data-hi="proffie"><img src="assets/logo-proffie.svg" alt=""><span>Proffie / NeoPixel</span></div>
+      <div class="logo-chip" data-hi="opencode"><img src="assets/logo-opencode.svg" alt=""><span>OpenCode</span></div>
     </div>
   </div>
 
@@ -100,10 +101,10 @@
         I'm Luke. I study finance and MIS at Binghamton, graduating May 2027 with a 4.00. Last summer I was a FIG investment banking intern at Bank of America and got the return offer.
       </p>
       <p>
-        The thing I actually like doing is finding the step everyone hates, writing down why it's broken, and building something that removes it. At BofA that was a Rogo AI workflow that ran unattended in 30 to 60 minute cycles. At school it was a 300 member real estate society and a 30 analyst venture fund.
+        <span data-hi="neutral">The thing I actually like doing is finding the step everyone hates, writing down why it's broken, and building something that removes it. </span><span class="spot-word" data-hi="rogo">At BofA that was a Rogo AI workflow that ran unattended in 30 to 60 minute cycles.</span><span data-hi="neutral"> At school it was a </span><span class="spot-word" data-hi="bres">300 member real estate society</span><span data-hi="neutral"> and a 30 analyst venture fund.</span>
       </p>
       <p>
-        Outside a spreadsheet: snowboarding, badminton, road biking, 3D printing, poker, and trumpet. Eleven years of trumpet, which is longer than I can say for most of my side projects. I also keep a reading shelf and tinker with Proffie saber configs.
+        <span data-hi="neutral">Outside a spreadsheet: snowboarding, badminton, road biking, 3D printing, poker, and trumpet. Eleven years of trumpet, which is longer than I can say for most of my side projects. I also keep a reading shelf and </span><span class="spot-word" data-hi="proffie">tinker with Proffie saber configs</span><span data-hi="neutral">.</span>
       </p>
       <div class="toolkit" aria-label="Toolkit">
         <span>Excel</span><span data-hi="python">Python</span><span data-hi="rogo">Rogo AI</span><span>Tableau</span><span>FactSet</span><span>Bloomberg</span><span>Capital IQ</span><span>PitchBook</span><span>PowerPoint</span><span>Portuguese</span><span>Spanish</span>
@@ -210,8 +211,8 @@
 
         <div class="timeline-card">
           <div class="card-header">
-            <div class="card-identity" data-hi="bres binghamton">
-              <img class="brand-mark" src="assets/logo-bres.svg" alt="" data-hi="bres binghamton">
+            <div class="card-identity" data-hi="binghamton">
+              <img class="brand-mark" src="assets/logo-bres.svg" alt="" data-hi="binghamton">
               <div>
                 <h3 class="role-title">Binghamton Real Estate Society</h3>
                 <p class="org-sub">President, Executive Board</p>
@@ -300,6 +301,23 @@
 
     <div class="projects-grid" id="projectsGrid">
 
+      <div class="project-card" data-tags="tools" data-hi="opencode">
+        <div class="project-top">
+          <div class="project-header">
+            <h3 class="project-title">Luke Cha Portfolio Site</h3>
+            <span class="project-category">Site / Tools</span>
+          </div>
+          <p class="project-desc">
+            A static site built with HTML, CSS, and JavaScript. No build step, no framework, no server. It includes a timed shooter with weapon upgrades, a clickable highlight system, deep dives behind every card, and real project links only.
+          </p>
+        </div>
+        <div class="project-bottom">
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">OpenCode</span></div>
+          <span class="project-link no-link">Static site</span>
+        </div>
+        <div class="card-actions"><button class="detail-btn" data-detail="portfolio">View details <span>&#8594;</span></button></div>
+      </div>
+
       <div class="project-card" data-tags="modeling" data-hi="case">
         <div class="project-top">
           <div class="project-header">
@@ -317,24 +335,24 @@
         <div class="card-actions"><button class="detail-btn" data-detail="case59">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-tags="ai tools" data-hi="rogo bofa">
+      <div class="project-card" data-tags="ai tools">
         <div class="project-top">
           <div class="project-header">
-            <h3 class="project-title">Rogo AI Workflow</h3>
-            <span class="project-category">AI / Tools</span>
+            <h3 class="project-title" data-hi="neutral">Rogo AI Workflow</h3>
+            <span class="project-category" data-hi="neutral">AI / Tools</span>
           </div>
           <p class="project-desc">
-            An unattended workflow that ran in 30 to 60 minute cycles and fed a live screening dashboard for Bank of America's Financial Institutions team. The product team asked for my input on their roadmap.
+            <span class="spot-word" data-hi="rogo">An unattended workflow that ran in 30 to 60 minute cycles</span><span data-hi="neutral"> and fed a live screening dashboard for Bank of America's Financial Institutions team. The product team asked for my input on their roadmap.</span>
           </p>
         </div>
         <div class="project-bottom">
-          <div class="project-tags"><span class="tag" data-hi="rogo">Rogo AI</span><span class="tag">Automation</span></div>
+          <div class="project-tags"><span class="tag" data-hi="rogo">Rogo AI</span><span class="tag" data-hi="neutral">Automation</span></div>
           <span class="project-link no-link">Internal tool</span>
         </div>
         <div class="card-actions"><button class="detail-btn" data-detail="rogo">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-tags="tools">
+      <div class="project-card" data-tags="tools" data-hi="neutral">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Career Command Center</h3>
@@ -351,7 +369,7 @@
         <div class="card-actions"><button class="detail-btn" data-detail="career">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-tags="campus" data-hi="bres binghamton">
+      <div class="project-card" data-tags="campus" data-hi="binghamton">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">300 Member Operating System</h3>
@@ -392,11 +410,11 @@
   <section id="lab" class="section-container">
     <p class="section-kicker">05 / The lab</p>
     <h2 class="section-heading">Side Projects &amp; Experiments</h2>
-    <p class="detail-lede" style="margin-bottom:2rem">The small things I built because I wanted them to exist. Every one has a full breakdown.</p>
+    <p class="detail-lede" style="margin-bottom:2rem">Some small projects I worked on / contributed toward. Every one has a full breakdown.</p>
 
     <div class="projects-grid">
 
-      <div class="project-card">
+      <div class="project-card" data-hi="neutral">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Luke's Reading Shelf</h3>
@@ -413,7 +431,7 @@
         <div class="card-actions"><button class="detail-btn" data-detail="reading">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-hi="python">
+      <div class="project-card" data-hi="python binghamton">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Gapminder Dash App</h3>
@@ -430,7 +448,7 @@
         <div class="card-actions"><button class="detail-btn" data-detail="dash">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-hi="python">
+      <div class="project-card" data-hi="python binghamton">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Superstore Analytics Notebook</h3>
@@ -447,7 +465,7 @@
         <div class="card-actions"><button class="detail-btn" data-detail="superstore">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-hi="proffie">
+      <div class="project-card" data-hi="binghamton">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Proffie Saber Configs</h3>
@@ -464,7 +482,7 @@
         <div class="card-actions"><button class="detail-btn" data-detail="saber">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card" data-hi="python">
+      <div class="project-card" data-hi="python binghamton">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Sushi House AYCE</h3>
@@ -481,7 +499,7 @@
         <div class="card-actions"><button class="detail-btn" data-detail="sushi">View details <span>&#8594;</span></button></div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-hi="neutral">
         <div class="project-top">
           <div class="project-header">
             <h3 class="project-title">Remote Work Health Dashboards</h3>
@@ -504,31 +522,31 @@
   <!-- 7. Life -->
   <section id="life" class="section-container section-alt">
     <p class="section-kicker">06 / Off the clock</p>
-    <h2 class="section-heading">Life Outside the Spreadsheet</h2>
+    <h2 class="section-heading">Life Outside of Work</h2>
 
     <div class="life-grid">
-      <div class="life-card">
+      <div class="life-card" data-hi="neutral">
         <img src="assets/life-snowboard.svg" alt="Illustration of a snowboarder carving down a mountain at blue hour" />
         <div class="life-caption">
           <h3>Snowboarding</h3>
           <p>BLUE HOUR / SOMEWHERE COLD</p>
         </div>
       </div>
-      <div class="life-card">
+      <div class="life-card" data-hi="neutral">
         <img src="assets/life-bike.svg" alt="Illustration of a cyclist on a winding coastal road at sunrise" />
         <div class="life-caption">
           <h3>Road biking</h3>
           <p>EARLY MILES / EMPTY ROADS</p>
         </div>
       </div>
-      <div class="life-card">
+      <div class="life-card" data-hi="neutral">
         <img src="assets/life-3d.svg" alt="Illustration of colorful 3D printed parts and CAD prototypes on a desk" />
         <div class="life-caption">
           <h3>3D printing and CAD</h3>
           <p>CAD TO ACTUAL OBJECT</p>
         </div>
       </div>
-      <div class="life-card" data-hi="proffie">
+      <div class="life-card" data-hi="neutral">
         <img src="assets/life-saber.svg" alt="Illustration of a custom lightsaber with a glowing blue blade" />
         <div class="life-caption">
           <h3>Custom sabers</h3>
@@ -537,24 +555,11 @@
       </div>
     </div>
 
-    <div class="life-extras">
-      <span data-hi="binghamton">Badminton</span>
-      <span data-hi="binghamton">Jiu Jitsu</span>
-      <span>Poker</span>
-      <span>Trumpet, 11 years</span>
-      <span>Card games</span>
-      <span>Anime</span>
-      <span>DECA</span>
-      <span>Robotics</span>
-      <span>Science Olympiad</span>
-      <span>American Cancer Society</span>
-      <span data-hi="binghamton">Management Consulting Group</span>
-    </div>
   </section>
 
   <!-- Footer -->
   <footer id="contact">
-    <a class="footer-cta" href="mailto:lukecha210@gmail.com">Let's build something &#8594;</a>
+    <a class="footer-cta" href="mailto:lukecha210@gmail.com?subject=Portfolio%20site&amp;body=Hi%20Luke%2C%0A%0A">Let's build something &#8594;</a>
     <div>
       <a href="https://www.linkedin.com/in/luke-cha" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &#8599;</a>
     </div>
@@ -1130,6 +1135,52 @@
     <div class="detail-block">
       <h3>Stack</h3>
       <div class="detail-chips"><span>Tableau Desktop</span><span>.twbx</span><span>Hyper extracts</span><span>Calculated fields</span><span>MIS480C</span></div>
+    </div>
+  </template>
+
+  <template id="detail-portfolio">
+    <p class="detail-kicker">Project / Static site / Tools</p>
+    <h2 class="detail-title">Luke Cha Portfolio Site</h2>
+    <p class="detail-sub">HTML, CSS, JavaScript &middot; no build step &middot; built with OpenCode</p>
+    <p class="detail-lede">This site is the most recent thing I spent real time on. I wanted one place that showed the work, let a recruiter jump straight into the real artifacts, and still felt like something you could play with for a minute before reading anything.</p>
+
+    <div class="detail-metrics">
+      <div class="detail-metric"><strong>17</strong><span>Deep dives</span></div>
+      <div class="detail-metric"><strong>0</strong><span>Build steps</span></div>
+      <div class="detail-metric"><strong>10</strong><span>Spotlight keys</span></div>
+      <div class="detail-metric"><strong>36</strong><span>Targets to unlock</span></div>
+    </div>
+
+    <div class="detail-note"><b>How it was made:</b> I wrote and revised the site directly in HTML, CSS, and plain JavaScript with OpenCode as my coding assistant. I prompted, reviewed, tested, and fixed each piece in loops. There is no framework, no package install, no bundler, and no server. Every file in this folder is what gets published.</div>
+
+    <div class="detail-block" style="margin-top:1.5rem">
+      <h3>1. The page itself</h3>
+      <p>The layout is a set of paper colored sections: hero, stats, logo wall, About, Education, Experience, Projects, Lab, and Life. Each experience and project card has a short version on the card and a full breakdown behind a View details button. The deep dives open in one dialog that reads from matching templates on the page, so the same modal works for all 17 cards.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>2. Click to highlight</h3>
+      <p>The logo wall is a legend for the whole site. Click Bank of America, Binghamton, a fund, Rogo AI, Python, valuation, Proffie, or OpenCode and every matching line lights up in that key's color while the rest dims. I kept the matches narrow on purpose: a spotlight only hits the words and cards that actually belong to it, and irrelevant copy stays dim instead of picking up a stray highlight.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>3. The intro game</h3>
+      <p>The intro is a 60 second shooter with three targets on screen. Land 36 hits and the site opens. Your weapon changes at 6, 11, 19, and 24 hits, and the tip under the objective only shows the tip for the gun you are holding. Hit the single golden target in the first half to charge one deployable rapid fire ultimate, then fire it when the round gets busy. The progress bar was made wide enough to read at a glance and counts hits out of 36.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>4. Sparks and performance</h3>
+      <p>Hit sparks are short solid streaks with white hot heads drawn on one canvas at CSS pixel resolution. They are individual strokes, not gradient blobs, and the particle count is capped so the shooter stays smooth. The starfield pauses behind the intro, lasers are capped, and target movement uses transforms instead of layout writes.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>5. Honest links</h3>
+      <p>The only outbound project button goes to the live Sushi House AYCE dashboard. The Reading Shelf opens a local copy of the tool. Anything internal, local only, or still running on a private system has no button, just the full breakdown. No fake links, no invented GitHub URL, and no private contact details.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>Stack</h3>
+      <div class="detail-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span><span>OpenCode</span><span>GitHub Pages</span></div>
     </div>
   </template>
 </body>
