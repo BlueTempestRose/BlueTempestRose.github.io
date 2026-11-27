@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060b17"/>
+      <stop offset="0.6" stop-color="#0d1730"/>
+      <stop offset="1" stop-color="#151229"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#060b17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hilt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="0.45" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <rect width="900" height="600" fill="url(#glow)"/>
+
+  <g stroke="#8fc7ff" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 120H900M0 240H900M0 360H900M0 480H900"/>
+    <path d="M180 0V600M360 0V600M540 0V600M720 0V600"/>
+  </g>
+
+  <g transform="translate(450 300) rotate(28)">
+    <path d="M-8 -30 H8 V-262 H-8 Z" fill="#38bdf8" opacity="0.35" filter="url(#blur)"/>
+    <path d="M-5 -30 H5 V-258 H-5 Z" fill="url(#blade)"/>
+    <path d="M0 -258 V-30" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.5"/>
+    <circle cx="0" cy="-258" r="11" fill="#7dd3fc" opacity="0.35" filter="url(#blur)"/>
+    <circle cx="0" cy="-258" r="3" fill="#e0f2fe"/>
+
+    <rect x="-16" y="-34" width="32" height="16" rx="3" fill="#94a3b8"/>
+    <rect x="-19" y="-20" width="38" height="76" rx="6" fill="url(#hilt)"/>
+    <rect x="-23" y="-12" width="6" height="38" rx="2" fill="#e2e8f0" opacity="0.7"/>
+    <rect x="17" y="-12" width="6" height="38" rx="2" fill="#64748b" opacity="0.8"/>
+    <g fill="#334155">
+      <rect x="-16" y="-6" width="32" height="3" rx="1.5"/>
+      <rect x="-16" y="2" width="32" height="3" rx="1.5"/>
+      <rect x="-16" y="10" width="32" height="3" rx="1.5"/>
+      <rect x="-16" y="18" width="32" height="3" rx="1.5"/>
+      <rect x="-16" y="26" width="32" height="3" rx="1.5"/>
+      <rect x="-16" y="34" width="32" height="3" rx="1.5"/>
+      <rect x="-16" y="42" width="32" height="3" rx="1.5"/>
+    </g>
+    <circle cx="9" cy="16" r="4" fill="#38bdf8"/>
+    <circle cx="9" cy="30" r="3" fill="#f6b95f"/>
+    <rect x="-14" y="56" width="28" height="18" rx="5" fill="#475569"/>
+    <path d="M-14 70 H14" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+
+  <g font-family="monospace" font-size="16" fill="#8fc7ff" opacity="0.3">
+    <text x="44" y="556">PROFFIEBOARD V2 / NEOPIXEL / CUSTOM PRESETS</text>
+  </g>
+</svg>

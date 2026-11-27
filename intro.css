@@ -1,0 +1,639 @@
+/* Lock scrolling until the game is cleared */
+body.intro-active {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #060b17;
+  background-image:
+    radial-gradient(circle at 74% 24%, rgba(56, 189, 248, 0.11), transparent 42%),
+    radial-gradient(circle at 18% 80%, rgba(167, 139, 250, 0.10), transparent 44%),
+    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+  z-index: 9999;
+  cursor: none;
+  user-select: none;
+  overflow: hidden;
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+}
+
+.intro-overlay.unlocked {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Custom crosshair */
+.crosshair {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  /* Position lives in a composited transform, so pointer moves never trigger layout. */
+  transform: translate3d(var(--cx, 50vw), var(--cy, 50vh), 0) translate(-50%, -50%);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 10005;
+}
+
+.crosshair.firing .crosshair-ring {
+  transform: scale(1.35);
+}
+
+.crosshair-ring {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  position: relative;
+  transition: transform 0.09s ease-out;
+}
+
+.crosshair-ring::before,
+.crosshair-ring::after {
+  content: '';
+  position: absolute;
+  background-color: #38bdf8;
+}
+
+.crosshair-ring::before {
+  top: -9px;
+  bottom: -9px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.crosshair-ring::after {
+  left: -9px;
+  right: -9px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.crosshair-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background-color: #f43f5e;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* HUD */
+.intro-topbar {
+  position: relative;
+  z-index: 10003;
+  width: 100%;
+}
+
+.intro-hud {
+  position: relative;
+  z-index: 10003;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 2.25rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(6, 11, 23, 0.72);
+}
+
+.hud-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: #a9bad2;
+}
+
+.hud-label {
+  color: #f43f5e;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hud-group strong {
+  color: #38bdf8;
+  font-weight: 700;
+  margin-left: 0.3rem;
+}
+
+.hud-group #hudTime.urgent {
+  color: #f43f5e;
+}
+
+.skip-btn {
+  background: rgba(17, 28, 48, 0.9);
+  border: 1px solid rgba(185, 229, 255, 0.3);
+  color: #a9bad2;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease-in-out;
+}
+
+.skip-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.ultimate-btn {
+  background: rgba(17, 28, 48, 0.9);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #8b7a53;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: not-allowed;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ultimate-btn:disabled {
+  opacity: 0.75;
+}
+
+.ultimate-btn.ready {
+  background: linear-gradient(90deg, #fde68a, #fbbf24, #f59e0b);
+  border-color: #fde68a;
+  color: #1b1204;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
+  cursor: pointer;
+  animation: ultPulse 1.1s ease-in-out infinite;
+}
+
+.ultimate-btn.ready:disabled,
+.ultimate-btn.active:disabled {
+  opacity: 1;
+}
+
+.ultimate-btn.active {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: #fbbf24;
+  color: #fff7d6;
+  cursor: default;
+}
+
+@keyframes ultPulse {
+  50% { box-shadow: 0 0 26px rgba(251, 191, 36, 0.78); transform: translateY(-1px); }
+}
+
+/* Progress bar */
+.intro-progress {
+  position: relative;
+  height: 20px;
+  background: rgba(7, 15, 29, 0.95);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #a78bfa, #f6b95f);
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.28);
+  transition: width 0.25s ease;
+}
+
+.intro-progress strong {
+  position: relative;
+  z-index: 1;
+  display: block;
+  line-height: 20px;
+  text-align: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #eaf6ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* Center title */
+.intro-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 10000;
+  width: 92%;
+}
+
+.intro-tag {
+  font-family: 'Fira Code', monospace;
+  color: #38bdf8;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+
+.intro-title {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(248, 250, 252, 0.13);
+  margin-bottom: 0.7rem;
+  transition: color 0.3s ease;
+}
+
+.intro-title.granted {
+  color: #7dd3fc;
+  text-shadow: 0 0 32px rgba(56, 189, 248, 0.5);
+}
+
+.intro-sub {
+  font-family: 'Fira Code', monospace;
+  color: #cbe4ff;
+  font-size: 0.9rem;
+}
+
+.intro-tip {
+  margin-top: 0.4rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  color: var(--tip, #f6b95f);
+  opacity: 0.95;
+  transition: color 0.25s ease;
+}
+
+/* Brief flash when a new weapon hands you a new tip */
+.intro-tip.flash {
+  animation: tipFlash 0.65s ease-out;
+}
+
+@keyframes tipFlash {
+  0% { text-shadow: 0 0 18px var(--tip, #f6b95f); transform: scale(1.07); }
+  100% { text-shadow: none; transform: scale(1); }
+}
+
+/* Moving targets */
+.target-arena {
+  position: absolute;
+  inset: 0;
+  z-index: 10001;
+}
+
+.shooting-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size, 78px);
+  height: var(--size, 78px);
+  /* Movement is a transform write only. No left/top writes, so no layout per frame. */
+  transform: translate3d(var(--tx, 50vw), var(--ty, 50vh), 0) translate(-50%, -50%) scale(var(--scale, 1));
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.22s ease;
+}
+
+.shooting-target:hover {
+  --scale: 1.08;
+}
+
+.shooting-target.destroyed {
+  --scale: 1.6;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.target-outer {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #f43f5e;
+  background: rgba(244, 63, 94, 0.16);
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: targetSpin 2.2s linear infinite;
+}
+
+.target-inner {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  border: 2px dashed #38bdf8;
+  background: #111c30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(8px, calc(var(--size, 78px) * 0.16), 13px);
+  font-weight: 700;
+  color: #f8fafc;
+  animation: targetSpinReverse 2.2s linear infinite;
+}
+
+@keyframes targetSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes targetSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* One golden target appears in the first half and charges the ultimate. */
+.shooting-target.golden-target {
+  z-index: 2;
+}
+
+.shooting-target.golden-target .target-outer {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.2);
+  box-shadow: 0 0 26px rgba(251, 191, 36, 0.62);
+}
+
+.shooting-target.golden-target .target-inner {
+  border-color: #fde68a;
+  background: #2b2109;
+  color: #fff7d6;
+  box-shadow: inset 0 0 12px rgba(251, 191, 36, 0.35);
+}
+
+.shooting-target.golden-target::after {
+  content: '★';
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  font-size: 14px;
+  color: #fde68a;
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+}
+
+/* One canvas handles all hit fireworks, so bursts add no DOM nodes. */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10006;
+}
+
+/* Effects */
+.shot-spark {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10004;
+  animation: sparkExpand 0.35s ease-out forwards;
+}
+
+@keyframes sparkExpand {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+}
+
+.hit-popup {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  color: #38bdf8;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 10006;
+  white-space: nowrap;
+  animation: floatUpFade 0.6s ease-out forwards;
+}
+
+.hit-popup.miss {
+  color: #f43f5e;
+}
+
+@keyframes floatUpFade {
+  0% { transform: translate(-50%, -50%); opacity: 1; }
+  100% { transform: translate(-50%, -150%); opacity: 0; }
+}
+
+/* Timeout panel */
+.intro-fail {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10007;
+  text-align: center;
+  background: rgba(9, 16, 31, 0.94);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.intro-fail.show {
+  display: block;
+}
+
+.fail-title {
+  font-family: 'Fira Code', monospace;
+  color: #f43f5e;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+}
+
+.fail-sub {
+  color: #dbe6f5;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.fail-sub b {
+  color: #38bdf8;
+}
+
+.intro-fail button {
+  cursor: pointer;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .intro-overlay { cursor: auto; }
+  .crosshair { display: none; }
+}
+
+@media (max-width: 768px) {
+  .intro-hud {
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hud-left {
+    gap: 0.6rem 1rem;
+    font-size: 0.72rem;
+  }
+
+  .hud-actions {
+    align-self: flex-start;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ultimate-btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.68rem;
+  }
+
+  .intro-progress {
+    height: 22px;
+  }
+
+  .intro-progress strong {
+    line-height: 22px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .intro-title {
+    font-size: clamp(2.1rem, 11vw, 3.2rem);
+  }
+
+  .intro-sub {
+    font-size: 0.8rem;
+  }
+
+  .intro-tip {
+    font-size: 0.68rem;
+  }
+
+  .intro-fail {
+    padding: 1.6rem 2rem;
+    width: min(90vw, 360px);
+  }
+
+  .hud-group:nth-last-child(1) {
+    display: none;
+  }
+}
+
+/* Lasers and weapon feedback */
+.laser-bolt {
+  position: fixed;
+  height: var(--thick, 3px);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), var(--laser));
+  box-shadow: 0 0 12px var(--laser);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 10004;
+  animation: laserFade 0.19s linear forwards;
+}
+
+@keyframes laserFade {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.muzzle-flash {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--laser) 35%, transparent 72%);
+  pointer-events: none;
+  z-index: 10005;
+  animation: flashOut 0.18s ease-out forwards;
+}
+
+@keyframes flashOut {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+}
+
+.shot-spark {
+  border-color: var(--spark, #38bdf8);
+  box-shadow: 0 0 14px var(--spark, #38bdf8);
+}
+
+.weapon-toast,
+.ult-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  transform: translateX(-50%);
+  z-index: 10008;
+  text-align: center;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--toast);
+  border-radius: 10px;
+  background: rgba(6, 11, 23, 0.9);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--toast) 45%, transparent);
+  pointer-events: none;
+  animation: toastIn 1.5s ease forwards;
+}
+
+.ult-toast {
+  bottom: 22%;
+}
+
+.weapon-toast b,
+.ult-toast b {
+  display: block;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--toast);
+}
+
+.weapon-toast span,
+.ult-toast span {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  color: #f8fafc;
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  12% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Clicks pass through targets to the gun */
+.shooting-target {
+  pointer-events: none;
+}

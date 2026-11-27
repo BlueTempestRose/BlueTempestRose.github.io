@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke's Reading Shelf</title>
+<style>
+  :root {
+    --ink: #23231f;
+    --muted: #6b6a61;
+    --paper: #f6f2e9;
+    --card: #fffdf7;
+    --line: #ded7c6;
+    --green: #2f6b4f;
+    --green-soft: #e4efe7;
+    --amber: #a86b28;
+    --amber-soft: #f6ead6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 20px 60px;
+    background: var(--paper); color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header { padding: 44px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+  h1 { font: 600 34px/1.2 Georgia, serif; margin: 0 0 8px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); max-width: 700px; margin: 0; }
+  .taste { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .taste span { background: var(--green-soft); color: var(--green); border-radius: 20px; padding: 4px 12px; font-size: 13px; }
+  .now {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+    border-radius: 10px; padding: 22px 24px; margin-bottom: 30px;
+  }
+  .now .label { color: var(--amber); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .now h2 { margin: 6px 0 4px; font: 600 24px Georgia, serif; }
+  .now .by { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  .quote { font-style: italic; color: var(--ink); margin: 12px 0 0; }
+  h3 { font: 600 20px Georgia, serif; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .book {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; display: flex; flex-direction: column;
+  }
+  .book h4 { font: 600 17px Georgia, serif; margin: 0 0 2px; }
+  .author { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .why { font-size: 14px; margin: 0 0 14px; flex: 1; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+           padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; align-self: flex-start; }
+  .b-want { background: #eeeae0; color: #666155; }
+  .b-reading { background: var(--amber-soft); color: var(--amber); }
+  .b-done { background: var(--green-soft); color: var(--green); }
+  .b-dnf { background: #efe3e3; color: #8a4a4a; }
+  .bar { height: 7px; background: #ebe6da; border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
+  .fill { height: 100%; background: var(--green); width: 0; transition: width .2s; }
+  .pct { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--green); margin: 0 0 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a, button {
+    font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-decoration: none; color: var(--ink); background: #fff;
+    border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; cursor: pointer;
+  }
+  .links a:hover, button:hover { border-color: var(--green); color: var(--green); }
+  .links a.primary { background: var(--green); color: white; border-color: var(--green); }
+  .links a.primary:hover { background: #265a42; color: white; }
+  .dnf { margin-left: auto; }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer button { margin-top: 12px; }
+  .note { background: var(--amber-soft); border-radius: 6px; padding: 12px 14px; margin: 20px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Luke's Reading Shelf</h1>
+  <p class="sub">One place for the books, the places to read them, and how far you've got. Progress saves in this browser automatically. The durable record stays in <code>data/reading.md</code> — tell your agent in chat and it gets written there too.</p>
+  <div class="taste"><span>found family</span><span>deadpan comedy</span><span>quiet magic</span><span>cozy food</span><span>gentle grief</span><span>no scheming rom-coms</span></div>
+</header>
+
+<div class="now">
+  <div class="label">Currently reading · started 2026-11-24</div>
+  <h2>The Chibineko Kitchen</h2>
+  <p class="by">Yuta Takahashi · US title: <em>The Curious Kitten at the Chibineko Kitchen</em> · 192 pages</p>
+  <div class="bar"><div class="fill" id="now-fill"></div></div>
+  <div class="pct" id="now-pct"></div>
+  <p class="quote">"Went into the library, read seven pages, felt at ease / entertained / felt something." Don't rush it.</p>
+</div>
+
+<div class="note"><strong>How to read these legally for free:</strong> get a library card (Binghamton ID or a local NY public library card), then use <strong>Libby</strong> — most of these are available as ebooks/audiobooks with no wait or a short queue. The "Open Library" link is a second free option. "Bookshop" is for buying a physical copy.</div>
+
+<h3>The shelf</h3>
+<div class="grid" id="shelf"></div>
+
+<footer>
+  <p>Progress is stored locally in this browser only. Nothing is uploaded, nothing is sent anywhere. No book text is hosted here — every link goes to a legitimate source.</p>
+  <button id="copy">Copy progress summary for your agent</button>
+  <p id="copied" style="display:none;color:var(--green)">Copied — paste it into chat and I'll update data/reading.md.</p>
+</footer>
+</div>
+
+<script>
+const books = [
+  {
+    id: "chibineko",
+    title: "The Chibineko Kitchen",
+    author: "Yuta Takahashi · trans. Cat Anderson",
+    why: "A grieving woman, a seaside restaurant, a cat, and one last steaming meal with her brother. The one that started all this.",
+    q: "The Curious Kitten at the Chibineko Kitchen",
+    progress: 4, status: "reading"
+  },
+  {
+    id: "calico",
+    title: "The Calico Cat at the Chibineko Kitchen",
+    author: "Yuta Takahashi",
+    why: "Book 2. Kotoko now works at the restaurant alongside Kai and the kitten. Same cozy lane, more of it.",
+    q: "The Calico Cat at the Chibineko Kitchen",
+    progress: 0, status: "want"
+  },
+  {
+    id: "coffee",
+    title: "Before the Coffee Gets Cold",
+    author: "Toshikazu Kawaguchi",
+    why: "The book this series is always compared to. A Tokyo café where the coffee lets you go back — but only until it cools.",
+    q: "Before the Coffee Gets Cold Toshikazu Kawaguchi",
+    progress: 0, status: "want"
+  },
+  {
+    id: "library",
+    title: "What You Are Looking For Is in the Library",
+    author: "Michiko Aoyama",
+    why: "Five people, one librarian, and exactly the right book at the right time. You went to a library and found something — this is that feeling as a whole novel.",
+    q: "What You Are Looking For Is in the Library Michiko Aoyama",
+    progress: 0, status: "want"
+  },
+  {
+    id: "kamogawa",
+    title: "The Kamogawa Food Detectives",
+    author: "Hisashi Kashiwai",
+    why: "A father-and-daughter team recreate the dish a customer remembers, and solve what was lost with it. Food, memory, gentle mystery.",
+    q: "The Kamogawa Food Detectives Hisashi Kashiwai",
+    progress: 0, status: "want"
+  },
+  {
+    id: "travelling-cat",
+    title: "The Travelling Cat Chronicles",
+    author: "Hiro Arikawa",
+    why: "A cat and his owner visit old friends. Quiet, warm, and it will hurt a little. The cats-and-grief side of your shelf.",
+    q: "The Travelling Cat Chronicles Hiro Arikawa",
+    progress: 0, status: "want"
+  }
+];
+
+const KEY = "lukereadingshelf-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+
+function get(b) { return state[b.id] || { progress: b.progress, status: b.status }; }
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function statusLabel(s) {
+  return { want: "Want to read", reading: "Reading", done: "Finished", dnf: "Did not finish" }[s] || s;
+}
+function statusClass(s) {
+  return { want: "b-want", reading: "b-reading", done: "b-done", dnf: "b-dnf" }[s] || "b-want";
+}
+
+function enc(s) { return encodeURIComponent(s); }
+
+function render() {
+  const shelf = document.getElementById("shelf");
+  shelf.innerHTML = books.map(b => {
+    const st = get(b);
+    const links = [
+      ['a', 'primary', 'Libby (free)', 'https://libbyapp.com/'],
+      ['a', '', 'Open Library', 'https://openlibrary.org/search?q=' + enc(b.q)],
+      ['a', '', 'Bookshop', 'https://bookshop.org/search?keywords=' + enc(b.q)],
+      ['a', '', 'Google Books', 'https://www.google.com/search?tbm=books&q=' + enc(b.q)]
+    ].map(([tag, cls, label, href]) =>
+      `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${label}</a>`).join("");
+
+    return `<div class="book">
+      <span class="badge ${statusClass(st.status)}" id="badge-${b.id}">${statusLabel(st.status)}</span>
+      <h4>${b.title}</h4>
+      <p class="author">${b.author}</p>
+      <p class="why">${b.why}</p>
+      <div class="bar"><div class="fill" id="fill-${b.id}" style="width:${st.progress}%"></div></div>
+      <div class="pct" id="pct-${b.id}">${st.progress}% complete</div>
+      <input type="range" min="0" max="100" step="1" value="${st.progress}" id="range-${b.id}" aria-label="Progress for ${b.title}">
+      <div class="links">${links}<button class="dnf" data-dnf="${b.id}">DNF</button></div>
+    </div>`;
+  }).join("");
+
+  books.forEach(b => {
+    const range = document.getElementById("range-" + b.id);
+    range.addEventListener("input", () => {
+      const p = Number(range.value);
+      const st = get(b);
+      st.progress = p;
+      if (p === 0) st.status = "want";
+      else if (p === 100) st.status = "done";
+      else if (st.status !== "dnf") st.status = "reading";
+      state[b.id] = st;
+      save();
+      document.getElementById("fill-" + b.id).style.width = p + "%";
+      document.getElementById("pct-" + b.id).textContent = p + "% complete";
+      const badge = document.getElementById("badge-" + b.id);
+      badge.textContent = statusLabel(st.status);
+      badge.className = "badge " + statusClass(st.status);
+      if (b.id === "chibineko") {
+        document.getElementById("now-fill").style.width = p + "%";
+        document.getElementById("now-pct").textContent = p + "% complete";
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-dnf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.dnf;
+      const st = state[id] || { progress: 0, status: "want" };
+      st.status = st.status === "dnf" ? "want" : "dnf";
+      state[id] = st;
+      save();
+      render();
+    });
+  });
+
+  const first = get(books[0]);
+  document.getElementById("now-fill").style.width = first.progress + "%";
+  document.getElementById("now-pct").textContent = first.progress + "% complete";
+}
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const lines = ["Reading progress — " + new Date().toISOString().slice(0,10), ""];
+  books.forEach(b => {
+    const st = get(b);
+    lines.push(`- ${b.title} — ${statusLabel(st.status)}, ${st.progress}%`);
+  });
+  const text = lines.join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  document.getElementById("copied").style.display = "block";
+});
+
+render();
+</script>
+</body>
+</html>

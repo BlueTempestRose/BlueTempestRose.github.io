@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="0.6" stop-color="#131d31"/>
+      <stop offset="1" stop-color="#0a1220"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="82%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#d98c46" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0b1424" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="12%" cy="80%" r="65%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0b1424" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd2a0"/>
+      <stop offset="0.55" stop-color="#e28b45"/>
+      <stop offset="1" stop-color="#8c4a24"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfeaff"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#1b5f8c"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ded2ff"/>
+      <stop offset="0.55" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#5b46a0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#8fc7ff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <rect width="900" height="600" fill="url(#desk)"/>
+  <rect width="900" height="600" fill="url(#warm)"/>
+  <rect width="900" height="600" fill="url(#cool)"/>
+  <rect width="900" height="600" fill="url(#grid)"/>
+
+  <g transform="translate(450 300) skewY(10)" opacity="0.45" filter="url(#shadow)" fill="#000">
+    <ellipse cx="-160" cy="120" rx="120" ry="26"/>
+    <ellipse cx="130" cy="110" rx="110" ry="24"/>
+    <ellipse cx="-10" cy="30" rx="140" ry="30"/>
+  </g>
+
+  <!-- printed hex tile stack -->
+  <g transform="translate(190 250)">
+    <path d="M0 -70 L60 -35 L60 35 L0 70 L-60 35 L-60 -35 Z" fill="url(#cyan)" opacity="0.9"/>
+    <path d="M0 -70 L60 -35 L0 0 L-60 -35 Z" fill="#bfeaff" opacity="0.75"/>
+    <path d="M0 0 L60 -35 L60 35 L0 70 Z" fill="#1b5f8c" opacity="0.75"/>
+    <path d="M0 -46 L40 -23 L40 23 L0 46 L-40 23 L-40 -23 Z" fill="#0b1424" opacity="0.55"/>
+  </g>
+  <g transform="translate(190 340)" opacity="0.75">
+    <path d="M0 -70 L60 -35 L60 35 L0 70 L-60 35 L-60 -35 Z" fill="url(#violet)"/>
+    <path d="M0 -70 L60 -35 L0 0 L-60 -35 Z" fill="#ded2ff" opacity="0.65"/>
+  </g>
+
+  <!-- gear -->
+  <g transform="translate(470 200)">
+    <g fill="url(#amber)">
+      <rect x="-10" y="-104" width="20" height="30" rx="4"/>
+      <rect x="-10" y="74" width="20" height="30" rx="4"/>
+      <rect x="-104" y="-10" width="30" height="20" rx="4"/>
+      <rect x="74" y="-10" width="30" height="20" rx="4"/>
+      <rect x="-10" y="-104" width="20" height="30" rx="4" transform="rotate(45)"/>
+      <rect x="-10" y="74" width="20" height="30" rx="4" transform="rotate(45)"/>
+      <rect x="-104" y="-10" width="30" height="20" rx="4" transform="rotate(45)"/>
+      <rect x="74" y="-10" width="30" height="20" rx="4" transform="rotate(45)"/>
+    </g>
+    <circle r="76" fill="url(#amber)"/>
+    <circle r="52" fill="#0b1424" opacity="0.75"/>
+    <circle r="26" fill="url(#cyan)"/>
+    <circle r="12" fill="#0b1424"/>
+  </g>
+
+  <!-- spiral vase -->
+  <g transform="translate(690 340)">
+    <path d="M-70 -90 Q -86 20 -46 96 Q 0 132 46 96 Q 86 20 70 -90 Z" fill="url(#violet)"/>
+    <path d="M-70 -90 Q 0 -110 70 -90" fill="none" stroke="#ded2ff" stroke-width="10"/>
+    <g fill="none" stroke="#5b46a0" stroke-width="3" opacity="0.7">
+      <path d="M-58 -60 Q 0 -74 58 -60"/><path d="M-64 -20 Q 0 -34 64 -20"/>
+      <path d="M-60 22 Q 0 8 60 22"/><path d="M-48 62 Q 0 50 48 62"/>
+    </g>
+    <path d="M-70 -90 Q -86 20 -46 96" fill="none" stroke="#bfeaff" stroke-width="3" opacity="0.6"/>
+  </g>
+
+  <!-- small cubes -->
+  <g transform="translate(370 420)">
+    <path d="M0 -38 L34 -18 L34 20 L0 40 L-34 20 L-34 -18 Z" fill="url(#cyan)"/>
+    <path d="M0 -38 L34 -18 L0 2 L-34 -18 Z" fill="#bfeaff" opacity="0.7"/>
+    <path d="M0 2 L34 -18 L34 20 L0 40 Z" fill="#1b5f8c" opacity="0.7"/>
+  </g>
+  <g transform="translate(545 460)">
+    <path d="M0 -30 L27 -14 L27 16 L0 32 L-27 16 L-27 -14 Z" fill="url(#amber)"/>
+    <path d="M0 -30 L27 -14 L0 2 L-27 -14 Z" fill="#ffd2a0" opacity="0.7"/>
+  </g>
+
+  <g font-family="monospace" font-size="18" fill="#8fc7ff" opacity="0.25">
+    <text x="40" y="560">CAD / 0.2MM / PETG</text>
+  </g>
+</svg>

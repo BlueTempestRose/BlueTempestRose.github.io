@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071125"/>
+      <stop offset="0.55" stop-color="#0b1c37"/>
+      <stop offset="1" stop-color="#121a3f"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="75%" cy="22%" r="55%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#2563eb" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#0b1c37" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="22%" cy="82%" r="60%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#0b1c37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8fc7ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#glowA)"/>
+  <rect width="1200" height="900" fill="url(#glowB)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+
+  <!-- orbit rings -->
+  <g fill="none" transform="translate(840 250)">
+    <circle r="210" stroke="#38bdf8" stroke-opacity="0.20" stroke-width="1.5"/>
+    <circle r="150" stroke="#a78bfa" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="8 14"/>
+    <circle r="90" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle r="34" fill="#38bdf8" fill-opacity="0.18" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="2"/>
+    <circle cx="210" cy="0" r="7" fill="#7dd3fc"/>
+    <circle cx="-106" cy="106" r="5" fill="#f6b95f"/>
+    <circle cx="0" cy="-150" r="4" fill="#a78bfa"/>
+  </g>
+
+  <!-- stars -->
+  <g fill="#dff2ff">
+    <circle cx="120" cy="110" r="2" opacity="0.8"/><circle cx="230" cy="70" r="1.5" opacity="0.6"/>
+    <circle cx="340" cy="150" r="2.5" opacity="0.9"/><circle cx="470" cy="90" r="1.5" opacity="0.5"/>
+    <circle cx="610" cy="160" r="2" opacity="0.7"/><circle cx="80" cy="300" r="1.5" opacity="0.5"/>
+    <circle cx="180" cy="420" r="2" opacity="0.6"/><circle cx="520" cy="330" r="1.5" opacity="0.7"/>
+    <circle cx="700" cy="80" r="2" opacity="0.6"/><circle cx="1060" cy="620" r="2" opacity="0.6"/>
+    <circle cx="960" cy="760" r="1.5" opacity="0.5"/><circle cx="1120" cy="430" r="2" opacity="0.7"/>
+  </g>
+
+  <!-- data peaks -->
+  <g transform="translate(90 620)">
+    <rect x="0" y="120" width="34" height="120" fill="url(#bar)"/>
+    <rect x="52" y="80" width="34" height="160" fill="url(#bar)"/>
+    <rect x="104" y="140" width="34" height="100" fill="url(#bar)"/>
+    <rect x="156" y="30" width="34" height="210" fill="url(#bar)"/>
+    <rect x="208" y="95" width="34" height="145" fill="url(#bar)"/>
+    <rect x="260" y="-10" width="34" height="250" fill="url(#bar)"/>
+    <rect x="312" y="60" width="34" height="180" fill="url(#bar)"/>
+    <rect x="364" y="110" width="34" height="130" fill="url(#bar)"/>
+    <rect x="416" y="20" width="34" height="220" fill="url(#bar)"/>
+    <rect x="468" y="75" width="34" height="165" fill="url(#bar)"/>
+    <rect x="520" y="-30" width="34" height="270" fill="url(#bar)"/>
+    <rect x="572" y="45" width="34" height="195" fill="url(#bar)"/>
+    <rect x="624" y="105" width="34" height="135" fill="url(#bar)"/>
+    <rect x="676" y="-15" width="34" height="255" fill="url(#bar)"/>
+    <rect x="728" y="60" width="34" height="180" fill="url(#bar)"/>
+  </g>
+
+  <!-- rising line -->
+  <g fill="none">
+    <path d="M90 660 L210 600 L330 640 L450 500 L570 545 L690 390 L810 430 L930 280 L1050 320 L1140 190"
+          stroke="url(#line)" stroke-width="18" opacity="0.20" filter="url(#blur)"/>
+    <path d="M90 660 L210 600 L330 640 L450 500 L570 545 L690 390 L810 430 L930 280 L1050 320 L1140 190"
+          stroke="url(#line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#7dd3fc">
+    <circle cx="210" cy="600" r="5"/><circle cx="450" cy="500" r="5"/>
+    <circle cx="690" cy="390" r="5"/><circle cx="930" cy="280" r="5"/>
+    <circle cx="1140" cy="190" r="6" fill="#f6b95f"/>
+  </g>
+
+  <!-- monogram -->
+  <text x="70" y="300" font-family="monospace" font-size="210" font-weight="700" fill="#e6f4ff" opacity="0.055" letter-spacing="-14">LC</text>
+
+  <!-- bottom haze -->
+  <rect y="760" width="1200" height="140" fill="#050812" opacity="0.35"/>
+</svg>
