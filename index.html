@@ -516,6 +516,23 @@
         <div class="card-actions"><button class="detail-btn" data-detail="remote">View details <span>&#8594;</span></button></div>
       </div>
 
+      <div class="project-card" data-hi="neutral">
+        <div class="project-top">
+          <div class="project-header">
+            <h3 class="project-title">Omakase Recipe Dashboard</h3>
+            <span class="project-category">Personal tool</span>
+          </div>
+          <p class="project-desc">
+            A Japanese menu styled cooking dashboard. Select the ingredients you have, see twelve curated recipes ranked by pantry fit, then open photos, missing items, scaled ingredients, and step by step cooking mode.
+          </p>
+        </div>
+        <div class="project-bottom">
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <a href="recipe-tool/index.html" target="_blank" rel="noopener noreferrer" class="project-link project-open">Open tool &#8599;</a>
+        </div>
+        <div class="card-actions"><button class="detail-btn" data-detail="recipe-tool">View details <span>&#8594;</span></button></div>
+      </div>
+
     </div>
   </section>
 
@@ -1138,6 +1155,47 @@
     </div>
   </template>
 
+  <template id="detail-recipe-tool">
+    <p class="detail-kicker">Side project / Personal tool / Static site</p>
+    <h2 class="detail-title">Omakase Recipe Dashboard</h2>
+    <p class="detail-sub">HTML, CSS, JavaScript &middot; no build step &middot; Japanese menu styling</p>
+    <p class="detail-lede">A cooking dashboard for the question I always have in my kitchen: what can I make with the ingredients I already have? I pick what is in my pantry and the tool ranks twelve curated recipes by fit, shows the photos and missing items, then walks me through the method one step at a time.</p>
+
+    <div class="detail-metrics">
+      <div class="detail-metric"><strong>12</strong><span>Curated recipes</span></div>
+      <div class="detail-metric"><strong>5</strong><span>Sort modes</span></div>
+      <div class="detail-metric"><strong>0</strong><span>Build steps</span></div>
+      <div class="detail-metric"><strong>1</strong><span>Focus cooking mode</span></div>
+    </div>
+
+    <div class="detail-note"><b>Honest label:</b> house scores are curated editorial picks created for this dashboard. They are not live review data or ratings from an external recipe site. The photos come from Wikimedia Commons with visible credits, and they are visual references rather than exact photos of my finished dishes.</div>
+
+    <div class="detail-block" style="margin-top:1.5rem">
+      <h3>1. Ingredient selection</h3>
+      <p>The left panel groups ingredients into proteins, vegetables, grains, pantry staples, and fats. Search accepts common aliases like green onion, breadcrumbs, or tamari. There is also a pantry staples shortcut for rice, egg, garlic, ginger, scallion, soy sauce, sesame oil, sesame seeds, oil, and salt. Picks persist in localStorage, so the dashboard remembers my kitchen between visits.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>2. Ranking and recipe cards</h3>
+      <p>Each recipe is scored against the selected pantry. The match percentage comes from how many of its ingredients are available, and the final ordering also considers time and the curated house score. Cards show the photo, time, difficulty, match, missing count, and score before I commit. I can sort by best match, fastest, fewest missing, or house score, and filter to recipes I can cook right now.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>3. Recipe detail and cooking flow</h3>
+      <p>Opening a recipe splits ingredients into what I have and what I need to grab. The servings control rescales quantities, and the missing list can be copied for a store run. The method opens as a numbered list where steps can be checked off, or as a focus mode that shows one step at a time with back and next controls. Favorites and completed steps are saved locally.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>4. Visual direction and stack</h3>
+      <p>The interface is built as a clean sushi counter inspired layout: washi paper tones, vermilion seal marks, dark menu headers, serif headings, and compact tag chips. It is plain HTML, CSS, and JavaScript with no build step and no framework, so it can be uploaded to GitHub Pages as a folder alongside the portfolio.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>Stack</h3>
+      <div class="detail-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span><span>Wikimedia Commons</span></div>
+    </div>
+  </template>
+
   <template id="detail-portfolio">
     <p class="detail-kicker">Project / Static site / Tools</p>
     <h2 class="detail-title">Luke Cha Portfolio Site</h2>
@@ -1145,7 +1203,7 @@
     <p class="detail-lede">This site is the most recent thing I spent real time on. I wanted one place that showed the work, let a recruiter jump straight into the real artifacts, and still felt like something you could play with for a minute before reading anything.</p>
 
     <div class="detail-metrics">
-      <div class="detail-metric"><strong>17</strong><span>Deep dives</span></div>
+      <div class="detail-metric"><strong>18</strong><span>Deep dives</span></div>
       <div class="detail-metric"><strong>0</strong><span>Build steps</span></div>
       <div class="detail-metric"><strong>10</strong><span>Spotlight keys</span></div>
       <div class="detail-metric"><strong>36</strong><span>Targets to unlock</span></div>
@@ -1155,7 +1213,7 @@
 
     <div class="detail-block" style="margin-top:1.5rem">
       <h3>1. The page itself</h3>
-      <p>The layout is a set of paper colored sections: hero, stats, logo wall, About, Education, Experience, Projects, Lab, and Life. Each experience and project card has a short version on the card and a full breakdown behind a View details button. The deep dives open in one dialog that reads from matching templates on the page, so the same modal works for all 17 cards.</p>
+      <p>The layout is a set of paper colored sections: hero, stats, logo wall, About, Education, Experience, Projects, Lab, and Life. Each experience and project card has a short version on the card and a full breakdown behind a View details button. The deep dives open in one dialog that reads from matching templates on the page, so the same modal works for all 18 cards.</p>
     </div>
 
     <div class="detail-block">
