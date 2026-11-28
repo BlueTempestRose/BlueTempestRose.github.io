@@ -32,7 +32,7 @@ One golden `ULT` target appears at hit 8 in the first half of the round. Hit it 
 - **Five experience cards** with brand marks: BofA FIG, Venture Capital Fund, Real Estate Society, Investment Fund, and the BofA M&A competition. Brand marks are clickable for the same spotlight.
 - **Six project cards**: the new Luke Cha Portfolio Site, the $5.9B case study, Rogo workflow, Career Command Center, 300 member operating system, and the 30 analyst diligence process.
 - **Lab section** with seven verified side projects: Reading Shelf, Gapminder Dash app, Superstore Analytics notebook, Proffie saber configs, the live Sushi House AYCE app, the remote work health Tableau dashboards, and the new Omakase recipe dashboard.
-- **Omakase recipe dashboard** at `recipe-tool/index.html`: a standalone static cooking tool with ingredient search, pantry selection, ranked recipe cards, photos, missing item counts, servings scaling, favorites, step checkoffs, and one-step-at-a-time cooking mode. Its house scores are curated editorial picks, not live review data. Recipe photos are loaded from Wikimedia Commons with visible credits in the tool.
+- **Omakase recipe dashboard** at `recipe-tool/index.html`: a standalone static cooking tool with ingredient search, pantry selection, 150 curated recipe cards across simple staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens, photos, missing item counts, detailed prep checklists, heat and time cues, servings scaling, favorites, step checkoffs, and one-step-at-a-time cooking mode. Its house scores are curated editorial picks, not live review data. Recipe photos are loaded from Wikimedia Commons with visible credits in the tool.
 - **Direct open buttons** where a real usable link exists: "Use the app" opens the Sushi House AYCE dashboard, and "Open tool" opens a local copy of the Reading Shelf or the Omakase recipe dashboard. Nothing is linked unless it actually exists.
 - **Life Outside of Work** with snowboarding, road biking, 3D printing, and custom sabers.
 - **Deep dive button on all 18 cards.** Each opens a clean white paper modal with the full breakdown: the problem, the steps, the numbers, the stack, and honest scope notes.
@@ -88,7 +88,7 @@ The page is built to stay light on startup and while the game runs:
 | `reading-shelf.html` | Local copy of the usable Reading Shelf tool |
 | `recipe-tool/index.html` | Omakase recipe dashboard page with pantry, results, recipe dialog, help, and photo credits |
 | `recipe-tool/styles.css` | Japanese menu styled visual system for the recipe dashboard |
-| `recipe-tool/app.js` | Twelve curated recipes, ranking logic, localStorage state, servings scaling, and cooking mode |
+| `recipe-tool/app.js` | 150 curated recipes, expanded pantry ingredients, cuisine filter, prep checklists, heat and time cues, ranking logic, localStorage state, servings scaling, and cooking mode |
 | `.nojekyll` | Empty marker so GitHub Pages serves the static files as-is |
 | `assets/headshot.jpg` | Original portrait headshot from `Downloads/cha.luke.jpg`, restored at your request |
 | `assets/hero-art.svg` | Abstract hero artwork, kept as a reusable asset |

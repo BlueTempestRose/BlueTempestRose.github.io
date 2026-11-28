@@ -29,7 +29,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> Tonight's counter / 01</p>
         <h1 id="heroTitle">Cook something great <em>with what you already have.</em></h1>
-        <p class="hero-lede">Tap the ingredients in your kitchen. Omakase ranks twelve curated recipes by how well they fit your pantry, then gives you the photo, the missing items, and the full method in one place.</p>
+        <p class="hero-lede">Tap the ingredients in your kitchen. Omakase ranks one hundred fifty curated recipes across simple staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens by how well they fit your pantry, then gives you the photo, the missing items, detailed prep, heat and time cues, and the full method in one place.</p>
         <div class="hero-actions">
           <a class="primary-btn" href="#pantry">Start with your pantry <span aria-hidden="true">&#8595;</span></a>
           <button class="secondary-btn" id="surpriseBtn" type="button">Surprise me</button>
@@ -50,7 +50,7 @@
           <span>recipes ready right now</span>
         </div>
         <div class="hero-stat">
-          <strong>12</strong>
+          <strong>150</strong>
           <span>curated house favorites</span>
         </div>
         <p class="hero-card-foot">No account. No upload. Your picks stay in this browser.</p>
@@ -62,7 +62,7 @@
         <div class="panel-head">
           <p class="section-label">01 / Your pantry</p>
           <h2 id="pantryTitle">What do you have?</h2>
-          <p>Tap everything you could use tonight. Search works too.</p>
+          <p>Tap everything you could use tonight. Search works too. Salt and cooking oil are assumed, so they never count as missing.</p>
         </div>
 
         <label class="search-box" for="ingredientSearch">
@@ -105,6 +105,18 @@
                 <option value="rating">House score</option>
               </select>
             </label>
+            <label class="select-wrap" for="cuisineSelect">
+              <span>Kitchen</span>
+              <select id="cuisineSelect">
+                <option value="all">All kitchens</option>
+                <option value="simple">Simple staples</option>
+                <option value="japanese">Japanese</option>
+                <option value="korean">Korean</option>
+                <option value="chinese">Chinese</option>
+                <option value="american">American</option>
+                <option value="hawaiian">Hawaiian</option>
+              </select>
+            </label>
             <label class="toggle-wrap" for="readyOnly">
               <input id="readyOnly" type="checkbox">
               <span class="toggle" aria-hidden="true"></span>
@@ -145,10 +157,10 @@
       <p class="section-label">The short version</p>
       <h2 id="helpTitle">How Omakase works</h2>
       <ol class="help-steps">
-        <li><b>Select what you have.</b> Search by common names like green onion or white rice. The tool matches both.</li>
-        <li><b>Scan the ranked cards.</b> Match percentage, missing items, time, and house score are all visible before you commit.</li>
-        <li><b>Open a recipe.</b> Ingredients split into what you have and what you need. Change servings and quantities update.</li>
-        <li><b>Start cooking.</b> Focus mode shows one step at a time, with next and back controls.</li>
+        <li><b>Select what you have.</b> Search by common names like green onion or white rice. The tool matches both. Salt and cooking oil are assumed, so they never count as missing.</li>
+        <li><b>Scan the ranked cards.</b> Match percentage, missing items, time, cuisine, and house score are all visible before you commit. Use the kitchen menu to jump to Simple staples or a specific cuisine.</li>
+        <li><b>Open a recipe.</b> Ingredients split into what you have and what you need. A Prep first checklist shows how to cut, measure, and ready every ingredient, with doneness temperatures and cues.</li>
+        <li><b>Start cooking.</b> Focus mode shows one detailed step at a time with heat levels and minute ranges, plus next and back controls.</li>
       </ol>
       <div class="help-note">Your ingredient picks and saved recipes are stored in localStorage on this device. No account, no upload, no tracking.</div>
       <button class="primary-btn" id="helpGotIt" type="button">Got it</button>
