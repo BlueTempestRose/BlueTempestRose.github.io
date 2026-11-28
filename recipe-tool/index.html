@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <meta name="description" content="Omakase is a pantry to plate recipe dashboard. Select what you have and see top ranked recipes with photos, missing items, and step by step cooking instructions.">
+  <title>Omakase | Pantry to Plate</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">&#8592;</span> Back to portfolio</a>
+    <a class="brand" href="#top" aria-label="Omakase home">
+      <span class="brand-seal" aria-hidden="true">旨</span>
+      <span class="brand-wordmark">
+        <strong>OMAKASE</strong>
+        <small>Pantry to plate</small>
+      </span>
+    </a>
+    <button class="ghost-btn" id="helpBtn" type="button">How it works</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Tonight's counter / 01</p>
+        <h1 id="heroTitle">Cook something great <em>with what you already have.</em></h1>
+        <p class="hero-lede">Tap the ingredients in your kitchen. Omakase ranks twelve curated recipes by how well they fit your pantry, then gives you the photo, the missing items, and the full method in one place.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#pantry">Start with your pantry <span aria-hidden="true">&#8595;</span></a>
+          <button class="secondary-btn" id="surpriseBtn" type="button">Surprise me</button>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Pantry snapshot">
+        <div class="hero-card-head">
+          <span class="seal-dot" aria-hidden="true"></span>
+          <p>Chef's board</p>
+        </div>
+        <div class="hero-stat">
+          <strong id="selectedCount">0</strong>
+          <span>ingredients selected</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="readyCount">0</strong>
+          <span>recipes ready right now</span>
+        </div>
+        <div class="hero-stat">
+          <strong>12</strong>
+          <span>curated house favorites</span>
+        </div>
+        <p class="hero-card-foot">No account. No upload. Your picks stay in this browser.</p>
+      </aside>
+    </section>
+
+    <section class="dashboard" id="pantry" aria-label="Recipe dashboard">
+      <aside class="pantry-panel panel" aria-labelledby="pantryTitle">
+        <div class="panel-head">
+          <p class="section-label">01 / Your pantry</p>
+          <h2 id="pantryTitle">What do you have?</h2>
+          <p>Tap everything you could use tonight. Search works too.</p>
+        </div>
+
+        <label class="search-box" for="ingredientSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="M15.4 15.4 20 20"></path></svg>
+          <input id="ingredientSearch" type="search" autocomplete="off" placeholder="Search rice, salmon, miso..." aria-label="Search ingredients">
+        </label>
+
+        <div class="quick-actions">
+          <button id="staplesBtn" class="quick-btn" type="button">Add pantry staples</button>
+          <button id="clearBtn" class="quick-btn quiet" type="button">Clear all</button>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs" role="group" aria-label="Ingredient categories"></div>
+        <div class="ingredient-grid" id="ingredientGrid"></div>
+
+        <div class="selected-tray">
+          <div class="tray-head">
+            <h3>On your counter</h3>
+            <span id="trayCount" class="tray-count">0</span>
+          </div>
+          <div id="selectedChips" class="selected-chips" aria-live="polite">
+            <p class="tray-empty">Nothing selected yet. Start with a protein or a grain.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="results-panel" aria-labelledby="resultsTitle">
+        <div class="results-head">
+          <div>
+            <p class="section-label">02 / Chef's picks</p>
+            <h2 id="resultsTitle">What you can make</h2>
+          </div>
+          <div class="result-controls">
+            <label class="select-wrap" for="sortSelect">
+              <span>Sort</span>
+              <select id="sortSelect">
+                <option value="best">Best match</option>
+                <option value="fast">Fastest</option>
+                <option value="missing">Fewest missing</option>
+                <option value="rating">House score</option>
+              </select>
+            </label>
+            <label class="toggle-wrap" for="readyOnly">
+              <input id="readyOnly" type="checkbox">
+              <span class="toggle" aria-hidden="true"></span>
+              <span>Ready now</span>
+            </label>
+          </div>
+        </div>
+
+        <p id="resultSummary" class="result-summary" aria-live="polite">These are the house favorites. Add a few ingredients to see personalized matches.</p>
+
+        <div id="recipeGrid" class="recipe-grid"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="empty-seal" aria-hidden="true">空</span>
+          <h3>No recipes in this lane</h3>
+          <p>Turn off Ready now or add a few pantry staples. There is always something close.</p>
+          <button id="resetFilterBtn" class="secondary-btn" type="button">Show all recipes</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="footer-seal" aria-hidden="true">旨</span> Built for the question, <b>what can I cook with this?</b></p>
+    <p>House scores are curated editorial picks for this tool, not live review data. Photos are credited below.</p>
+    <button class="text-btn" id="creditsBtn" type="button">Photo credits</button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="recipeDialog" class="recipe-dialog" aria-labelledby="dialogTitle">
+    <div id="dialogContent" class="dialog-shell"></div>
+  </dialog>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+    <div class="help-shell">
+      <button class="dialog-close" id="helpClose" type="button" aria-label="Close how it works">&times;</button>
+      <p class="section-label">The short version</p>
+      <h2 id="helpTitle">How Omakase works</h2>
+      <ol class="help-steps">
+        <li><b>Select what you have.</b> Search by common names like green onion or white rice. The tool matches both.</li>
+        <li><b>Scan the ranked cards.</b> Match percentage, missing items, time, and house score are all visible before you commit.</li>
+        <li><b>Open a recipe.</b> Ingredients split into what you have and what you need. Change servings and quantities update.</li>
+        <li><b>Start cooking.</b> Focus mode shows one step at a time, with next and back controls.</li>
+      </ol>
+      <div class="help-note">Your ingredient picks and saved recipes are stored in localStorage on this device. No account, no upload, no tracking.</div>
+      <button class="primary-btn" id="helpGotIt" type="button">Got it</button>
+    </div>
+  </dialog>
+
+  <dialog id="creditsDialog" class="credits-dialog" aria-labelledby="creditsTitle">
+    <div class="credits-shell">
+      <button class="dialog-close" id="creditsClose" type="button" aria-label="Close photo credits">&times;</button>
+      <p class="section-label">Source notes</p>
+      <h2 id="creditsTitle">Photo credits</h2>
+      <p class="help-note">Photos are loaded from Wikimedia Commons and are used for visual reference. Each card recipe and house score is curated in this tool. Recipe photos may not depict the exact final dish.</p>
+      <div id="creditsList" class="credits-list"></div>
+    </div>
+  </dialog>
+</body>
+</html>
