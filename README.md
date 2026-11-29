@@ -32,7 +32,7 @@ One golden `ULT` target appears at hit 8 in the first half of the round. Hit it 
 - **Five experience cards** with brand marks: BofA FIG, Venture Capital Fund, Real Estate Society, Investment Fund, and the BofA M&A competition. Brand marks are clickable for the same spotlight.
 - **Six project cards**: the new Luke Cha Portfolio Site, the $5.9B case study, Rogo workflow, Career Command Center, 300 member operating system, and the 30 analyst diligence process.
 - **Lab section** with seven verified side projects: Reading Shelf, Gapminder Dash app, Superstore Analytics notebook, Proffie saber configs, the live Sushi House AYCE app, the remote work health Tableau dashboards, and the new Omakase recipe dashboard.
-- **Omakase recipe dashboard** at `recipe-tool/index.html`: a standalone static cooking tool with ingredient search, pantry selection, 150 curated recipe cards across simple staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens, photos, missing item counts, detailed prep checklists, heat and time cues, servings scaling, favorites, step checkoffs, and one-step-at-a-time cooking mode. Its house scores are curated editorial picks, not live review data. Recipe photos are loaded from Wikimedia Commons with visible credits in the tool.
+- **Omakase recipe dashboard** at `recipe-tool/index.html`: a standalone static cooking tool with ingredient search, pantry selection, 150 simple recipe cards sourced from verified YouTube Shorts posts across everyday staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens, photos, missing item counts, detailed prep checklists, heat and time cues, servings scaling, favorites, step checkoffs, and one-step-at-a-time cooking mode. Every recipe links to its source post, and each method is labeled as a simple home-kitchen adaptation rather than a transcript. House scores are curated editorial picks, not live review data. Recipe photos are loaded from Wikimedia Commons with visible credits in the tool.
 - **Direct open buttons** where a real usable link exists: "Use the app" opens the Sushi House AYCE dashboard, and "Open tool" opens a local copy of the Reading Shelf or the Omakase recipe dashboard. Nothing is linked unless it actually exists.
 - **Life Outside of Work** with snowboarding, road biking, 3D printing, and custom sabers.
 - **Deep dive button on all 18 cards.** Each opens a clean white paper modal with the full breakdown: the problem, the steps, the numbers, the stack, and honest scope notes.
@@ -86,9 +86,9 @@ The page is built to stay light on startup and while the game runs:
 | `galaxy.js` | Starfield, randomization, motes, shooting stars, nebula glows |
 | `script.js` | Project filters, tap-to-expand timeline, deep dive modal, neutral-safe spotlight, email copy fallback |
 | `reading-shelf.html` | Local copy of the usable Reading Shelf tool |
-| `recipe-tool/index.html` | Omakase recipe dashboard page with pantry, results, recipe dialog, help, and photo credits |
+| `recipe-tool/index.html` | Omakase recipe dashboard page with pantry, results, recipe dialog, help, recipe sources, and photo credits |
 | `recipe-tool/styles.css` | Japanese menu styled visual system for the recipe dashboard |
-| `recipe-tool/app.js` | 150 curated recipes, expanded pantry ingredients, cuisine filter, prep checklists, heat and time cues, ranking logic, localStorage state, servings scaling, and cooking mode |
+| `recipe-tool/app.js` | 150 source linked Shorts recipes, expanded pantry ingredients, cuisine filter, prep checklists, heat and time cues, ranking logic, localStorage state, servings scaling, and cooking mode |
 | `.nojekyll` | Empty marker so GitHub Pages serves the static files as-is |
 | `assets/headshot.jpg` | Original portrait headshot from `Downloads/cha.luke.jpg`, restored at your request |
 | `assets/hero-art.svg` | Abstract hero artwork, kept as a reusable asset |
@@ -130,7 +130,7 @@ Every word and number traces to a real file, artifact, or live page. Nothing is 
 | Remote work health dashboards | `Downloads/Combined_v7_LC.twbx`, five Tableau dashboards, MIS480C coursework |
 | Career Command Center | `Career-Plan/career-plan.xlsx` and the daily scripts |
 | Luke Cha Portfolio Site | Built in this workspace with OpenCode as the coding assistant, using only HTML, CSS, JavaScript, and Canvas |
-| Omakase Recipe Dashboard | Built in this workspace with OpenCode as the coding assistant. Recipe data and house scores are curated here. Photos come from Wikimedia Commons with source links in the tool. |
+| Omakase Recipe Dashboard | Built in this workspace with OpenCode as the coding assistant. Recipes are simple home-kitchen adaptations linked to verified YouTube Shorts posts. House scores are curated here. Photos come from Wikimedia Commons with source links in the tool. |
 
 Sushi values, restaurant COGS, and nutrition are labelled estimates from the supplied dataset. The Tableau workbook is labelled coursework and stays local, not published research. MIS work is labelled coursework, not a solo production product. The saber section claims configuration and customization, not from-scratch hardware design or authorship of third party sound fonts. Third party fonts and styles credit their creators in the original readme files.
 
@@ -173,7 +173,7 @@ You already created the user site repo: `BlueTempestRose/BlueTempestRose.github.
 - Click all ten logos once and confirm the spotlight map above matches what you expect.
 - Open all 18 deep dives once and check the wording still matches what you want to say.
 - Test all open buttons: the Sushi app, the local Reading Shelf, and the Omakase recipe dashboard.
-- In Omakase, select a few ingredients, confirm ranked cards change, open a recipe, change servings, start cooking mode, save a favorite, and open Photo credits.
+- In Omakase, select a few ingredients, confirm ranked cards change, open a recipe, change servings, start cooking mode, save a favorite, open Recipe sources, and open Photo credits. Confirm every source link is a real Shorts post.
 - Check the page at a narrow phone width. The hero, buttons, HUD, and progress bar should not overflow.
 - Check `recipe-tool/index.html` at 390px width. The pantry, cards, dialog, and cooking mode should not overflow. Remote Commons photos require internet access.
 - Change the 2026 footer year when the year changes.
