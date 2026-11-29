@@ -128,68 +128,14 @@
 
   const PANTRY_FREEBIES = new Set(['salt', 'oil']);
 
-  const PHOTOS = {
-    rice: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Rice_bowl_topped_with_salmon_and_salmon_egg_%2814904439935%29.jpg/960px-Rice_bowl_topped_with_salmon_and_salmon_egg_%2814904439935%29.jpg',
-      alt: 'Rice bowl topped with salmon and salmon egg',
-      credit: { title: 'Rice bowl topped with salmon and salmon egg', artist: 'pelican', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Rice_bowl_topped_with_salmon_and_salmon_egg_(14904439935).jpg' }
-    },
-    noodles: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ginger_Scallion_Noodles_%E2%80%93_pickled_shiitake%2C_cucumber%2C_wakame.jpg/960px-Ginger_Scallion_Noodles_%E2%80%93_pickled_shiitake%2C_cucumber%2C_wakame.jpg',
-      alt: 'Ginger scallion noodles with vegetables',
-      credit: { title: 'Ginger Scallion Noodles, pickled shiitake, cucumber, wakame', artist: 'T.Tseng', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Ginger_Scallion_Noodles_%E2%80%93_pickled_shiitake,_cucumber,_wakame.jpg' }
-    },
-    friedRice: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Shrimp_Fried_Rice_%28Taiwan%29.jpg/960px-Shrimp_Fried_Rice_%28Taiwan%29.jpg',
-      alt: 'Shrimp fried rice in a bowl',
-      credit: { title: 'Shrimp Fried Rice (Taiwan)', artist: 'Ralff Nestor Nacor', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Shrimp_Fried_Rice_(Taiwan).jpg' }
-    },
-    chicken: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Chinese_fried_chicken_%286822571449%29.jpg/960px-Chinese_fried_chicken_%286822571449%29.jpg',
-      alt: 'Garlic chicken with lemon and lettuce',
-      credit: { title: 'Chinese fried chicken', artist: 'pelican', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Chinese_fried_chicken_(6822571449).jpg' }
-    },
-    curry: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chicken_katsu_curry_rice_-_Korpan_2023-08-23.jpg/960px-Chicken_katsu_curry_rice_-_Korpan_2023-08-23.jpg',
-      alt: 'Chicken katsu curry with rice',
-      credit: { title: 'Chicken katsu curry rice - Korpan 2023-08-23', artist: 'Andy Li', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Chicken_katsu_curry_rice_-_Korpan_2023-08-23.jpg' }
-    },
-    ramen: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Ramen_Bowl_2.jpg/960px-Ramen_Bowl_2.jpg',
-      alt: 'Ramen bowl with noodles and toppings',
-      credit: { title: 'Ramen Bowl 2', artist: 'Shisma', license: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Ramen_Bowl_2.jpg' }
-    },
-    bowl: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Fried_Tofu_Poke_Bowl_%28M%29_with_Wasabi_Soy_sauce_-_Kitokito_2023-06-09.jpg/960px-Fried_Tofu_Poke_Bowl_%28M%29_with_Wasabi_Soy_sauce_-_Kitokito_2023-06-09.jpg',
-      alt: 'Fried tofu poke bowl with rice and vegetables',
-      credit: { title: 'Fried Tofu Poke Bowl with Wasabi Soy sauce - Kitokito', artist: 'Andy Li', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Fried_Tofu_Poke_Bowl_(M)_with_Wasabi_Soy_sauce_-_Kitokito_2023-06-09.jpg' }
-    },
-    teriyaki: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg/960px-Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg',
-      alt: 'Teriyaki beef and chicken rice bowl',
-      credit: { title: 'Bowl of Teriyaki chicken and beef YakinikuCNE', artist: 'CNEcija12345', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg' }
-    },
-    kimchi: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Kimchi_Fried_Rice%2C_Farm_Egg.jpg/960px-Kimchi_Fried_Rice%2C_Farm_Egg.jpg',
-      alt: 'Kimchi fried rice topped with a farm egg',
-      credit: { title: 'Kimchi Fried Rice, Farm Egg', artist: 'T.Tseng', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Kimchi_Fried_Rice,_Farm_Egg.jpg' }
-    },
-    eggplant: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Jin_Kichi%2C_Hampstead%2C_London_%283955079167%29.jpg/960px-Jin_Kichi%2C_Hampstead%2C_London_%283955079167%29.jpg',
-      alt: 'Miso glazed eggplant at a Japanese restaurant',
-      credit: { title: 'Jin Kichi, Hampstead, London, nasu dengaku', artist: 'Ewan Munro', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Jin_Kichi,_Hampstead,_London_(3955079167).jpg' }
-    },
-    sushi: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Chilli_Mussels_and_Spicy_Tuna_Sushi_Rolls_-_Diane_Sushi_special_%282839860268%29.jpg/960px-Chilli_Mussels_and_Spicy_Tuna_Sushi_Rolls_-_Diane_Sushi_special_%282839860268%29.jpg',
-      alt: 'Spicy tuna sushi rolls on a plate',
-      credit: { title: 'Chilli Mussels and Spicy Tuna Sushi Rolls - Diane Sushi special', artist: 'Alpha', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Chilli_Mussels_and_Spicy_Tuna_Sushi_Rolls_-_Diane_Sushi_special_(2839860268).jpg' }
-    },
-    chickenRice: {
-      image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Chicken_Leg_Rice_with_Fried_Egg_%26_Tomato_Sauce.jpg/960px-Chicken_Leg_Rice_with_Fried_Egg_%26_Tomato_Sauce.jpg',
-      alt: 'Rice with fried egg and tomato sauce',
-      credit: { title: 'Chicken Leg Rice with Fried Egg and Tomato Sauce', artist: 'Ceeseven', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Chicken_Leg_Rice_with_Fried_Egg_%26_Tomato_Sauce.jpg' }
-    }
-  };
+  function thumbnailFor(recipe) {
+    return `https://i.ytimg.com/vi/${recipe.id}/hqdefault.jpg`;
+  }
+
+  function thumbnailAlt(recipe) {
+    const safeName = recipe.name.replace(/["'&]/g, char => char === '&' ? 'and' : '');
+    return `Thumbnail from the source Shorts video for ${safeName}`;
+  }
 
   const RECIPES = [
     {
@@ -211,7 +157,6 @@
         url: "https://www.youtube.com/shorts/KiEErvcX_qo",
         creatorUrl: "https://www.youtube.com/@unclerogershorts"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "L2uo3zqRrZc",
@@ -232,7 +177,6 @@
         url: "https://www.youtube.com/shorts/L2uo3zqRrZc",
         creatorUrl: "https://www.youtube.com/@ARS_21"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "R8NwHhV8Hi0",
@@ -253,7 +197,6 @@
         url: "https://www.youtube.com/shorts/R8NwHhV8Hi0",
         creatorUrl: "https://www.youtube.com/@unclerogershorts"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "LxloDLRflHs",
@@ -274,7 +217,6 @@
         url: "https://www.youtube.com/shorts/LxloDLRflHs",
         creatorUrl: "https://www.youtube.com/@ZhenzhenDough"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "fzucN0zYpZ0",
@@ -295,7 +237,6 @@
         url: "https://www.youtube.com/shorts/fzucN0zYpZ0",
         creatorUrl: "https://www.youtube.com/@CrispyBitesIndia"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "otO593Iyelo",
@@ -316,7 +257,6 @@
         url: "https://www.youtube.com/shorts/otO593Iyelo",
         creatorUrl: "https://www.youtube.com/@TwoPlaidAprons"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "LV3mChwupF8",
@@ -337,7 +277,6 @@
         url: "https://www.youtube.com/shorts/LV3mChwupF8",
         creatorUrl: "https://www.youtube.com/@Butt.erhand"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "jBDUv_R48gI",
@@ -358,7 +297,6 @@
         url: "https://www.youtube.com/shorts/jBDUv_R48gI",
         creatorUrl: "https://www.youtube.com/@Gharkakhanavlog"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "3SVi80fjs7U",
@@ -379,7 +317,6 @@
         url: "https://www.youtube.com/shorts/3SVi80fjs7U",
         creatorUrl: "https://www.youtube.com/@notacookofficial"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "rfYtSoCfmb4",
@@ -400,7 +337,6 @@
         url: "https://www.youtube.com/shorts/rfYtSoCfmb4",
         creatorUrl: "https://www.youtube.com/@foodiechina888"
       },
-      ...PHOTOS.rice
     },
     {
       id: "zQhjxZhIgG8",
@@ -421,7 +357,6 @@
         url: "https://www.youtube.com/shorts/zQhjxZhIgG8",
         creatorUrl: "https://www.youtube.com/@GreatIndianAsmr"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "AB4kYl2GSfk",
@@ -442,7 +377,6 @@
         url: "https://www.youtube.com/shorts/AB4kYl2GSfk",
         creatorUrl: "https://www.youtube.com/@EatDelicious"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "ymg3Y2d5C-4",
@@ -463,7 +397,6 @@
         url: "https://www.youtube.com/shorts/ymg3Y2d5C-4",
         creatorUrl: "https://www.youtube.com/@bckitchen_"
       },
-      ...PHOTOS.rice
     },
     {
       id: "qUT4yT1uqJM",
@@ -484,7 +417,6 @@
         url: "https://www.youtube.com/shorts/qUT4yT1uqJM",
         creatorUrl: "https://www.youtube.com/@spoonknife124"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "rbjDdBuMHVI",
@@ -505,7 +437,6 @@
         url: "https://www.youtube.com/shorts/rbjDdBuMHVI",
         creatorUrl: "https://www.youtube.com/@mrbajji"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "4h4nP40C0io",
@@ -526,7 +457,6 @@
         url: "https://www.youtube.com/shorts/4h4nP40C0io",
         creatorUrl: "https://www.youtube.com/@FoodArt4U"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "sGFxHqs3TUY",
@@ -547,7 +477,6 @@
         url: "https://www.youtube.com/shorts/sGFxHqs3TUY",
         creatorUrl: "https://www.youtube.com/@Fitgreenmind"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "EYvM3BVgAgw",
@@ -568,7 +497,6 @@
         url: "https://www.youtube.com/shorts/EYvM3BVgAgw",
         creatorUrl: "https://www.youtube.com/@kennylsong"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "-3bG5bzUKmI",
@@ -589,7 +517,6 @@
         url: "https://www.youtube.com/shorts/-3bG5bzUKmI",
         creatorUrl: "https://www.youtube.com/@AvaniAnuradhaKiRasoi"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "SiSPzu9Kf1E",
@@ -610,7 +537,6 @@
         url: "https://www.youtube.com/shorts/SiSPzu9Kf1E",
         creatorUrl: "https://www.youtube.com/@CrispyHut"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "UwyVWj4Zzcs",
@@ -631,7 +557,6 @@
         url: "https://www.youtube.com/shorts/UwyVWj4Zzcs",
         creatorUrl: "https://www.youtube.com/@mysururuchi"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "ZjEL_bLSRlY",
@@ -652,7 +577,6 @@
         url: "https://www.youtube.com/shorts/ZjEL_bLSRlY",
         creatorUrl: "https://www.youtube.com/@TwoPlaidAprons"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "NmdOlb4UqpE",
@@ -673,7 +597,6 @@
         url: "https://www.youtube.com/shorts/NmdOlb4UqpE",
         creatorUrl: "https://www.youtube.com/@NickDiGiovanni"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "fLCWMxfNIvg",
@@ -694,7 +617,6 @@
         url: "https://www.youtube.com/shorts/fLCWMxfNIvg",
         creatorUrl: "https://www.youtube.com/@SunitaBhardwaj8282"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "bjn-DJ3VpNU",
@@ -715,7 +637,6 @@
         url: "https://www.youtube.com/shorts/bjn-DJ3VpNU",
         creatorUrl: "https://www.youtube.com/@KimchiBoysTable"
       },
-      ...PHOTOS.kimchi
     },
     {
       id: "l_kVTJGdrfQ",
@@ -736,7 +657,6 @@
         url: "https://www.youtube.com/shorts/l_kVTJGdrfQ",
         creatorUrl: "https://www.youtube.com/@ChefChrisCho"
       },
-      ...PHOTOS.rice
     },
     {
       id: "cG3wm5u8m_Q",
@@ -757,7 +677,6 @@
         url: "https://www.youtube.com/shorts/cG3wm5u8m_Q",
         creatorUrl: "https://www.youtube.com/@AshusDelicacies"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "Ww5E1QDEh3I",
@@ -778,7 +697,6 @@
         url: "https://www.youtube.com/shorts/Ww5E1QDEh3I",
         creatorUrl: "https://www.youtube.com/@ALOi23"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "R2ThwCF82CY",
@@ -799,7 +717,6 @@
         url: "https://www.youtube.com/shorts/R2ThwCF82CY",
         creatorUrl: "https://www.youtube.com/@BitanisKitchen"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "CJauy8hpANQ",
@@ -820,7 +737,6 @@
         url: "https://www.youtube.com/shorts/CJauy8hpANQ",
         creatorUrl: "https://www.youtube.com/@TakesTwoEggs"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "lHLJHItutnM",
@@ -841,7 +757,6 @@
         url: "https://www.youtube.com/shorts/lHLJHItutnM",
         creatorUrl: "https://www.youtube.com/@foodiesfood_courtt"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "qikrT755-x4",
@@ -862,7 +777,6 @@
         url: "https://www.youtube.com/shorts/qikrT755-x4",
         creatorUrl: "https://www.youtube.com/@love.with.recipes"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "tILLLt0rzcQ",
@@ -883,7 +797,6 @@
         url: "https://www.youtube.com/shorts/tILLLt0rzcQ",
         creatorUrl: "https://www.youtube.com/@hungry.happens"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "h6VO3aXOHd8",
@@ -904,7 +817,6 @@
         url: "https://www.youtube.com/shorts/h6VO3aXOHd8",
         creatorUrl: "https://www.youtube.com/@IanKyo"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "zjsXUaVz9Mw",
@@ -925,7 +837,6 @@
         url: "https://www.youtube.com/shorts/zjsXUaVz9Mw",
         creatorUrl: "https://www.youtube.com/@tiffyycooks"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "a7VGomOSJuk",
@@ -946,7 +857,6 @@
         url: "https://www.youtube.com/shorts/a7VGomOSJuk",
         creatorUrl: "https://www.youtube.com/@apcooks"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "GJHh7UH4luE",
@@ -967,7 +877,6 @@
         url: "https://www.youtube.com/shorts/GJHh7UH4luE",
         creatorUrl: "https://www.youtube.com/@TheCrystalCookbook"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "AUl2YbCQSQU",
@@ -988,7 +897,6 @@
         url: "https://www.youtube.com/shorts/AUl2YbCQSQU",
         creatorUrl: "https://www.youtube.com/@zestycookeries"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "_m6mFdYA_Bk",
@@ -1009,7 +917,6 @@
         url: "https://www.youtube.com/shorts/_m6mFdYA_Bk",
         creatorUrl: "https://www.youtube.com/@tiffyycooks"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "WwSJhSpdnr0",
@@ -1030,7 +937,6 @@
         url: "https://www.youtube.com/shorts/WwSJhSpdnr0",
         creatorUrl: "https://www.youtube.com/@recipeincaption"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "Wbmg-O0mHMM",
@@ -1051,7 +957,6 @@
         url: "https://www.youtube.com/shorts/Wbmg-O0mHMM",
         creatorUrl: "https://www.youtube.com/@SYourAsmr"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "T7ZnLtpk0bk",
@@ -1072,7 +977,6 @@
         url: "https://www.youtube.com/shorts/T7ZnLtpk0bk",
         creatorUrl: "https://www.youtube.com/@CrispyHut"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "V7K-4aNKJE4",
@@ -1093,7 +997,6 @@
         url: "https://www.youtube.com/shorts/V7K-4aNKJE4",
         creatorUrl: "https://www.youtube.com/@COOK.KING1307"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "scyA6EDBKqc",
@@ -1114,7 +1017,6 @@
         url: "https://www.youtube.com/shorts/scyA6EDBKqc",
         creatorUrl: "https://www.youtube.com/@yarindanieli"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "IkMnFLemqoY",
@@ -1135,7 +1037,6 @@
         url: "https://www.youtube.com/shorts/IkMnFLemqoY",
         creatorUrl: "https://www.youtube.com/@owen.han"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "4vwLHaijMxs",
@@ -1156,7 +1057,6 @@
         url: "https://www.youtube.com/shorts/4vwLHaijMxs",
         creatorUrl: "https://www.youtube.com/@SimpleCookingD"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "lr7r8u9yJlM",
@@ -1177,7 +1077,6 @@
         url: "https://www.youtube.com/shorts/lr7r8u9yJlM",
         creatorUrl: "https://www.youtube.com/@derekkchen"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "wXrTrRwl0pA",
@@ -1198,7 +1097,6 @@
         url: "https://www.youtube.com/shorts/wXrTrRwl0pA",
         creatorUrl: "https://www.youtube.com/@Tariftubetr"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "Acpv5KdC9Fo",
@@ -1219,7 +1117,6 @@
         url: "https://www.youtube.com/shorts/Acpv5KdC9Fo",
         creatorUrl: "https://www.youtube.com/@susmitarrannaghor24"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "LwksxC5OXF0",
@@ -1240,7 +1137,6 @@
         url: "https://www.youtube.com/shorts/LwksxC5OXF0",
         creatorUrl: "https://www.youtube.com/@Bowl2Soul"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "Uo5oDEBiZec",
@@ -1261,7 +1157,6 @@
         url: "https://www.youtube.com/shorts/Uo5oDEBiZec",
         creatorUrl: "https://www.youtube.com/@alissanguyen_"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "rH6bfi2SR0M",
@@ -1282,7 +1177,6 @@
         url: "https://www.youtube.com/shorts/rH6bfi2SR0M",
         creatorUrl: "https://www.youtube.com/@theartisticcook"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "th8BcsT27yk",
@@ -1303,7 +1197,6 @@
         url: "https://www.youtube.com/shorts/th8BcsT27yk",
         creatorUrl: "https://www.youtube.com/@andy_cooks"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "9eEr3_lxsxw",
@@ -1324,7 +1217,6 @@
         url: "https://www.youtube.com/shorts/9eEr3_lxsxw",
         creatorUrl: "https://www.youtube.com/@rubyumee"
       },
-      ...PHOTOS.rice
     },
     {
       id: "vzwHNLxB8iI",
@@ -1345,7 +1237,6 @@
         url: "https://www.youtube.com/shorts/vzwHNLxB8iI",
         creatorUrl: "https://www.youtube.com/@theredbowlofficial"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "MZyURCylDec",
@@ -1366,7 +1257,6 @@
         url: "https://www.youtube.com/shorts/MZyURCylDec",
         creatorUrl: "https://www.youtube.com/@albert_cancook"
       },
-      ...PHOTOS.rice
     },
     {
       id: "AdrDNhsh9Iw",
@@ -1387,7 +1277,6 @@
         url: "https://www.youtube.com/shorts/AdrDNhsh9Iw",
         creatorUrl: "https://www.youtube.com/@Thatfoodiegirll"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "N-CNFrS8ARQ",
@@ -1408,7 +1297,6 @@
         url: "https://www.youtube.com/shorts/N-CNFrS8ARQ",
         creatorUrl: "https://www.youtube.com/@cookingwithlynja"
       },
-      ...PHOTOS.rice
     },
     {
       id: "PYgo-L-NVyg",
@@ -1429,7 +1317,6 @@
         url: "https://www.youtube.com/shorts/PYgo-L-NVyg",
         creatorUrl: "https://www.youtube.com/@Pakladies"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "J6kVBk7B0G0",
@@ -1450,7 +1337,6 @@
         url: "https://www.youtube.com/shorts/J6kVBk7B0G0",
         creatorUrl: "https://www.youtube.com/@KelseyDeleshaw"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "jBW2BZg88C4",
@@ -1471,7 +1357,6 @@
         url: "https://www.youtube.com/shorts/jBW2BZg88C4",
         creatorUrl: "https://www.youtube.com/@CrispyBitesIndia"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "GNiHfKCdyis",
@@ -1492,7 +1377,6 @@
         url: "https://www.youtube.com/shorts/GNiHfKCdyis",
         creatorUrl: "https://www.youtube.com/@TheFlavrStudio"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "o49lFmAwR9o",
@@ -1513,7 +1397,6 @@
         url: "https://www.youtube.com/shorts/o49lFmAwR9o",
         creatorUrl: "https://www.youtube.com/@homestylecuisinewithritu"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "3xZcU5EgWXs",
@@ -1534,7 +1417,6 @@
         url: "https://www.youtube.com/shorts/3xZcU5EgWXs",
         creatorUrl: "https://www.youtube.com/@Shunkiwii"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "bTrwNU7eYeI",
@@ -1555,7 +1437,6 @@
         url: "https://www.youtube.com/shorts/bTrwNU7eYeI",
         creatorUrl: "https://www.youtube.com/@MamaLydx4"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "eZ_FeVl8fpE",
@@ -1576,7 +1457,6 @@
         url: "https://www.youtube.com/shorts/eZ_FeVl8fpE",
         creatorUrl: "https://www.youtube.com/@theartisticcook"
       },
-      ...PHOTOS.curry
     },
     {
       id: "mbIBtj0L_qU",
@@ -1597,7 +1477,6 @@
         url: "https://www.youtube.com/shorts/mbIBtj0L_qU",
         creatorUrl: "https://www.youtube.com/@dr.vegann"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "6cnidYvaYYI",
@@ -1618,7 +1497,6 @@
         url: "https://www.youtube.com/shorts/6cnidYvaYYI",
         creatorUrl: "https://www.youtube.com/@tiffyycooks"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "rJOT2017z6Q",
@@ -1639,7 +1517,6 @@
         url: "https://www.youtube.com/shorts/rJOT2017z6Q",
         creatorUrl: "https://www.youtube.com/@AmateurProChef"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "vn-Z1C8yHrA",
@@ -1660,7 +1537,6 @@
         url: "https://www.youtube.com/shorts/vn-Z1C8yHrA",
         creatorUrl: "https://www.youtube.com/@ashleymarkleeats"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "uBHBicklO2M",
@@ -1681,7 +1557,6 @@
         url: "https://www.youtube.com/shorts/uBHBicklO2M",
         creatorUrl: "https://www.youtube.com/@TheeBurgerDude"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "XW-7uW8xb80",
@@ -1702,7 +1577,6 @@
         url: "https://www.youtube.com/shorts/XW-7uW8xb80",
         creatorUrl: "https://www.youtube.com/@foodiesfood_courtt"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "FElNspivFdI",
@@ -1723,7 +1597,6 @@
         url: "https://www.youtube.com/shorts/FElNspivFdI",
         creatorUrl: "https://www.youtube.com/@Parsleyandprosecco"
       },
-      ...PHOTOS.rice
     },
     {
       id: "OFYQNGIUdTI",
@@ -1744,7 +1617,6 @@
         url: "https://www.youtube.com/shorts/OFYQNGIUdTI",
         creatorUrl: "https://www.youtube.com/@_jacobking"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "obN1Ie5r9gU",
@@ -1765,7 +1637,6 @@
         url: "https://www.youtube.com/shorts/obN1Ie5r9gU",
         creatorUrl: "https://www.youtube.com/@LatikaPalashJadhav"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "l0hKaoOIXyA",
@@ -1786,7 +1657,6 @@
         url: "https://www.youtube.com/shorts/l0hKaoOIXyA",
         creatorUrl: "https://www.youtube.com/@Aleisha.Yanning"
       },
-      ...PHOTOS.kimchi
     },
     {
       id: "hvZs62R3VQg",
@@ -1807,7 +1677,6 @@
         url: "https://www.youtube.com/shorts/hvZs62R3VQg",
         creatorUrl: "https://www.youtube.com/@cookingishorts"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "NarYaExBW-k",
@@ -1828,7 +1697,6 @@
         url: "https://www.youtube.com/shorts/NarYaExBW-k",
         creatorUrl: "https://www.youtube.com/@kwokspots"
       },
-      ...PHOTOS.teriyaki
     },
     {
       id: "kGey3ib2u9U",
@@ -1849,7 +1717,6 @@
         url: "https://www.youtube.com/shorts/kGey3ib2u9U",
         creatorUrl: "https://www.youtube.com/@letscook_4you"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "oN1JUEtTSUo",
@@ -1870,7 +1737,6 @@
         url: "https://www.youtube.com/shorts/oN1JUEtTSUo",
         creatorUrl: "https://www.youtube.com/@theartisticcook"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "YVLFOAs-E7A",
@@ -1891,7 +1757,6 @@
         url: "https://www.youtube.com/shorts/YVLFOAs-E7A",
         creatorUrl: "https://www.youtube.com/@katz__kitchen"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "pmzQH4NoUJI",
@@ -1912,7 +1777,6 @@
         url: "https://www.youtube.com/shorts/pmzQH4NoUJI",
         creatorUrl: "https://www.youtube.com/@recipeincaption"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "6CgdhD_NSbk",
@@ -1933,7 +1797,6 @@
         url: "https://www.youtube.com/shorts/6CgdhD_NSbk",
         creatorUrl: "https://www.youtube.com/@patrickzeinali"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "qZ-rT0A7MgM",
@@ -1954,7 +1817,6 @@
         url: "https://www.youtube.com/shorts/qZ-rT0A7MgM",
         creatorUrl: "https://www.youtube.com/@notacookofficial"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "9Yc5q3zoYhc",
@@ -1975,7 +1837,6 @@
         url: "https://www.youtube.com/shorts/9Yc5q3zoYhc",
         creatorUrl: "https://www.youtube.com/@Bento_Club"
       },
-      ...PHOTOS.rice
     },
     {
       id: "mdP-JfdgxMc",
@@ -1996,7 +1857,6 @@
         url: "https://www.youtube.com/shorts/mdP-JfdgxMc",
         creatorUrl: "https://www.youtube.com/@TwoPlaidAprons"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "onoOH4xVJZ0",
@@ -2017,7 +1877,6 @@
         url: "https://www.youtube.com/shorts/onoOH4xVJZ0",
         creatorUrl: "https://www.youtube.com/@KitchenChord"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "E7mqDpHk3A0",
@@ -2038,7 +1897,6 @@
         url: "https://www.youtube.com/shorts/E7mqDpHk3A0",
         creatorUrl: "https://www.youtube.com/@alissanguyen_"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "gAzxKqNe1rc",
@@ -2059,7 +1917,6 @@
         url: "https://www.youtube.com/shorts/gAzxKqNe1rc",
         creatorUrl: "https://www.youtube.com/@derekkchen"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "pNGrkoCQqDg",
@@ -2080,7 +1937,6 @@
         url: "https://www.youtube.com/shorts/pNGrkoCQqDg",
         creatorUrl: "https://www.youtube.com/@Chefroncooks"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "k6eL7fN3Gzw",
@@ -2101,7 +1957,6 @@
         url: "https://www.youtube.com/shorts/k6eL7fN3Gzw",
         creatorUrl: "https://www.youtube.com/@diningwithdhoot"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "yXvJW2Wn9Us",
@@ -2122,7 +1977,6 @@
         url: "https://www.youtube.com/shorts/yXvJW2Wn9Us",
         creatorUrl: "https://www.youtube.com/@thegoldenbalance"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "W3kraFogn5A",
@@ -2143,7 +1997,6 @@
         url: "https://www.youtube.com/shorts/W3kraFogn5A",
         creatorUrl: "https://www.youtube.com/@cookwithshadabarif"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "K_XxyBj4ixg",
@@ -2164,7 +2017,6 @@
         url: "https://www.youtube.com/shorts/K_XxyBj4ixg",
         creatorUrl: "https://www.youtube.com/@foodierandy"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "GIFiQR9tVFQ",
@@ -2185,7 +2037,6 @@
         url: "https://www.youtube.com/shorts/GIFiQR9tVFQ",
         creatorUrl: "https://www.youtube.com/@wokgod"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "g3sPQqd40E8",
@@ -2206,7 +2057,6 @@
         url: "https://www.youtube.com/shorts/g3sPQqd40E8",
         creatorUrl: "https://www.youtube.com/@khanaPeenaRecipes"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "3g8bF-Afb_I",
@@ -2227,7 +2077,6 @@
         url: "https://www.youtube.com/shorts/3g8bF-Afb_I",
         creatorUrl: "https://www.youtube.com/@ThatSavageKitchen"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "KhPi6-zh7eY",
@@ -2248,7 +2097,6 @@
         url: "https://www.youtube.com/shorts/KhPi6-zh7eY",
         creatorUrl: "https://www.youtube.com/@robin_rawatt"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "5RsgecgOIv8",
@@ -2269,7 +2117,6 @@
         url: "https://www.youtube.com/shorts/5RsgecgOIv8",
         creatorUrl: "https://www.youtube.com/@Jeanelleats"
       },
-      ...PHOTOS.rice
     },
     {
       id: "sew6BNhyuRc",
@@ -2290,7 +2137,6 @@
         url: "https://www.youtube.com/shorts/sew6BNhyuRc",
         creatorUrl: "https://www.youtube.com/@_aussiefitness"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "KJnIbl8TMAY",
@@ -2311,7 +2157,6 @@
         url: "https://www.youtube.com/shorts/KJnIbl8TMAY",
         creatorUrl: "https://www.youtube.com/@ChefDwightSmith"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "c6KofJ1-eqk",
@@ -2332,7 +2177,6 @@
         url: "https://www.youtube.com/shorts/c6KofJ1-eqk",
         creatorUrl: "https://www.youtube.com/@yummyrecipes2055"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "I8tS2z_PCM0",
@@ -2353,7 +2197,6 @@
         url: "https://www.youtube.com/shorts/I8tS2z_PCM0",
         creatorUrl: "https://www.youtube.com/@tiffyycooks"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "_wisPmH0cpE",
@@ -2374,7 +2217,6 @@
         url: "https://www.youtube.com/shorts/_wisPmH0cpE",
         creatorUrl: "https://www.youtube.com/@BitandBunker"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "sQbdEy6lgas",
@@ -2395,7 +2237,6 @@
         url: "https://www.youtube.com/shorts/sQbdEy6lgas",
         creatorUrl: "https://www.youtube.com/@RohitGhosh"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "W-vtL0VkfeE",
@@ -2416,7 +2257,6 @@
         url: "https://www.youtube.com/shorts/W-vtL0VkfeE",
         creatorUrl: "https://www.youtube.com/@kellyscleankitchenchef"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "XbpDPKnnFas",
@@ -2437,7 +2277,6 @@
         url: "https://www.youtube.com/shorts/XbpDPKnnFas",
         creatorUrl: "https://www.youtube.com/@toubkalco"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "xMbyBLbZotA",
@@ -2458,7 +2297,6 @@
         url: "https://www.youtube.com/shorts/xMbyBLbZotA",
         creatorUrl: "https://www.youtube.com/@dishedit"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "2cttwUYt6d0",
@@ -2479,7 +2317,6 @@
         url: "https://www.youtube.com/shorts/2cttwUYt6d0",
         creatorUrl: "https://www.youtube.com/@zestycookeries"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "itjND3UDKAw",
@@ -2500,7 +2337,6 @@
         url: "https://www.youtube.com/shorts/itjND3UDKAw",
         creatorUrl: "https://www.youtube.com/@owen.han"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "dOaG8UuuHvg",
@@ -2521,7 +2357,6 @@
         url: "https://www.youtube.com/shorts/dOaG8UuuHvg",
         creatorUrl: "https://www.youtube.com/@daicook503"
       },
-      ...PHOTOS.rice
     },
     {
       id: "sN3m-f5eUyU",
@@ -2542,7 +2377,6 @@
         url: "https://www.youtube.com/shorts/sN3m-f5eUyU",
         creatorUrl: "https://www.youtube.com/@drew_eats"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "TsLY9slDl4o",
@@ -2563,7 +2397,6 @@
         url: "https://www.youtube.com/shorts/TsLY9slDl4o",
         creatorUrl: "https://www.youtube.com/@Cookwithnoorain1"
       },
-      ...PHOTOS.curry
     },
     {
       id: "JSoafpimzSE",
@@ -2584,7 +2417,6 @@
         url: "https://www.youtube.com/shorts/JSoafpimzSE",
         creatorUrl: "https://www.youtube.com/@jasmineandtea"
       },
-      ...PHOTOS.sushi
     },
     {
       id: "fU2r1TdyV00",
@@ -2605,7 +2437,6 @@
         url: "https://www.youtube.com/shorts/fU2r1TdyV00",
         creatorUrl: "https://www.youtube.com/@TheShortestChef"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "7tObWdkoMRk",
@@ -2626,7 +2457,6 @@
         url: "https://www.youtube.com/shorts/7tObWdkoMRk",
         creatorUrl: "https://www.youtube.com/@DouDou-Cooking"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "QM9jfV1sC80",
@@ -2647,7 +2477,6 @@
         url: "https://www.youtube.com/shorts/QM9jfV1sC80",
         creatorUrl: "https://www.youtube.com/@South_North_Cooking"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "KsRMK0fjKiE",
@@ -2668,7 +2497,6 @@
         url: "https://www.youtube.com/shorts/KsRMK0fjKiE",
         creatorUrl: "https://www.youtube.com/@chefwires"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "7EXssoAx3Us",
@@ -2689,7 +2517,6 @@
         url: "https://www.youtube.com/shorts/7EXssoAx3Us",
         creatorUrl: "https://www.youtube.com/@thegoldenbalance"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "M6h3wEw4NSo",
@@ -2710,7 +2537,6 @@
         url: "https://www.youtube.com/shorts/M6h3wEw4NSo",
         creatorUrl: "https://www.youtube.com/@TakesTwoEggs"
       },
-      ...PHOTOS.rice
     },
     {
       id: "9-KjH4WIRCs",
@@ -2731,7 +2557,6 @@
         url: "https://www.youtube.com/shorts/9-KjH4WIRCs",
         creatorUrl: "https://www.youtube.com/@hungry.happens"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "6ZPfR3S9Rw8",
@@ -2752,7 +2577,6 @@
         url: "https://www.youtube.com/shorts/6ZPfR3S9Rw8",
         creatorUrl: "https://www.youtube.com/@TakesTwoEggs"
       },
-      ...PHOTOS.teriyaki
     },
     {
       id: "r6-UT44zNEg",
@@ -2773,7 +2597,6 @@
         url: "https://www.youtube.com/shorts/r6-UT44zNEg",
         creatorUrl: "https://www.youtube.com/@MaxsCelebSphere"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "XjRQzU_ckb4",
@@ -2794,7 +2617,6 @@
         url: "https://www.youtube.com/shorts/XjRQzU_ckb4",
         creatorUrl: "https://www.youtube.com/@lipideb"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "aBEHrSdOc6A",
@@ -2815,7 +2637,6 @@
         url: "https://www.youtube.com/shorts/aBEHrSdOc6A",
         creatorUrl: "https://www.youtube.com/@foodklick"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "QES4zpvF_h4",
@@ -2836,7 +2657,6 @@
         url: "https://www.youtube.com/shorts/QES4zpvF_h4",
         creatorUrl: "https://www.youtube.com/@TwoPlaidAprons"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "1BUO-ZoSUJo",
@@ -2857,7 +2677,6 @@
         url: "https://www.youtube.com/shorts/1BUO-ZoSUJo",
         creatorUrl: "https://www.youtube.com/@LisaNguyen"
       },
-      ...PHOTOS.rice
     },
     {
       id: "tL6Eask_qaE",
@@ -2878,7 +2697,6 @@
         url: "https://www.youtube.com/shorts/tL6Eask_qaE",
         creatorUrl: "https://www.youtube.com/@Sweetsimplevegan"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "JF_Whk6sgTE",
@@ -2899,7 +2717,6 @@
         url: "https://www.youtube.com/shorts/JF_Whk6sgTE",
         creatorUrl: "https://www.youtube.com/@derekkchen"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "Uz8i-QT4N6g",
@@ -2920,7 +2737,6 @@
         url: "https://www.youtube.com/shorts/Uz8i-QT4N6g",
         creatorUrl: "https://www.youtube.com/@MapleKitchen"
       },
-      ...PHOTOS.rice
     },
     {
       id: "rWl9ioEoDrk",
@@ -2941,7 +2757,6 @@
         url: "https://www.youtube.com/shorts/rWl9ioEoDrk",
         creatorUrl: "https://www.youtube.com/@Jalalsamfit"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "bPL_Xwa6BG0",
@@ -2962,7 +2777,6 @@
         url: "https://www.youtube.com/shorts/bPL_Xwa6BG0",
         creatorUrl: "https://www.youtube.com/@OneHappyBite"
       },
-      ...PHOTOS.sushi
     },
     {
       id: "4jX6gR4V8Ao",
@@ -2983,7 +2797,6 @@
         url: "https://www.youtube.com/shorts/4jX6gR4V8Ao",
         creatorUrl: "https://www.youtube.com/@Jalalsamfit"
       },
-      ...PHOTOS.rice
     },
     {
       id: "diGg3dNPqDs",
@@ -3004,7 +2817,6 @@
         url: "https://www.youtube.com/shorts/diGg3dNPqDs",
         creatorUrl: "https://www.youtube.com/@yummyeats13"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "WkT_eMU9i44",
@@ -3025,7 +2837,6 @@
         url: "https://www.youtube.com/shorts/WkT_eMU9i44",
         creatorUrl: "https://www.youtube.com/@Foodiligence"
       },
-      ...PHOTOS.teriyaki
     },
     {
       id: "M914w4TfINo",
@@ -3046,7 +2857,6 @@
         url: "https://www.youtube.com/shorts/M914w4TfINo",
         creatorUrl: "https://www.youtube.com/@KenCooksFaster"
       },
-      ...PHOTOS.chickenRice
     },
     {
       id: "XYFK83vC3vE",
@@ -3067,7 +2877,6 @@
         url: "https://www.youtube.com/shorts/XYFK83vC3vE",
         creatorUrl: "https://www.youtube.com/@recipesbyvictoria"
       },
-      ...PHOTOS.chicken
     },
     {
       id: "ZX7GEmb0BRQ",
@@ -3088,7 +2897,6 @@
         url: "https://www.youtube.com/shorts/ZX7GEmb0BRQ",
         creatorUrl: "https://www.youtube.com/@TwoPlaidAprons"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "8ILZMMTpRug",
@@ -3109,7 +2917,6 @@
         url: "https://www.youtube.com/shorts/8ILZMMTpRug",
         creatorUrl: "https://www.youtube.com/@ChristieatHome"
       },
-      ...PHOTOS.friedRice
     },
     {
       id: "M6n31FgoJnc",
@@ -3130,7 +2937,6 @@
         url: "https://www.youtube.com/shorts/M6n31FgoJnc",
         creatorUrl: "https://www.youtube.com/@ChristieatHome"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "SNMP-6ZvhOo",
@@ -3151,7 +2957,6 @@
         url: "https://www.youtube.com/shorts/SNMP-6ZvhOo",
         creatorUrl: "https://www.youtube.com/@jasmineandtea"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "R7Z7M_kEAIg",
@@ -3172,7 +2977,6 @@
         url: "https://www.youtube.com/shorts/R7Z7M_kEAIg",
         creatorUrl: "https://www.youtube.com/@FoodiesRecipes321"
       },
-      ...PHOTOS.noodles
     },
     {
       id: "-4D4_8gwtOg",
@@ -3193,7 +2997,6 @@
         url: "https://www.youtube.com/shorts/-4D4_8gwtOg",
         creatorUrl: "https://www.youtube.com/@hungry.happens"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "YL5DWctTW2s",
@@ -3214,7 +3017,6 @@
         url: "https://www.youtube.com/shorts/YL5DWctTW2s",
         creatorUrl: "https://www.youtube.com/@TheSimpleBasket"
       },
-      ...PHOTOS.rice
     },
     {
       id: "C_WGnSVa9Vs",
@@ -3235,7 +3037,6 @@
         url: "https://www.youtube.com/shorts/C_WGnSVa9Vs",
         creatorUrl: "https://www.youtube.com/@kwokspots"
       },
-      ...PHOTOS.rice
     },
     {
       id: "ADaV-arTNOQ",
@@ -3256,7 +3057,6 @@
         url: "https://www.youtube.com/shorts/ADaV-arTNOQ",
         creatorUrl: "https://www.youtube.com/@TwoPlaidAprons"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "-stdwPGqHxw",
@@ -3277,7 +3077,6 @@
         url: "https://www.youtube.com/shorts/-stdwPGqHxw",
         creatorUrl: "https://www.youtube.com/@TessBegg"
       },
-      ...PHOTOS.bowl
     },
     {
       id: "ikgOf0qIq9Y",
@@ -3298,7 +3097,6 @@
         url: "https://www.youtube.com/shorts/ikgOf0qIq9Y",
         creatorUrl: "https://www.youtube.com/@basicsunday_cooking"
       },
-      ...PHOTOS.ramen
     },
     {
       id: "P9J-x3ODFxA",
@@ -3319,7 +3117,6 @@
         url: "https://www.youtube.com/shorts/P9J-x3ODFxA",
         creatorUrl: "https://www.youtube.com/@owen.han"
       },
-      ...PHOTOS.sushi
     },
     {
       id: "GBfjMckKVaU",
@@ -3340,7 +3137,6 @@
         url: "https://www.youtube.com/shorts/GBfjMckKVaU",
         creatorUrl: "https://www.youtube.com/@lumpiabros"
       },
-      ...PHOTOS.rice
     }
   ];
 
@@ -3547,7 +3343,7 @@
     return `
       <article class="recipe-card">
         <button type="button" class="card-image" data-open="${recipe.id}" aria-label="Open ${recipe.name} recipe">
-          <img src="${recipe.image}" alt="${recipe.alt}" loading="lazy">
+          <img src="${thumbnailFor(recipe)}" alt="${thumbnailAlt(recipe)}" loading="lazy">
           ${index === 0 ? '<span class="top-badge">TOP PICK</span>' : ''}
           <span class="score-badge">★ ${recipe.score.toFixed(1)}</span>
           <span class="match-badge">${status.match}% match</span>
@@ -3709,7 +3505,7 @@
     el.dialogContent.innerHTML = `
       <button class="dialog-close" type="button" data-close aria-label="Close recipe">&times;</button>
       <section class="recipe-hero">
-        <img src="${recipe.image}" alt="${recipe.alt}">
+        <img src="${thumbnailFor(recipe)}" alt="${thumbnailAlt(recipe)}">
         <div class="recipe-hero-copy">
           <p class="section-label">Shorts find / House score ${recipe.score.toFixed(1)}</p>
           <h2 id="dialogTitle">${recipe.name}</h2>
@@ -3752,7 +3548,7 @@
           </div>
         </div>
         <ol class="steps">${stepLines}</ol>
-        <p class="photo-note">Photo: ${recipe.credit.title} by ${recipe.credit.artist}, ${recipe.credit.license}. Visual reference only; it may not show the exact dish.</p>
+        <p class="photo-note">Thumbnail from the linked YouTube Shorts video: <a href="${recipe.source.url}" target="_blank" rel="noopener noreferrer">${recipe.source.title}</a> by ${recipe.source.creator}. Visual reference only; it may not show the exact dish.</p>
         <p class="source-note">Recipe source: <a href="${recipe.source.url}" target="_blank" rel="noopener noreferrer">${recipe.source.title}</a> by ${recipe.source.creator} on YouTube Shorts. The method below is a simple home-kitchen adaptation, not a transcript of the post.</p>
       </section>
 
@@ -3846,14 +3642,8 @@
   }
 
   function renderCredits() {
-    const seen = new Set();
-    const uniquePhotos = RECIPES.filter(recipe => {
-      if (seen.has(recipe.image)) return false;
-      seen.add(recipe.image);
-      return true;
-    });
-    el.creditsList.innerHTML = uniquePhotos.map(recipe => `
-      <div><b>${recipe.credit.title}</b><br>By ${recipe.credit.artist}, ${recipe.credit.license}. <a href="${recipe.credit.url}" target="_blank" rel="noopener noreferrer">View source</a></div>
+    el.creditsList.innerHTML = RECIPES.map((recipe, index) => `
+      <div><b>${String(index + 1).padStart(2, '0')}. ${recipe.name}</b><br><a href="${recipe.source.url}" target="_blank" rel="noopener noreferrer">${recipe.source.title}</a> by ${recipe.source.creator}. Thumbnail loaded from this Shorts post.</div>
     `).join('');
   }
 
