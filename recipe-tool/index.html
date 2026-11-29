@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191c">
-  <meta name="description" content="Omakase is a pantry to plate recipe dashboard with 150 simple recipes sourced from verified YouTube Shorts posts. Select what you have and see ranked matches, missing items, prep checklists, and step by step cooking.">
+  <meta name="description" content="Omakase is a pantry to plate recipe dashboard with 234 simple recipes sourced from verified YouTube Shorts posts. See best to cook matches grouped by dish, browse Discovery picks, build a shopping list, and follow step by step cooking.">
   <title>Omakase | Pantry to Plate</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -29,7 +29,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> Tonight's counter / 01</p>
         <h1 id="heroTitle">Cook something great <em>with what you already have.</em></h1>
-        <p class="hero-lede">Tap the ingredients in your kitchen. Omakase ranks one hundred fifty simple recipes sourced from verified YouTube Shorts posts across everyday staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens, then gives you the source link, missing items, detailed prep, heat and time cues, and the full method in one place.</p>
+        <p class="hero-lede">Tap the ingredients in your kitchen. Omakase groups 234 simple recipes sourced from verified YouTube Shorts posts by dish, puts the best to cook first, and adds a Discovery mode for foods worth shopping for. Every recipe gives you the source link, prep, heat and time cues, and the full method in one place.</p>
         <div class="hero-actions">
           <a class="primary-btn" href="#pantry">Start with your pantry <span aria-hidden="true">&#8595;</span></a>
           <button class="secondary-btn" id="surpriseBtn" type="button">Surprise me</button>
@@ -50,7 +50,7 @@
           <span>recipes ready right now</span>
         </div>
         <div class="hero-stat">
-          <strong>150</strong>
+          <strong>234</strong>
           <span>source verified Shorts</span>
         </div>
         <p class="hero-card-foot">No account. No upload. Your picks stay in this browser.</p>
@@ -89,16 +89,21 @@
         </div>
       </aside>
 
-      <section class="results-panel" aria-labelledby="resultsTitle">
+      <section class="results-panel" id="resultsPanel" aria-labelledby="resultsTitle">
         <div class="results-head">
-          <div>
+          <div class="results-intro">
             <p class="section-label">02 / Chef's picks</p>
             <h2 id="resultsTitle">What you can make</h2>
+            <div class="mode-switch" role="group" aria-label="Results mode">
+              <button class="mode-btn active" type="button" data-mode="pantry" aria-pressed="true">Pantry matches</button>
+              <button class="mode-btn" type="button" data-mode="discovery" aria-pressed="false">Discovery picks</button>
+            </div>
           </div>
           <div class="result-controls">
             <label class="select-wrap" for="sortSelect">
               <span>Sort</span>
               <select id="sortSelect">
+                <option value="taste">Best to cook</option>
                 <option value="best">Best match</option>
                 <option value="fast">Fastest</option>
                 <option value="missing">Fewest missing</option>
@@ -115,19 +120,34 @@
                 <option value="chinese">Chinese</option>
                 <option value="american">American</option>
                 <option value="hawaiian">Hawaiian</option>
+                <option value="italian">Italian</option>
+                <option value="mexican">Mexican</option>
+                <option value="thai">Thai</option>
+                <option value="indian">Indian</option>
+                <option value="vietnamese">Vietnamese</option>
+                <option value="greek">Greek and Mediterranean</option>
+                <option value="french">French</option>
+                <option value="spanish">Spanish</option>
+                <option value="filipino">Filipino</option>
+                <option value="turkish">Turkish</option>
+                <option value="cajun">Cajun and Creole</option>
+                <option value="middle-eastern">Middle Eastern</option>
+                <option value="brazilian">Brazilian</option>
+                <option value="jamaican">Jamaican</option>
               </select>
             </label>
-            <label class="toggle-wrap" for="readyOnly">
+            <label class="toggle-wrap ready-wrap" for="readyOnly">
               <input id="readyOnly" type="checkbox">
               <span class="toggle" aria-hidden="true"></span>
               <span>Ready now</span>
             </label>
+            <button class="shopping-btn" id="shoppingBtn" type="button">Shopping list <span id="shoppingCount">0</span></button>
           </div>
         </div>
 
-        <p id="resultSummary" class="result-summary" aria-live="polite">These are source linked Shorts recipes. Add a few ingredients to see personalized matches.</p>
+        <p id="resultSummary" class="result-summary" aria-live="polite">These are source linked Shorts recipes, grouped by dish and ordered with the best to cook first.</p>
 
-        <div id="recipeGrid" class="recipe-grid"></div>
+        <div id="recipeGrid" class="recipe-groups"></div>
 
         <div id="emptyState" class="empty-state" hidden>
           <span class="empty-seal" aria-hidden="true">空</span>
@@ -159,12 +179,13 @@
       <h2 id="helpTitle">How Omakase works</h2>
       <ol class="help-steps">
         <li><b>Select what you have.</b> Search by common names like green onion or white rice. The tool matches both. Salt and cooking oil are assumed, so they never count as missing.</li>
-        <li><b>Scan the ranked cards.</b> Match percentage, missing items, time, cuisine, and house score are all visible before you commit. Use the kitchen menu to jump to Simple staples or a specific cuisine.</li>
-        <li><b>Open a recipe.</b> Ingredients split into what you have and what you need. A Prep first checklist shows how to cut, measure, and ready every ingredient, with doneness temperatures and cues.</li>
+        <li><b>Scan the grouped picks.</b> Similar dishes sit together, and Best to cook puts the tastiest options first. Use Show more inside a group to see the rest without losing your place.</li>
+        <li><b>Browse Discovery picks.</b> This mode ranks top foods to make whether or not you have the ingredients. Add what you need to the shopping list, then come back to Pantry matches when you are stocked.</li>
+        <li><b>Open a recipe.</b> Ingredients split into what you have and what you need. A Prep first checklist shows how to cut, measure, and ready every ingredient, with doneness temperatures and cues. You can add missing items to the shopping list here too.</li>
         <li><b>Start cooking.</b> Focus mode shows one detailed step at a time with heat levels and minute ranges, plus next and back controls.</li>
         <li><b>Check the source.</b> Every recipe links to the verified YouTube Shorts post that inspired it, and the card image is that video's own thumbnail. The method here is a simple home-kitchen adaptation, not a transcript.</li>
       </ol>
-      <div class="help-note">Your ingredient picks and saved recipes are stored in localStorage on this device. No account, no upload, no tracking.</div>
+      <div class="help-note">Your ingredient picks, saved recipes, and shopping list are stored in localStorage on this device. No account, no upload, no tracking.</div>
       <button class="primary-btn" id="helpGotIt" type="button">Got it</button>
     </div>
   </dialog>
@@ -179,12 +200,26 @@
     </div>
   </dialog>
 
+  <dialog id="shoppingDialog" class="help-dialog" aria-labelledby="shoppingTitle">
+    <div class="help-shell">
+      <button class="dialog-close" id="shoppingClose" type="button" aria-label="Close shopping list">&times;</button>
+      <p class="section-label">Your list</p>
+      <h2 id="shoppingTitle">What to pick up</h2>
+      <p class="help-note">Ingredients come from Discovery recipes. Salt and cooking oil are assumed, so they never appear here.</p>
+      <div id="shoppingList" class="shopping-list"></div>
+      <div class="shopping-actions">
+        <button class="mini-btn" id="copyShopping" type="button">Copy list</button>
+        <button class="mini-btn" id="clearShopping" type="button">Clear list</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="sourcesDialog" class="credits-dialog" aria-labelledby="sourcesTitle">
     <div class="credits-shell">
       <button class="dialog-close" id="sourcesClose" type="button" aria-label="Close recipe sources">&times;</button>
       <p class="section-label">Source notes</p>
       <h2 id="sourcesTitle">Recipe sources</h2>
-      <p class="help-note">All 150 recipes are linked to verified YouTube Shorts posts. Each method in this tool is a simple home-kitchen adaptation, not a copy of the creator's instructions.</p>
+      <p class="help-note">All 234 recipes are linked to verified YouTube Shorts posts. Each method in this tool is a simple home-kitchen adaptation, not a copy of the creator's instructions.</p>
       <div id="sourceList" class="credits-list"></div>
     </div>
   </dialog>

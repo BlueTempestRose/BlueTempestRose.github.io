@@ -523,7 +523,7 @@
             <span class="project-category">Personal tool</span>
           </div>
           <p class="project-desc">
-            A Japanese menu styled cooking dashboard. Select the ingredients you have, see one hundred fifty simple recipes sourced from verified YouTube Shorts posts across everyday staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens ranked by pantry fit, then open source links, source video thumbnails, missing items, detailed prep, heat and time cues, scaled ingredients, and step by step cooking mode.
+            A Japanese menu styled cooking dashboard. Select the ingredients you have, see two hundred thirty four simple recipes sourced from verified YouTube Shorts posts grouped by dish and ordered best to cook first, switch to Discovery picks for foods worth shopping for, then open source links, source video thumbnails, detailed prep, heat and time cues, scaled ingredients, and step by step cooking mode.
           </p>
         </div>
         <div class="project-bottom">
@@ -1159,10 +1159,10 @@
     <p class="detail-kicker">Side project / Personal tool / Static site</p>
     <h2 class="detail-title">Omakase Recipe Dashboard</h2>
     <p class="detail-sub">HTML, CSS, JavaScript &middot; no build step &middot; Japanese menu styling</p>
-    <p class="detail-lede">A cooking dashboard for the question I always have in my kitchen: what can I make with the ingredients I already have? I pick what is in my pantry and the tool ranks one hundred fifty simple recipes sourced from verified YouTube Shorts posts across everyday staples, Japanese, Korean, Chinese, American, and Hawaiian kitchens by fit, shows the source link, source video thumbnail, and missing items, then walks me through detailed prep and the method one step at a time.</p>
+    <p class="detail-lede">A cooking dashboard for the question I always have in my kitchen: what can I make with the ingredients I already have? I pick what is in my pantry and the tool groups 234 simple recipes sourced from verified YouTube Shorts posts by dish, puts the best to cook first, and shows the source link and source video thumbnail. A Discovery mode recommends foods worth shopping for even when my pantry is empty, then detailed prep and the method walk me through the cook one step at a time.</p>
 
     <div class="detail-metrics">
-      <div class="detail-metric"><strong>150</strong><span>Source linked Shorts recipes</span></div>
+      <div class="detail-metric"><strong>234</strong><span>Source linked Shorts recipes</span></div>
       <div class="detail-metric"><strong>5</strong><span>Sort modes</span></div>
       <div class="detail-metric"><strong>0</strong><span>Build steps</span></div>
       <div class="detail-metric"><strong>1</strong><span>Focus cooking mode</span></div>
@@ -1176,17 +1176,22 @@
     </div>
 
     <div class="detail-block">
-      <h3>2. Ranking and recipe cards</h3>
-      <p>Each recipe is scored against the selected pantry. The match percentage comes from how many of its ingredients are available, and the final ordering also considers time and the curated house score. Cards show the source link, source video thumbnail, time, difficulty, match, missing count, and score before I commit. I can sort by best match, fastest, fewest missing, or house score, and filter to recipes I can cook right now.</p>
+      <h3>2. Grouped ranking and recipe cards</h3>
+      <p>Each recipe is scored against the selected pantry. The match percentage comes from how many ingredients are available, while the default Best to cook order combines readiness with a curated taste ranking so the strongest dishes rise first. Similar dishes sit in the same group, with only a few picks shown until I ask for more, so twenty fried rice recipes never bury everything else. Cards show the source link, source video thumbnail, time, difficulty, match, missing count, and score before I commit. I can also sort by best match, fastest, fewest missing, or house score, and filter to recipes I can cook right now.</p>
     </div>
 
     <div class="detail-block">
-      <h3>3. Recipe detail and cooking flow</h3>
-      <p>Opening a recipe splits ingredients into what I have and what I need to grab. The servings control rescales quantities, and the missing list can be copied for a store run. The method opens as a numbered list where steps can be checked off, or as a focus mode that shows one step at a time with back and next controls. Favorites and completed steps are saved locally.</p>
+      <h3>3. Discovery mode and shopping list</h3>
+      <p>Discovery ranks the most worthwhile dishes by taste instead of pantry fit, so I can find something good to cook and then go get the ingredients. Those cards show how many items need shopping and add them to a saved list with one tap. The list can be copied or cleared, and each item can be removed on its own. Switching back to Pantry matches reuses the same ingredients I selected before.</p>
     </div>
 
     <div class="detail-block">
-      <h3>4. Visual direction and stack</h3>
+      <h3>4. Recipe detail and cooking flow</h3>
+      <p>Opening a recipe splits ingredients into what I have and what I need to grab. The servings control rescales quantities, the missing list can be copied for a store run, and missing items can go straight to the shopping list. The method opens as a numbered list where steps can be checked off, or as a focus mode that shows one step at a time with back and next controls. Favorites and completed steps are saved locally.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>5. Visual direction and stack</h3>
       <p>The interface is built as a clean sushi counter inspired layout: washi paper tones, vermilion seal marks, dark menu headers, serif headings, and compact tag chips. It is plain HTML, CSS, and JavaScript with no build step and no framework, so it can be uploaded to GitHub Pages as a folder alongside the portfolio.</p>
     </div>
 

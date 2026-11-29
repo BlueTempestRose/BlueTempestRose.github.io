@@ -4,7 +4,8 @@
   const STORAGE = {
     pantry: 'omakase-pantry-v1',
     favorites: 'omakase-favorites-v1',
-    steps: 'omakase-steps-v1'
+    steps: 'omakase-steps-v1',
+    shopping: 'omakase-shopping-v1'
   };
 
   const CATEGORIES = ['All', 'Protein', 'Vegetables', 'Grains', 'Pantry', 'Global', 'Dairy', 'Fats'];
@@ -121,12 +122,108 @@
     { id: 'cottage-cheese', name: 'Cottage cheese', category: 'Dairy', emoji: '🥣', aliases: ['cottage cheese'] },
     { id: 'parmesan', name: 'Parmesan', category: 'Dairy', emoji: '🧀', aliases: ['parmigiano', 'grated parmesan'] },
 
-    { id: 'coconut-oil', name: 'Coconut oil', category: 'Fats', emoji: '🥥', aliases: ['coconut oil'] }
+    { id: 'coconut-oil', name: 'Coconut oil', category: 'Fats', emoji: '🥥', aliases: ['coconut oil'] },
+    { id: 'pasta', name: 'Pasta', category: 'Grains', emoji: '🍝', aliases: ["spaghetti", "rigatoni", "lasagna sheets"] },
+    { id: 'arborio-rice', name: 'Arborio rice', category: 'Grains', emoji: '🍚', aliases: ["risotto rice"] },
+    { id: 'mozzarella', name: 'Mozzarella', category: 'Dairy', emoji: '🧀', aliases: ["fresh mozzarella"] },
+    { id: 'basil', name: 'Basil', category: 'Vegetables', emoji: '🌿', aliases: ["thai basil", "sweet basil"] },
+    { id: 'curry-paste', name: 'Curry paste', category: 'Global', emoji: '🍛', aliases: ["green curry paste", "thai curry paste"] },
+    { id: 'peanut-butter', name: 'Peanut butter', category: 'Pantry', emoji: '🥜', aliases: ["peanut butter"] },
+    { id: 'yogurt', name: 'Yogurt', category: 'Dairy', emoji: '🥣', aliases: ["greek yogurt", "plain yogurt", "curd"] },
+    { id: 'paneer', name: 'Paneer', category: 'Protein', emoji: '🧀', aliases: ["paneer cubes"] },
+    { id: 'garam-masala', name: 'Garam masala', category: 'Global', emoji: '🧂', aliases: ["garam masala powder"] },
+    { id: 'cumin', name: 'Cumin', category: 'Pantry', emoji: '🧂', aliases: ["ground cumin", "jeera"] },
+    { id: 'paprika', name: 'Paprika', category: 'Pantry', emoji: '🌶️', aliases: ["smoked paprika"] },
+    { id: 'turmeric', name: 'Turmeric', category: 'Pantry', emoji: '🟡', aliases: ["ground turmeric"] },
+    { id: 'cream', name: 'Cream', category: 'Dairy', emoji: '🥛', aliases: ["heavy cream", "double cream"] },
+    { id: 'rice-paper', name: 'Rice paper', category: 'Grains', emoji: '🫓', aliases: ["rice paper wrappers", "summer roll wrappers"] },
+    { id: 'mint', name: 'Mint', category: 'Vegetables', emoji: '🌿', aliases: ["fresh mint"] },
+    { id: 'spinach', name: 'Spinach', category: 'Vegetables', emoji: '🥬', aliases: ["baby spinach"] },
+    { id: 'phyllo', name: 'Phyllo dough', category: 'Grains', emoji: '🥐', aliases: ["filo dough", "fillo pastry"] },
+    { id: 'pita', name: 'Pita bread', category: 'Grains', emoji: '🫓', aliases: ["pita", "flatbread"] },
+    { id: 'pork', name: 'Pork', category: 'Protein', emoji: '🥓', aliases: ["ground pork", "pork belly"] },
+    { id: 'vinegar', name: 'Vinegar', category: 'Pantry', emoji: '🍶', aliases: ["white vinegar", "cane vinegar"] },
+    { id: 'bay-leaf', name: 'Bay leaf', category: 'Pantry', emoji: '🍃', aliases: ["bay leaves"] },
+    { id: 'spring-roll-wrappers', name: 'Spring roll wrappers', category: 'Grains', emoji: '🫓', aliases: ["lumpia wrappers", "egg roll wrappers"] },
+    { id: 'celery', name: 'Celery', category: 'Vegetables', emoji: '🥬', aliases: ["celery stalks"] },
+    { id: 'cajun-seasoning', name: 'Cajun seasoning', category: 'Pantry', emoji: '🌶️', aliases: ["creole seasoning"] },
+    { id: 'chickpeas', name: 'Chickpeas', category: 'Global', emoji: '🫘', aliases: ["garbanzo beans", "chana"] },
+    { id: 'bulgur', name: 'Bulgur', category: 'Grains', emoji: '🌾', aliases: ["bulgur wheat"] },
+    { id: 'condensed-milk', name: 'Condensed milk', category: 'Dairy', emoji: '🥛', aliases: ["sweetened condensed milk"] },
+    { id: 'chocolate', name: 'Chocolate', category: 'Pantry', emoji: '🍫', aliases: ["cocoa powder", "chocolate powder"] },
+    { id: 'pistachio', name: 'Pistachios', category: 'Pantry', emoji: '🥜', aliases: ["pistachio nuts"] },
+    { id: 'tapioca-flour', name: 'Tapioca flour', category: 'Grains', emoji: '🌾', aliases: ["cassava flour", "polvilho doce"] },
+    { id: 'jerk-seasoning', name: 'Jerk seasoning', category: 'Global', emoji: '🌶️', aliases: ["jerk spice", "jerk marinade"] },
+    { id: 'thyme', name: 'Thyme', category: 'Vegetables', emoji: '🌿', aliases: ["fresh thyme", "dried thyme"] }
   ];
 
   const STAPLES = ['rice', 'egg', 'garlic', 'ginger', 'scallion', 'soy-sauce', 'sesame-oil', 'sesame-seeds', 'oil', 'salt'];
 
   const PANTRY_FREEBIES = new Set(['salt', 'oil']);
+
+  const TASTE_TIERS = {
+    signature: [
+      'N-CNFrS8ARQ', '5RsgecgOIv8', 'GBfjMckKVaU', 'JSoafpimzSE', 'P9J-x3ODFxA',
+      'M6h3wEw4NSo', 'EYvM3BVgAgw', 'JF_Whk6sgTE', 'c6KofJ1-eqk', '6ZPfR3S9Rw8',
+      'gAzxKqNe1rc', '9-KjH4WIRCs', 'T7ZnLtpk0bk', 'oN1JUEtTSUo',
+      'bTrwNU7eYeI', 'ZjEL_bLSRlY', 'GIFiQR9tVFQ', 'l_kVTJGdrfQ', 'W-vtL0VkfeE',
+      'sN3m-f5eUyU',
+      'gNcflFceL1k', 'MOKg1qDRhtw', 'UPNUVLKxGKQ', 'eE2qZoA3Ew4'
+    ],
+    standout: [
+      '7EXssoAx3Us', 'sN3m-f5eUyU', 'wXrTrRwl0pA', 'R8NwHhV8Hi0', 'GJHh7UH4luE', '4h4nP40C0io',
+      'KhPi6-zh7eY', 'fLCWMxfNIvg', 'ymg3Y2d5C-4', 'LV3mChwupF8', 'vn-Z1C8yHrA',
+      'dOaG8UuuHvg', 'FElNspivFdI', '1BUO-ZoSUJo', 'MZyURCylDec', 'bPL_Xwa6BG0',
+      '9eEr3_lxsxw', 'l0hKaoOIXyA', 'ZX7GEmb0BRQ', 'mdP-JfdgxMc', 'L2uo3zqRrZc',
+      'PYgo-L-NVyg', 'XYFK83vC3vE', 'vzwHNLxB8iI', 'IkMnFLemqoY', 'pmzQH4NoUJI',
+      'KJnIbl8TMAY', 'WkT_eMU9i44', 'h6VO3aXOHd8', 'zjsXUaVz9Mw', 'Uo5oDEBiZec',
+      'E7mqDpHk3A0', 'kGey3ib2u9U', 'rH6bfi2SR0M', 'hvZs62R3VQg', 'YL5DWctTW2s',
+      'ADaV-arTNOQ', 'WwSJhSpdnr0', 'QES4zpvF_h4', 'diGg3dNPqDs',
+      '4D48spbtuRc', 'K9fFT80_L_k', 'HmWfkyswxZs', 'VleyRuEGwFU',
+      'c17XWzLg1kA', '91lAER-Na4Q', 'QkbQqA-nmRY', '1NrWFRF3ly4',
+      'aB5SnA1_maM', '3mY9cDwe8Nk', 'BEfIwvbmcqs'
+    ]
+  };
+
+  const signatureTaste = new Set(TASTE_TIERS.signature);
+  const standoutTaste = new Set(TASTE_TIERS.standout);
+
+  function tasteScore(recipe) {
+    const tier = signatureTaste.has(recipe.id) ? 14 : standoutTaste.has(recipe.id) ? 8 : 0;
+    const speed = Math.max(0, 4 - Math.max(0, recipe.minutes - 10) / 8);
+    return recipe.score * 10 + tier + speed;
+  }
+
+  const FAMILIES = [
+    { key: 'spam', label: 'Spam and musubi', icon: '🍙', test: /spam|musubi/i },
+    { key: 'fried-rice', label: 'Fried rice', icon: '🍚', test: /fried rice|egg rice|chinese egg rice/i },
+    { key: 'sandwich', label: 'Sandwiches and toast', icon: '🥪', test: /sandwich|toast|garlic bread|breadsticks|potato pillow|potato wrap/i },
+    { key: 'pasta', label: 'Pasta and baked pasta', icon: '🍝', test: /pasta|macaroni|carbonara|lasagna/i },
+    { key: 'noodles', label: 'Noodles', icon: '🍜', test: /noodles|lo mein|bibimguksu/i },
+    { key: 'soup', label: 'Soups and stews', icon: '🍲', test: /soup|stew|jjigae/i },
+    { key: 'potato', label: 'Potatoes', icon: '🥔', test: /potato|hashbrown/i },
+    { key: 'seafood', label: 'Seafood and poke', icon: '🐟', test: /salmon|shrimp|tuna|poke|sushi/i },
+    { key: 'chicken', label: 'Chicken', icon: '🍗', test: /chicken/i },
+    { key: 'egg-tofu', label: 'Eggs and tofu', icon: '🥚', test: /egg|tofu|tamagoyaki|shakshuka/i },
+    { key: 'rice-bowl', label: 'Rice bowls and one pot', icon: '🍱', test: /rice|bowl|pulao|omurice|donburi|bibimbap|one pan/i },
+    { key: 'vegetable', label: 'Vegetables and sides', icon: '🥬', test: /vegetable|veggie|bok choy|cabbage|cucumber|salad|mushroom|broccoli|okonomiyaki/i },
+    { key: 'snacks', label: 'Snacks and small bites', icon: '🍤', test: /dumpling|puff|ball|bite|candy|fries|brigadeiro|falafel|lumpia|kofte/i },
+    { key: 'pizza', label: 'Pizza', icon: '🍕', test: /pizza|margherita/i },
+    { key: 'quesadilla', label: 'Quesadillas', icon: '🫓', test: /quesadilla/i },
+    { key: 'taco', label: 'Tacos', icon: '🌮', test: /taco/i },
+    { key: 'enchilada', label: 'Enchiladas', icon: '🌯', test: /enchilada/i },
+    { key: 'jambalaya', label: 'Jambalaya', icon: '🍲', test: /jambalaya/i },
+    { key: 'curry', label: 'Curry and biryani', icon: '🍛', test: /curry|masala|biryani/i },
+    { key: 'dip', label: 'Dips and spreads', icon: '🥣', test: /hummus|tzatziki|guacamole|bruschetta/i },
+    { key: 'flatbread', label: 'Flatbreads and wraps', icon: '🥙', test: /banh mi|po boy|gyros|souvlaki|pita|wrap/i },
+    { key: 'omelette', label: 'Omelettes and terrines', icon: '🍳', test: /omelette|omelet|menemen|terrine/i },
+    { key: 'crepe', label: 'Crepes', icon: '🥞', test: /crepe|crêpe/i },
+    { key: 'other', label: 'More kitchen ideas', icon: '✨', test: /.*/ }
+  ];
+
+  function familyFor(recipe) {
+    return FAMILIES.find(family => family.test.test(recipe.name)) || FAMILIES[FAMILIES.length - 1];
+  }
 
   function thumbnailFor(recipe) {
     return `https://i.ytimg.com/vi/${recipe.id}/hqdefault.jpg`;
@@ -3137,6 +3234,1686 @@
         url: "https://www.youtube.com/shorts/GBfjMckKVaU",
         creatorUrl: "https://www.youtube.com/@lumpiabros"
       },
+    },
+    {
+      id: "4D48spbtuRc",
+      name: "Weeknight Carbonara",
+      description: "A home-kitchen take on Weeknight Carbonara with Pasta, bacon, eggs. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.9,
+      tags: ["Italian", "Comfort"],
+      cuisine: "italian",
+      ingredients: ["pasta", "bacon", "egg", "parmesan", "black-pepper", "salt"],
+      qty: {"pasta":"8 oz", "bacon":"4 slices", "egg":"2", "parmesan":"1/4 cup", "black-pepper":"To taste", "salt":"To taste"},
+      steps: ["Boil pasta in salted water until just short of al dente.", "Crisp chopped bacon in a pan until the fat renders, then turn the heat low.", "Beat eggs with parmesan and plenty of black pepper.", "Toss hot pasta with the bacon, then add the egg mixture off the heat and stir until glossy."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Carbonara- Easy Pasta Recipe!",
+        creator: "Benji Travis",
+        url: "https://www.youtube.com/shorts/4D48spbtuRc",
+        creatorUrl: "https://www.youtube.com/@BenjiManTV"
+      },
+    },
+    {
+      id: "VRylweOONHc",
+      name: "Silky Carbonara",
+      description: "A home-kitchen take on Silky Carbonara with Pasta, bacon, eggs. Inspired by a verified Shorts post.",
+      minutes: 22,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Italian", "Date night"],
+      cuisine: "italian",
+      ingredients: ["pasta", "bacon", "egg", "parmesan", "black-pepper"],
+      qty: {"pasta":"8 oz", "bacon":"4 slices", "egg":"2", "parmesan":"1/4 cup", "black-pepper":"To taste"},
+      steps: ["Cook pasta until al dente and save a cup of the cooking water.", "Render bacon slowly so it stays crisp but does not burn.", "Whisk egg yolks with parmesan and black pepper until smooth.", "Toss pasta with bacon fat, then fold in the egg mixture with a splash of pasta water until silky."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Michelin starred Carbonara recipe ⭐️",
+        creator: "Lennardy",
+        url: "https://www.youtube.com/shorts/VRylweOONHc",
+        creatorUrl: "https://www.youtube.com/@Lennardy"
+      },
+    },
+    {
+      id: "gNcflFceL1k",
+      name: "Margherita Pizza",
+      description: "A home-kitchen take on Margherita Pizza with flour, tomato, Mozzarella. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.9,
+      tags: ["Italian", "Classic"],
+      cuisine: "italian",
+      ingredients: ["flour", "tomato", "mozzarella", "basil", "oil", "salt"],
+      qty: {"flour":"1 cup", "tomato":"2", "mozzarella":"1/2 cup", "basil":"1 handful", "oil":"For cooking", "salt":"To taste"},
+      steps: ["Mix flour, water, oil, and salt into a soft dough and rest it 20 minutes.", "Stretch the dough into a thin round on a lightly oiled pan.", "Spread on crushed tomato and tear over mozzarella.", "Bake in a hot pan or oven until the crust browns, then finish with basil."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Neapolitan Pizza Margherita #shorts",
+        creator: "Vincenzo's Plate",
+        url: "https://www.youtube.com/shorts/gNcflFceL1k",
+        creatorUrl: "https://www.youtube.com/@vincenzosplate"
+      },
+    },
+    {
+      id: "aqTJAVKHcVQ",
+      name: "Weeknight Lasagna",
+      description: "A home-kitchen take on Weeknight Lasagna with Pasta, ground beef, tomato. Inspired by a verified Shorts post.",
+      minutes: 45,
+      difficulty: "Medium",
+      score: 4.7,
+      tags: ["Italian", "Baked"],
+      cuisine: "italian",
+      ingredients: ["pasta", "ground-beef", "tomato", "mozzarella", "parmesan", "onion", "garlic"],
+      qty: {"pasta":"8 oz", "ground-beef":"1/2 lb", "tomato":"2", "mozzarella":"1/2 cup", "parmesan":"1/4 cup", "onion":"1", "garlic":"3 cloves"},
+      steps: ["Brown ground beef with onion and garlic, then stir in tomato and simmer 10 minutes.", "Cook pasta sheets until just tender.", "Layer sauce, pasta, mozzarella, and parmesan in a small baking dish.", "Bake until bubbling and browned, then rest 10 minutes before slicing."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Easy Lasagna Recipe #shorts",
+        creator: "The Endless Meal",
+        url: "https://www.youtube.com/shorts/aqTJAVKHcVQ",
+        creatorUrl: "https://www.youtube.com/@Theendlessmeal"
+      },
+    },
+    {
+      id: "3tasc9Kt91k",
+      name: "Tomato Risotto",
+      description: "A home-kitchen take on Tomato Risotto with Arborio rice, tomato, onion. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Italian", "One pan"],
+      cuisine: "italian",
+      ingredients: ["arborio-rice", "tomato", "onion", "garlic", "parmesan", "butter"],
+      qty: {"arborio-rice":"1 cup", "tomato":"2", "onion":"1", "garlic":"3 cloves", "parmesan":"1/4 cup", "butter":"2 tbsp"},
+      steps: ["Soften onion and garlic in butter, then toast arborio rice 2 minutes.", "Add crushed tomato and a ladle of hot water, stirring often.", "Keep adding hot water a ladle at a time until the rice is creamy and tender.", "Fold in parmesan and rest 2 minutes before serving."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Easy Tomato Risotto Recipe Anyone Can Make",
+        creator: "Food52",
+        url: "https://www.youtube.com/shorts/3tasc9Kt91k",
+        creatorUrl: "https://www.youtube.com/@food52"
+      },
+    },
+    {
+      id: "HmWfkyswxZs",
+      name: "Tomato Bruschetta",
+      description: "A home-kitchen take on Tomato Bruschetta with bread, tomato, Basil. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Italian", "No cook"],
+      cuisine: "italian",
+      ingredients: ["bread", "tomato", "basil", "garlic", "oil", "salt"],
+      qty: {"bread":"4 slices", "tomato":"2", "basil":"1 handful", "garlic":"3 cloves", "oil":"For cooking", "salt":"To taste"},
+      steps: ["Dice tomato and sprinkle with salt while you toast the bread.", "Toss tomato with minced garlic, torn basil, and oil.", "Rub the warm bread with a cut garlic clove.", "Spoon the tomato mixture over the bread just before serving."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Easy Tomato Bruschetta Recipe! #bruschetta #shorts",
+        creator: "The Mediterranean Dish",
+        url: "https://www.youtube.com/shorts/HmWfkyswxZs",
+        creatorUrl: "https://www.youtube.com/@TheMediterraneanDish"
+      },
+    },
+    {
+      id: "qBelFtptiJ8",
+      name: "Corn and Pepper Quesadillas",
+      description: "A home-kitchen take on Corn and Pepper Quesadillas with tortillas, corn, bell pepper. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Mexican", "Quick"],
+      cuisine: "mexican",
+      ingredients: ["tortillas", "corn", "bell-pepper", "cheddar", "onion", "oil"],
+      qty: {"tortillas":"4", "corn":"1 cup", "bell-pepper":"1", "cheddar":"1/2 cup", "onion":"1", "oil":"For cooking"},
+      steps: ["Dice onion and bell pepper and drain the corn.", "Fill a tortilla with corn, peppers, onion, and cheddar.", "Cook in a lightly oiled pan until the bottom is golden.", "Fold, flip, and cook until the cheese melts, then slice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Corn & Capsicum Quesadilla | Easy Mexican Food Recipes #shorts",
+        creator: "India Food Network",
+        url: "https://www.youtube.com/shorts/qBelFtptiJ8",
+        creatorUrl: "https://www.youtube.com/@Indiafoodnetwork"
+      },
+    },
+    {
+      id: "Vnqo_gJZhPs",
+      name: "Cheese Quesadillas",
+      description: "A home-kitchen take on Cheese Quesadillas with tortillas, cheddar, onion. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Mexican", "Snack"],
+      cuisine: "mexican",
+      ingredients: ["tortillas", "cheddar", "onion", "oil"],
+      qty: {"tortillas":"4", "cheddar":"1/2 cup", "onion":"1", "oil":"For cooking"},
+      steps: ["Sprinkle cheddar and a little onion over a tortilla.", "Fold and press in a dry pan over medium heat.", "Flip once the first side is crisp.", "Slice into wedges when the cheese is fully melted."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "QUICK AND EASY CHEESE QUESADILLA RECIPE #shorts",
+        creator: "A Fairytale Flavor",
+        url: "https://www.youtube.com/shorts/Vnqo_gJZhPs",
+        creatorUrl: "https://www.youtube.com/@AFairytaleFlavor"
+      },
+    },
+    {
+      id: "K9fFT80_L_k",
+      name: "Budget Beef Tacos",
+      description: "A home-kitchen take on Budget Beef Tacos with tortillas, ground beef, taco-seasoning. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Mexican", "Weeknight"],
+      cuisine: "mexican",
+      ingredients: ["tortillas", "ground-beef", "taco-seasoning", "onion", "lettuce", "tomato", "cheddar"],
+      qty: {"tortillas":"4", "ground-beef":"1/2 lb", "taco-seasoning":"1 tbsp", "onion":"1", "lettuce":"4 leaves", "tomato":"2", "cheddar":"1/2 cup"},
+      steps: ["Brown ground beef and drain the fat.", "Add taco seasoning with a splash of water and simmer until coated.", "Warm tortillas in a dry pan.", "Spoon in beef and top with onion, lettuce, tomato, and cheddar."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "EASY BEEF TACOS! Budget Meal Under $2 Per Serving! #shorts",
+        creator: "Cooking With CJ",
+        url: "https://www.youtube.com/shorts/K9fFT80_L_k",
+        creatorUrl: "https://www.youtube.com/@CookingWithCJ"
+      },
+    },
+    {
+      id: "X5WTx_aWv5A",
+      name: "Crispy Beef Tacos",
+      description: "A home-kitchen take on Crispy Beef Tacos with tortillas, ground beef, taco-seasoning. Inspired by a verified Shorts post.",
+      minutes: 18,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Mexican", "Crispy"],
+      cuisine: "mexican",
+      ingredients: ["tortillas", "ground-beef", "taco-seasoning", "cheddar", "lettuce"],
+      qty: {"tortillas":"4", "ground-beef":"1/2 lb", "taco-seasoning":"1 tbsp", "cheddar":"1/2 cup", "lettuce":"4 leaves"},
+      steps: ["Cook beef with taco seasoning until the edges brown.", "Press tortillas around the filling in a hot pan.", "Toast seam side down until crisp and golden.", "Fill with lettuce and a little extra cheese before serving."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Crispy Beef Tacos",
+        creator: "The Golden Balance",
+        url: "https://www.youtube.com/shorts/X5WTx_aWv5A",
+        creatorUrl: "https://www.youtube.com/@thegoldenbalance"
+      },
+    },
+    {
+      id: "ntd_T3IiNpM",
+      name: "Chunky Guacamole",
+      description: "A home-kitchen take on Chunky Guacamole with avocado, lime, onion. Inspired by a verified Shorts post.",
+      minutes: 8,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Mexican", "No cook"],
+      cuisine: "mexican",
+      ingredients: ["avocado", "lime", "onion", "tomato", "cilantro", "salt"],
+      qty: {"avocado":"To taste", "lime":"1", "onion":"1", "tomato":"2", "cilantro":"1 handful", "salt":"To taste"},
+      steps: ["Mash avocados with lime juice and salt.", "Fold in diced onion and tomato.", "Add chopped cilantro and taste for salt.", "Serve right away with warm tortillas or chips."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "How to Make the Best Guacamole 🥑 Quick and Easy Recipe #shorts",
+        creator: "Love Kari Cooking",
+        url: "https://www.youtube.com/shorts/ntd_T3IiNpM",
+        creatorUrl: "https://www.youtube.com/@LoveKariCooking"
+      },
+    },
+    {
+      id: "bfLpPu-Xslc",
+      name: "Chicken Enchiladas",
+      description: "A home-kitchen take on Chicken Enchiladas with tortillas, chicken, salsa. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Mexican", "Baked"],
+      cuisine: "mexican",
+      ingredients: ["tortillas", "chicken", "salsa", "cheddar", "onion", "garlic"],
+      qty: {"tortillas":"4", "chicken":"1 lb", "salsa":"1/2 cup", "cheddar":"1/2 cup", "onion":"1", "garlic":"3 cloves"},
+      steps: ["Shred cooked chicken and mix with softened onion and garlic.", "Warm tortillas so they bend without cracking.", "Roll chicken into each tortilla and place seam down in a dish.", "Cover with salsa and cheddar, then bake until bubbling."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "The Best Authentic Chicken Enchiladas #shorts #recipe  #mexicanfood",
+        creator: "Lounging with Lenny",
+        url: "https://www.youtube.com/shorts/bfLpPu-Xslc",
+        creatorUrl: "https://www.youtube.com/@loungingwithlenny"
+      },
+    },
+    {
+      id: "MOKg1qDRhtw",
+      name: "Thai Basil Chicken",
+      description: "A home-kitchen take on Thai Basil Chicken with chicken, Basil, garlic. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.9,
+      tags: ["Thai", "Classic"],
+      cuisine: "thai",
+      ingredients: ["chicken", "basil", "garlic", "soy-sauce", "oyster-sauce", "fish-sauce", "rice", "chili-flakes"],
+      qty: {"chicken":"1 lb", "basil":"1 handful", "garlic":"3 cloves", "soy-sauce":"2 tbsp", "oyster-sauce":"1 tbsp", "fish-sauce":"1 tbsp", "rice":"1 cup", "chili-flakes":"1/2 tsp"},
+      steps: ["Mince chicken and smash garlic into a rough paste.", "Stir fry garlic until fragrant, then add chicken and cook until no pink remains.", "Add soy, oyster sauce, fish sauce, and chili flakes.", "Toss in basil off the heat and serve over rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Pad Kra Pao: Thai basil chicken in 20 Minutes",
+        creator: "All My recipes",
+        url: "https://www.youtube.com/shorts/MOKg1qDRhtw",
+        creatorUrl: "https://www.youtube.com/@allmyrecipes"
+      },
+    },
+    {
+      id: "WjkFRxWT7us",
+      name: "Sticky Thai Chicken",
+      description: "A home-kitchen take on Sticky Thai Chicken with chicken, soy sauce, honey. Inspired by a verified Shorts post.",
+      minutes: 22,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Thai", "Quick"],
+      cuisine: "thai",
+      ingredients: ["chicken", "soy-sauce", "honey", "garlic", "lime", "rice"],
+      qty: {"chicken":"1 lb", "soy-sauce":"2 tbsp", "honey":"1 tbsp", "garlic":"3 cloves", "lime":"1", "rice":"1 cup"},
+      steps: ["Slice chicken into thin strips and pat dry.", "Sear in a hot pan until browned on both sides.", "Add soy, honey, and garlic, then simmer until the sauce clings.", "Finish with lime juice and serve with rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Here Is an Easy Thai Chicken Dish Anyone Can Make",
+        creator: "ThatDudeCanCook",
+        url: "https://www.youtube.com/shorts/WjkFRxWT7us",
+        creatorUrl: "https://www.youtube.com/@thatdudecancook"
+      },
+    },
+    {
+      id: "lQSt_TBfBvU",
+      name: "Pad Thai Noodles",
+      description: "A home-kitchen take on Pad Thai Noodles with rice noodles, shrimp, eggs. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Thai", "Noodles"],
+      cuisine: "thai",
+      ingredients: ["rice-noodles", "shrimp", "egg", "bean-sprouts", "peanut-butter", "fish-sauce", "lime"],
+      qty: {"rice-noodles":"6 oz", "shrimp":"1/2 lb", "egg":"2", "bean-sprouts":"To taste", "peanut-butter":"2 tbsp", "fish-sauce":"1 tbsp", "lime":"1"},
+      steps: ["Soak rice noodles until pliable, then drain.", "Scramble egg in a hot pan and push it to one side.", "Sear shrimp, then add noodles with fish sauce and peanut butter.", "Toss with bean sprouts and finish with lime."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "PAD THAI 🔥🇹🇭 #Thailand #StreetFood #RiceNoodles",
+        creator: "Brendan Pang",
+        url: "https://www.youtube.com/shorts/lQSt_TBfBvU",
+        creatorUrl: "https://www.youtube.com/@brendan_pang"
+      },
+    },
+    {
+      id: "9IND6VImqRM",
+      name: "Weeknight Pad Thai",
+      description: "A home-kitchen take on Weeknight Pad Thai with rice noodles, chicken, eggs. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Thai", "Noodles"],
+      cuisine: "thai",
+      ingredients: ["rice-noodles", "chicken", "egg", "bean-sprouts", "soy-sauce", "fish-sauce", "lime"],
+      qty: {"rice-noodles":"6 oz", "chicken":"1 lb", "egg":"2", "bean-sprouts":"To taste", "soy-sauce":"2 tbsp", "fish-sauce":"1 tbsp", "lime":"1"},
+      steps: ["Soak rice noodles in warm water while you slice chicken.", "Scramble egg in a wide pan, then sear the chicken.", "Add drained noodles with soy and fish sauce.", "Toss in bean sprouts and squeeze over lime."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "How to make Pad Thai | Thailand | 1-min Recipe Video #shorts",
+        creator: "Prof Mele",
+        url: "https://www.youtube.com/shorts/9IND6VImqRM",
+        creatorUrl: "https://www.youtube.com/@profmele"
+      },
+    },
+    {
+      id: "_U54ghWAfm4",
+      name: "Green Curry Chicken",
+      description: "A home-kitchen take on Green Curry Chicken with chicken, Curry paste, coconut milk. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Thai", "Curry"],
+      cuisine: "thai",
+      ingredients: ["chicken", "curry-paste", "coconut-milk", "basil", "rice", "lime"],
+      qty: {"chicken":"1 lb", "curry-paste":"2 tbsp", "coconut-milk":"1 can", "basil":"1 handful", "rice":"1 cup", "lime":"1"},
+      steps: ["Fry curry paste in a little oil until it smells fragrant.", "Add coconut milk and simmer 3 minutes.", "Stir in chicken pieces and cook until tender.", "Toss in basil and serve with rice and lime."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Uncle Roger Approved Thai Green Curry",
+        creator: "mrnigelng",
+        url: "https://www.youtube.com/shorts/_U54ghWAfm4",
+        creatorUrl: "https://www.youtube.com/@mrnigelng"
+      },
+    },
+    {
+      id: "8NMX0V1oQQo",
+      name: "Coconut Green Curry",
+      description: "A home-kitchen take on Coconut Green Curry with chicken, Curry paste, coconut milk. Inspired by a verified Shorts post.",
+      minutes: 28,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Thai", "Curry"],
+      cuisine: "thai",
+      ingredients: ["chicken", "curry-paste", "coconut-milk", "bell-pepper", "basil", "rice"],
+      qty: {"chicken":"1 lb", "curry-paste":"2 tbsp", "coconut-milk":"1 can", "bell-pepper":"1", "basil":"1 handful", "rice":"1 cup"},
+      steps: ["Bloom curry paste in oil for 1 minute.", "Pour in coconut milk and bring to a gentle simmer.", "Add chicken and bell pepper and cook until the chicken is done.", "Fold in basil and serve over rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "The secret to making amazing Thai Green Curry at home starts here",
+        creator: "Jon Kung",
+        url: "https://www.youtube.com/shorts/8NMX0V1oQQo",
+        creatorUrl: "https://www.youtube.com/@jonkung"
+      },
+    },
+    {
+      id: "UPNUVLKxGKQ",
+      name: "Butter Chicken",
+      description: "A home-kitchen take on Butter Chicken with chicken, Yogurt, tomato. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.9,
+      tags: ["Indian", "Classic"],
+      cuisine: "indian",
+      ingredients: ["chicken", "yogurt", "tomato", "butter", "cream", "garam-masala", "garlic", "ginger", "rice"],
+      qty: {"chicken":"1 lb", "yogurt":"1/2 cup", "tomato":"2", "butter":"2 tbsp", "cream":"1/4 cup", "garam-masala":"1 tsp", "garlic":"3 cloves", "ginger":"1 tbsp", "rice":"1 cup"},
+      steps: ["Marinate chicken in yogurt, garlic, ginger, and garam masala for 10 minutes.", "Simmer crushed tomato with butter until smooth.", "Add chicken and cook gently until tender.", "Stir in cream and serve with rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "30 Minute Butter Chicken",
+        creator: "Nick's Kitchen",
+        url: "https://www.youtube.com/shorts/UPNUVLKxGKQ",
+        creatorUrl: "https://www.youtube.com/@NicksKitchen"
+      },
+    },
+    {
+      id: "Gjbr4jUhQag",
+      name: "Quick Butter Chicken",
+      description: "A home-kitchen take on Quick Butter Chicken with chicken, tomato, butter. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Indian", "Quick"],
+      cuisine: "indian",
+      ingredients: ["chicken", "tomato", "butter", "yogurt", "garam-masala", "garlic", "rice"],
+      qty: {"chicken":"1 lb", "tomato":"2", "butter":"2 tbsp", "yogurt":"1/2 cup", "garam-masala":"1 tsp", "garlic":"3 cloves", "rice":"1 cup"},
+      steps: ["Sear small chicken pieces until browned.", "Add tomato, butter, garlic, and garam masala.", "Simmer until the sauce thickens and the chicken cooks through.", "Stir in yogurt on low heat and serve with rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Easy Butter Chicken Recipe",
+        creator: "Kikifoodies",
+        url: "https://www.youtube.com/shorts/Gjbr4jUhQag",
+        creatorUrl: "https://www.youtube.com/@Kikifoodies"
+      },
+    },
+    {
+      id: "1TV2rFi-xTM",
+      name: "Paneer Biryani",
+      description: "A home-kitchen take on Paneer Biryani with Paneer, rice, Yogurt. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Indian", "One pot"],
+      cuisine: "indian",
+      ingredients: ["paneer", "rice", "yogurt", "onion", "garlic", "garam-masala", "butter"],
+      qty: {"paneer":"8 oz", "rice":"1 cup", "yogurt":"1/2 cup", "onion":"1", "garlic":"3 cloves", "garam-masala":"1 tsp", "butter":"2 tbsp"},
+      steps: ["Cook rice until just tender and drain.", "Brown onion and garlic in butter with garam masala.", "Fold in paneer and yogurt, then layer with rice.", "Cover and steam 8 minutes before fluffing."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Paneer Biryani #shorts",
+        creator: "Crispy Hut",
+        url: "https://www.youtube.com/shorts/1TV2rFi-xTM",
+        creatorUrl: "https://www.youtube.com/@CrispyHut"
+      },
+    },
+    {
+      id: "1YTVMJw8gX8",
+      name: "Paneer Butter Masala",
+      description: "A home-kitchen take on Paneer Butter Masala with Paneer, tomato, butter. Inspired by a verified Shorts post.",
+      minutes: 28,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Indian", "Curry"],
+      cuisine: "indian",
+      ingredients: ["paneer", "tomato", "butter", "cream", "garam-masala", "onion", "garlic", "rice"],
+      qty: {"paneer":"8 oz", "tomato":"2", "butter":"2 tbsp", "cream":"1/4 cup", "garam-masala":"1 tsp", "onion":"1", "garlic":"3 cloves", "rice":"1 cup"},
+      steps: ["Soften onion and garlic in butter.", "Add crushed tomato and garam masala, then simmer until glossy.", "Stir in cream and paneer cubes.", "Cook 5 minutes and serve with rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Paneer Butter Masala | Creamy & Rich Dhaba Style at Home! 🧈🧀🍛 #trending #butterpaneer #kk@cocina",
+        creator: "KK@Cocina",
+        url: "https://www.youtube.com/shorts/1YTVMJw8gX8",
+        creatorUrl: "https://www.youtube.com/@KajalMassey-z6i"
+      },
+    },
+    {
+      id: "xJGua1EXa2E",
+      name: "Chicken Dum Biryani",
+      description: "A home-kitchen take on Chicken Dum Biryani with chicken, rice, Yogurt. Inspired by a verified Shorts post.",
+      minutes: 45,
+      difficulty: "Medium",
+      score: 4.9,
+      tags: ["Indian", "One pot"],
+      cuisine: "indian",
+      ingredients: ["chicken", "rice", "yogurt", "onion", "garlic", "garam-masala", "butter"],
+      qty: {"chicken":"1 lb", "rice":"1 cup", "yogurt":"1/2 cup", "onion":"1", "garlic":"3 cloves", "garam-masala":"1 tsp", "butter":"2 tbsp"},
+      steps: ["Marinate chicken in yogurt, garlic, and garam masala.", "Parboil rice and drain.", "Brown onion in butter, then add chicken and cook until mostly done.", "Layer rice over chicken, cover, and steam until fluffy."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Chicken Biryani Recipe 😍 | Restaurant Style Chicken Dum Biryani #Shorts",
+        creator: "iQRA Kitchen With Mukim Ali",
+        url: "https://www.youtube.com/shorts/xJGua1EXa2E",
+        creatorUrl: "https://www.youtube.com/@mukimalimumbai"
+      },
+    },
+    {
+      id: "o8alviRcY4A",
+      name: "Speedy Chicken Biryani",
+      description: "A home-kitchen take on Speedy Chicken Biryani with chicken, rice, onion. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Indian", "One pot"],
+      cuisine: "indian",
+      ingredients: ["chicken", "rice", "onion", "tomato", "curry-powder", "yogurt", "garlic"],
+      qty: {"chicken":"1 lb", "rice":"1 cup", "onion":"1", "tomato":"2", "curry-powder":"To taste", "yogurt":"1/2 cup", "garlic":"3 cloves"},
+      steps: ["Cook rice until just tender.", "Brown onion and garlic, then add chicken and curry powder.", "Stir in tomato and yogurt and simmer until chicken is done.", "Fold through rice and steam covered 5 minutes."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Quick & Easy Chicken Biryani Recipe By Cooking With Passion #homemade #viralvideo #biryani #cooking",
+        creator: "Cooking with passion",
+        url: "https://www.youtube.com/shorts/o8alviRcY4A",
+        creatorUrl: "https://www.youtube.com/@cookingwithpassion"
+      },
+    },
+    {
+      id: "v4-Nh3FaTes",
+      name: "Vietnamese Pickled Carrot and Daikon",
+      description: "A home-kitchen take on Vietnamese Pickled Carrot and Daikon with carrot, daikon, rice vinegar. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Vietnamese", "No cook"],
+      cuisine: "vietnamese",
+      ingredients: ["carrot", "daikon", "rice-vinegar", "brown-sugar", "salt"],
+      qty: {"carrot":"2", "daikon":"1 cup", "rice-vinegar":"2 tbsp", "brown-sugar":"1 tbsp", "salt":"To taste"},
+      steps: ["Julienne carrot and daikon into thin matchsticks.", "Whisk rice vinegar with sugar and salt until dissolved.", "Pack vegetables into a jar and pour over the brine.", "Chill 20 minutes or serve right away on sandwiches."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "🥕 You NEED This in Your Life and in your Banh Mi! Do Chua Recipe #shorts  |  Rack of Lam",
+        creator: "Rack of Lam",
+        url: "https://www.youtube.com/shorts/v4-Nh3FaTes",
+        creatorUrl: "https://www.youtube.com/@rackoflam"
+      },
+    },
+    {
+      id: "VleyRuEGwFU",
+      name: "Banh Mi Sandwich",
+      description: "A home-kitchen take on Banh Mi Sandwich with bread, ham, cucumber. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Vietnamese", "Lunch"],
+      cuisine: "vietnamese",
+      ingredients: ["bread", "ham", "cucumber", "carrot", "cilantro", "mayo", "soy-sauce"],
+      qty: {"bread":"4 slices", "ham":"4 slices", "cucumber":"1", "carrot":"2", "cilantro":"1 handful", "mayo":"To taste", "soy-sauce":"2 tbsp"},
+      steps: ["Toast bread until crisp at the edges.", "Spread with mayo and a little soy sauce.", "Layer in ham, cucumber, carrot, and cilantro.", "Press gently and slice before serving."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Bánh mì #shorts",
+        creator: "Andy Cooks",
+        url: "https://www.youtube.com/shorts/VleyRuEGwFU",
+        creatorUrl: "https://www.youtube.com/@andy_cooks"
+      },
+    },
+    {
+      id: "j--pRQRJoYs",
+      name: "Gammon Banh Mi",
+      description: "A home-kitchen take on Gammon Banh Mi with bread, ham, lettuce. Inspired by a verified Shorts post.",
+      minutes: 18,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Vietnamese", "Lunch"],
+      cuisine: "vietnamese",
+      ingredients: ["bread", "ham", "lettuce", "cucumber", "mayo", "soy-sauce"],
+      qty: {"bread":"4 slices", "ham":"4 slices", "lettuce":"4 leaves", "cucumber":"1", "mayo":"To taste", "soy-sauce":"2 tbsp"},
+      steps: ["Warm the bread in a dry pan until the crust crackles.", "Sear sliced ham until the edges brown.", "Spread mayo and soy sauce inside the bread.", "Stack ham, lettuce, and cucumber, then close and slice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Gammon Banh Mi Recipe - Easy Homemade Sandwich",
+        creator: "Phil and H",
+        url: "https://www.youtube.com/shorts/j--pRQRJoYs",
+        creatorUrl: "https://www.youtube.com/@PhilandH"
+      },
+    },
+    {
+      id: "jmzUJCON6T0",
+      name: "Weeknight Pho",
+      description: "A home-kitchen take on Weeknight Pho with noodles, beef, onion. Inspired by a verified Shorts post.",
+      minutes: 60,
+      difficulty: "Medium",
+      score: 4.8,
+      tags: ["Vietnamese", "Soup"],
+      cuisine: "vietnamese",
+      ingredients: ["noodles", "beef", "onion", "ginger", "soy-sauce", "fish-sauce", "basil", "bean-sprouts", "lime"],
+      qty: {"noodles":"8 oz", "beef":"1/2 lb", "onion":"1", "ginger":"1 tbsp", "soy-sauce":"2 tbsp", "fish-sauce":"1 tbsp", "basil":"1 handful", "bean-sprouts":"To taste", "lime":"1"},
+      steps: ["Char onion and ginger in a dry pan until fragrant.", "Simmer with water, soy sauce, and fish sauce for 40 minutes.", "Cook noodles separately and divide into bowls.", "Add sliced beef, hot broth, herbs, sprouts, and lime."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "My 1 Hour Pho Recipe",
+        creator: "Quang Tran",
+        url: "https://www.youtube.com/shorts/jmzUJCON6T0",
+        creatorUrl: "https://www.youtube.com/@QuangTran."
+      },
+    },
+    {
+      id: "p4ZWKi5iXs8",
+      name: "Vietnamese Summer Rolls",
+      description: "A home-kitchen take on Vietnamese Summer Rolls with Rice paper, shrimp, rice noodles. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Vietnamese", "Fresh"],
+      cuisine: "vietnamese",
+      ingredients: ["rice-paper", "shrimp", "rice-noodles", "lettuce", "cucumber", "mint", "peanut-butter", "fish-sauce"],
+      qty: {"rice-paper":"8 sheets", "shrimp":"1/2 lb", "rice-noodles":"6 oz", "lettuce":"4 leaves", "cucumber":"1", "mint":"1 handful", "peanut-butter":"2 tbsp", "fish-sauce":"1 tbsp"},
+      steps: ["Cook shrimp and rice noodles, then cool them.", "Soak rice paper sheets in warm water until soft.", "Layer lettuce, noodles, shrimp, cucumber, and mint.", "Roll tightly and serve with a peanut and fish sauce dip."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "VIETNAMESE SUMMER ROLLS - Gỏi cuốn #shorts #short #recipe #food",
+        creator: "Bubba Cookle",
+        url: "https://www.youtube.com/shorts/p4ZWKi5iXs8",
+        creatorUrl: "https://www.youtube.com/@bubbacookle6314"
+      },
+    },
+    {
+      id: "C_im3trEVfs",
+      name: "Vietnamese Egg Terrine",
+      description: "A home-kitchen take on Vietnamese Egg Terrine with eggs, scallion, fish sauce. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Vietnamese", "Eggs"],
+      cuisine: "vietnamese",
+      ingredients: ["egg", "scallion", "fish-sauce", "black-pepper", "rice"],
+      qty: {"egg":"2", "scallion":"2", "fish-sauce":"1 tbsp", "black-pepper":"To taste", "rice":"1 cup"},
+      steps: ["Whisk eggs with fish sauce, black pepper, and scallion.", "Pour into a small greased dish.", "Steam gently until the center is just set.", "Cool slightly, slice, and serve with rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Vietnamese Egg Terrine | Chả Trứng Hấp #shorts #vietnamesefood #vietnamesecuisine #eggs",
+        creator: "Chef Tu David Phu",
+        url: "https://www.youtube.com/shorts/C_im3trEVfs",
+        creatorUrl: "https://www.youtube.com/@cheftudavidphu"
+      },
+    },
+    {
+      id: "kOIgrBHIqtU",
+      name: "Greek Chicken Gyros",
+      description: "A home-kitchen take on Greek Chicken Gyros with chicken, Pita bread, Yogurt. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Greek", "Weeknight"],
+      cuisine: "greek",
+      ingredients: ["chicken", "pita", "yogurt", "cucumber", "tomato", "garlic", "lemon"],
+      qty: {"chicken":"1 lb", "pita":"2", "yogurt":"1/2 cup", "cucumber":"1", "tomato":"2", "garlic":"3 cloves", "lemon":"1"},
+      steps: ["Cook chicken with garlic and lemon until tender, then shred.", "Mix yogurt with grated cucumber and garlic.", "Warm pita in a dry pan.", "Fill with chicken, yogurt sauce, tomato, and onion if you like."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Kid approved crockpot Greek chicken. Have a fun supper by making gyros",
+        creator: "Make It Easy Foods",
+        url: "https://www.youtube.com/shorts/kOIgrBHIqtU",
+        creatorUrl: "https://www.youtube.com/@makeiteasyfoods5031"
+      },
+    },
+    {
+      id: "bvICeeeG7B4",
+      name: "Chicken Souvlaki",
+      description: "A home-kitchen take on Chicken Souvlaki with chicken, bell pepper, onion. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Greek", "Grill"],
+      cuisine: "greek",
+      ingredients: ["chicken", "bell-pepper", "onion", "lemon", "garlic", "pita", "yogurt"],
+      qty: {"chicken":"1 lb", "bell-pepper":"1", "onion":"1", "lemon":"1", "garlic":"3 cloves", "pita":"2", "yogurt":"1/2 cup"},
+      steps: ["Cube chicken and toss with lemon, garlic, and oil.", "Thread chicken with bell pepper and onion onto skewers.", "Cook in a hot pan or under a broiler until browned.", "Serve in pita with yogurt."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Chicken Souvlaki",
+        creator: "The Golden Balance",
+        url: "https://www.youtube.com/shorts/bvICeeeG7B4",
+        creatorUrl: "https://www.youtube.com/@thegoldenbalance"
+      },
+    },
+    {
+      id: "yJi7Ercn2Ms",
+      name: "Greek Salad",
+      description: "A home-kitchen take on Greek Salad with cucumber, tomato, onion. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Greek", "No cook"],
+      cuisine: "greek",
+      ingredients: ["cucumber", "tomato", "onion", "feta", "parsley", "oil", "lemon"],
+      qty: {"cucumber":"1", "tomato":"2", "onion":"1", "feta":"1/3 cup", "parsley":"1 handful", "oil":"For cooking", "lemon":"1"},
+      steps: ["Chop cucumber, tomato, and onion into bite size pieces.", "Add feta and chopped parsley.", "Whisk oil with lemon juice and a pinch of salt.", "Toss just before serving so the vegetables stay crisp."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Fresh, crunchy and so easy to make - Greek Salad a perfect healthy meal in minutes #GreekSalad",
+        creator: "My Kitchen Stories",
+        url: "https://www.youtube.com/shorts/yJi7Ercn2Ms",
+        creatorUrl: "https://www.youtube.com/@mykitchenstories761"
+      },
+    },
+    {
+      id: "a0kHvzxJcsU",
+      name: "Tzatziki",
+      description: "A home-kitchen take on Tzatziki with Yogurt, cucumber, garlic. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Greek", "Dip"],
+      cuisine: "greek",
+      ingredients: ["yogurt", "cucumber", "garlic", "lemon", "parsley"],
+      qty: {"yogurt":"1/2 cup", "cucumber":"1", "garlic":"3 cloves", "lemon":"1", "parsley":"1 handful"},
+      steps: ["Grate cucumber and squeeze out the extra water.", "Mix with yogurt, minced garlic, and lemon.", "Add parsley and salt to taste.", "Chill 10 minutes before serving."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "High Protein Tzatziki Recipe   Easy Whipped Feta Greek Sauce",
+        creator: "Fit Men Cook",
+        url: "https://www.youtube.com/shorts/a0kHvzxJcsU",
+        creatorUrl: "https://www.youtube.com/@fitmencook"
+      },
+    },
+    {
+      id: "8FKLeqbHcCY",
+      name: "Weeknight Moussaka",
+      description: "A home-kitchen take on Weeknight Moussaka with eggplant, potato, ground beef. Inspired by a verified Shorts post.",
+      minutes: 50,
+      difficulty: "Medium",
+      score: 4.7,
+      tags: ["Greek", "Baked"],
+      cuisine: "greek",
+      ingredients: ["eggplant", "potato", "ground-beef", "tomato", "onion", "feta", "parmesan"],
+      qty: {"eggplant":"1", "potato":"2", "ground-beef":"1/2 lb", "tomato":"2", "onion":"1", "feta":"1/3 cup", "parmesan":"1/4 cup"},
+      steps: ["Slice eggplant and potato, then roast or pan cook until tender.", "Brown beef with onion and tomato until thick.", "Layer vegetables and meat in a baking dish.", "Top with feta and parmesan, then bake until browned."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Moussaka - The Greek Eggplant Lasagna",
+        creator: "NONAS EVOO",
+        url: "https://www.youtube.com/shorts/8FKLeqbHcCY",
+        creatorUrl: "https://www.youtube.com/@NONASEVOO"
+      },
+    },
+    {
+      id: "TsqJMSy5pMs",
+      name: "Spanakopita",
+      description: "A home-kitchen take on Spanakopita with Spinach, Phyllo dough, feta. Inspired by a verified Shorts post.",
+      minutes: 45,
+      difficulty: "Medium",
+      score: 4.8,
+      tags: ["Greek", "Baked"],
+      cuisine: "greek",
+      ingredients: ["spinach", "phyllo", "feta", "egg", "onion", "butter"],
+      qty: {"spinach":"2 cups", "phyllo":"6 sheets", "feta":"1/3 cup", "egg":"2", "onion":"1", "butter":"2 tbsp"},
+      steps: ["Wilt spinach and squeeze out the water.", "Mix with feta, egg, and softened onion.", "Layer phyllo sheets with a little butter and add the filling.", "Fold into a pie and bake until golden."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Spanakopita (Greek Spinach Pie!) #recipe #spanakopita #shorts",
+        creator: "The Mediterranean Dish",
+        url: "https://www.youtube.com/shorts/TsqJMSy5pMs",
+        creatorUrl: "https://www.youtube.com/@TheMediterraneanDish"
+      },
+    },
+    {
+      id: "c17XWzLg1kA",
+      name: "Homemade Crepes",
+      description: "A home-kitchen take on Homemade Crepes with flour, milk, eggs. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["French", "Classic"],
+      cuisine: "french",
+      ingredients: ["flour", "milk", "egg", "butter", "brown-sugar", "salt"],
+      qty: {"flour":"1 cup", "milk":"1 cup", "egg":"2", "butter":"2 tbsp", "brown-sugar":"1 tbsp", "salt":"To taste"},
+      steps: ["Whisk flour, milk, eggs, sugar, and salt into a smooth batter.", "Rest the batter 10 minutes while the pan heats.", "Melt a little butter and ladle in a thin layer of batter.", "Flip once the edges set and cook the second side."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Easy Homemade Crepes #shorts",
+        creator: "In The Kitchen With Matt",
+        url: "https://www.youtube.com/shorts/c17XWzLg1kA",
+        creatorUrl: "https://www.youtube.com/@inthekitchenwithmatt"
+      },
+    },
+    {
+      id: "BRIiFQu6MxY",
+      name: "French Crepes",
+      description: "A home-kitchen take on French Crepes with flour, milk, eggs. Inspired by a verified Shorts post.",
+      minutes: 18,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["French", "Classic"],
+      cuisine: "french",
+      ingredients: ["flour", "milk", "egg", "butter", "brown-sugar"],
+      qty: {"flour":"1 cup", "milk":"1 cup", "egg":"2", "butter":"2 tbsp", "brown-sugar":"1 tbsp"},
+      steps: ["Make a thin batter with flour, milk, and eggs.", "Add melted butter and a little sugar.", "Cook a small ladle in a hot buttered pan.", "Flip and fill with whatever you like."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Common FRENCH CRÊPES RECIPE _  LEARN FRENCH  while COOKING  - EASY FRENCH CRÊPE RECIPE",
+        creator: "Learn French with Stephanie",
+        url: "https://www.youtube.com/shorts/BRIiFQu6MxY",
+        creatorUrl: "https://www.youtube.com/@learnfrenchwithstephanie."
+      },
+    },
+    {
+      id: "iAQLzE8orBg",
+      name: "Classic French Crepes",
+      description: "A home-kitchen take on Classic French Crepes with flour, milk, eggs. Inspired by a verified Shorts post.",
+      minutes: 16,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["French", "Breakfast"],
+      cuisine: "french",
+      ingredients: ["flour", "milk", "egg", "butter", "salt"],
+      qty: {"flour":"1 cup", "milk":"1 cup", "egg":"2", "butter":"2 tbsp", "salt":"To taste"},
+      steps: ["Whisk eggs with milk, then add flour and salt.", "Melt butter into the batter.", "Cook thin crepes in a hot pan.", "Stack under a towel while you finish the batch."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Easy French Crêpes for Bastille Day | 3-2-1 Classic Recipe",
+        creator: "Le Chef's Wife",
+        url: "https://www.youtube.com/shorts/iAQLzE8orBg",
+        creatorUrl: "https://www.youtube.com/@lechefswife5684"
+      },
+    },
+    {
+      id: "Wsb6EmPFHng",
+      name: "Dessert Crepes",
+      description: "A home-kitchen take on Dessert Crepes with flour, milk, eggs. Inspired by a verified Shorts post.",
+      minutes: 18,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["French", "Dessert"],
+      cuisine: "french",
+      ingredients: ["flour", "milk", "egg", "butter", "brown-sugar", "chocolate"],
+      qty: {"flour":"1 cup", "milk":"1 cup", "egg":"2", "butter":"2 tbsp", "brown-sugar":"1 tbsp", "chocolate":"2 tbsp"},
+      steps: ["Make a sweet crepe batter with flour, milk, egg, and sugar.", "Cook each crepe until lightly golden.", "Spread with melted chocolate while warm.", "Fold into triangles and serve."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Enjoy FIFA With Delicious French Dessert Crepe  #shorts #recipe #dessert #delicious",
+        creator: "Madhu's Kitchen Bng",
+        url: "https://www.youtube.com/shorts/Wsb6EmPFHng",
+        creatorUrl: "https://www.youtube.com/@MadhusKitchenBng"
+      },
+    },
+    {
+      id: "xEM_EBpPNO0",
+      name: "Ratatouille",
+      description: "A home-kitchen take on Ratatouille with eggplant, tomato, bell pepper. Inspired by a verified Shorts post.",
+      minutes: 40,
+      difficulty: "Medium",
+      score: 4.8,
+      tags: ["French", "Vegetables"],
+      cuisine: "french",
+      ingredients: ["eggplant", "tomato", "bell-pepper", "onion", "garlic", "parsley", "oil"],
+      qty: {"eggplant":"1", "tomato":"2", "bell-pepper":"1", "onion":"1", "garlic":"3 cloves", "parsley":"1 handful", "oil":"For cooking"},
+      steps: ["Slice eggplant, tomato, and bell pepper into thin rounds.", "Soften onion and garlic in oil in a wide pan.", "Layer the vegetables in the pan and season lightly.", "Cover and simmer until tender, then finish with parsley."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Making the movie-accurate Ratatouille at home 🥘✨ #ratatouille #recipe #pixar",
+        creator: "Cooking With Anadi",
+        url: "https://www.youtube.com/shorts/xEM_EBpPNO0",
+        creatorUrl: "https://www.youtube.com/@CookingwithAnadi"
+      },
+    },
+    {
+      id: "PYEPMlCvdWs",
+      name: "Croissant French Toast",
+      description: "A home-kitchen take on Croissant French Toast with bread, eggs, milk. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["French", "Breakfast"],
+      cuisine: "french",
+      ingredients: ["bread", "egg", "milk", "butter", "brown-sugar"],
+      qty: {"bread":"4 slices", "egg":"2", "milk":"1 cup", "butter":"2 tbsp", "brown-sugar":"1 tbsp"},
+      steps: ["Split day old croissants or rich bread.", "Whisk egg with milk and sugar.", "Soak each piece briefly, then cook in butter.", "Brown both sides and serve warm."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "How to Make Croissant French Toast|Beakfast|Brunch #shorts #quickrecipes #wwblueplan #recipes",
+        creator: "Amina in the Kitchen",
+        url: "https://www.youtube.com/shorts/PYEPMlCvdWs",
+        creatorUrl: "https://www.youtube.com/@aminainthekitchen"
+      },
+    },
+    {
+      id: "91lAER-Na4Q",
+      name: "Spanish Omelette",
+      description: "A home-kitchen take on Spanish Omelette with potato, eggs, onion. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Spanish", "Classic"],
+      cuisine: "spanish",
+      ingredients: ["potato", "egg", "onion", "oil", "salt"],
+      qty: {"potato":"2", "egg":"2", "onion":"1", "oil":"For cooking", "salt":"To taste"},
+      steps: ["Slice potato thinly and cook slowly in oil with onion until tender.", "Beat eggs with salt in a large bowl.", "Drain the potatoes and fold them into the eggs.", "Cook gently on both sides until set but still soft."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Spanish Omelette | Tortilla de Patatas | Easy Breakfast Recipes #shorts #spanishomelette",
+        creator: "HomeCookingShow",
+        url: "https://www.youtube.com/shorts/91lAER-Na4Q",
+        creatorUrl: "https://www.youtube.com/@HomeCookingShow"
+      },
+    },
+    {
+      id: "xSr-mnxLuKY",
+      name: "Tortilla de Patatas",
+      description: "A home-kitchen take on Tortilla de Patatas with potato, eggs, onion. Inspired by a verified Shorts post.",
+      minutes: 28,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Spanish", "Classic"],
+      cuisine: "spanish",
+      ingredients: ["potato", "egg", "onion", "oil"],
+      qty: {"potato":"2", "egg":"2", "onion":"1", "oil":"For cooking"},
+      steps: ["Cook sliced potato and onion in oil until soft.", "Drain well and cool a few minutes.", "Mix with beaten eggs and salt.", "Cook in a nonstick pan, flip once, and serve warm or room temperature."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "How to make Tortilla de Patatas 🇪🇸 #kusinaniaiza #tortilladepatatas #tortillaespañola",
+        creator: "Kusina ni Aiza",
+        url: "https://www.youtube.com/shorts/xSr-mnxLuKY",
+        creatorUrl: "https://www.youtube.com/@aizaskitchen23"
+      },
+    },
+    {
+      id: "9IuxFwRZHH0",
+      name: "Blistered Padron Peppers",
+      description: "A home-kitchen take on Blistered Padron Peppers with bell pepper, oil, salt. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Spanish", "Tapas"],
+      cuisine: "spanish",
+      ingredients: ["bell-pepper", "oil", "salt"],
+      qty: {"bell-pepper":"1", "oil":"For cooking", "salt":"To taste"},
+      steps: ["Use small peppers or sliced bell pepper pieces.", "Heat a thin layer of oil in a skillet.", "Cook until the skins blister and soften.", "Sprinkle with salt and serve as a quick tapa."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Pimientos de Padrón, unos pican y otros no 😝🌶😋",
+        creator: "Cocina fácil con MJ",
+        url: "https://www.youtube.com/shorts/9IuxFwRZHH0",
+        creatorUrl: "https://www.youtube.com/@cocinafacilconmj"
+      },
+    },
+    {
+      id: "Xy_LDFtod1Q",
+      name: "Spanish Tapas Plate",
+      description: "A home-kitchen take on Spanish Tapas Plate with bread, tomato, cheddar. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Spanish", "Tapas"],
+      cuisine: "spanish",
+      ingredients: ["bread", "tomato", "cheddar", "ham", "egg", "parsley"],
+      qty: {"bread":"4 slices", "tomato":"2", "cheddar":"1/2 cup", "ham":"4 slices", "egg":"2", "parsley":"1 handful"},
+      steps: ["Toast bread until crisp.", "Rub with tomato and top with ham or cheese.", "Add a hard boiled egg if you like.", "Finish with parsley and serve small plates."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "9 Classic Spanish Tapas to Try #Shorts",
+        creator: "AmigoFoods",
+        url: "https://www.youtube.com/shorts/Xy_LDFtod1Q",
+        creatorUrl: "https://www.youtube.com/@AmigoFoods"
+      },
+    },
+    {
+      id: "58H-eVIpr9c",
+      name: "Patatas Bravas",
+      description: "A home-kitchen take on Patatas Bravas with potato, tomato, garlic. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Spanish", "Tapas"],
+      cuisine: "spanish",
+      ingredients: ["potato", "tomato", "garlic", "paprika", "oil", "parsley"],
+      qty: {"potato":"2", "tomato":"2", "garlic":"3 cloves", "paprika":"1 tsp", "oil":"For cooking", "parsley":"1 handful"},
+      steps: ["Cut potato into chunks and roast or fry until crisp.", "Simmer tomato with garlic and paprika into a quick sauce.", "Spoon sauce over the hot potatoes.", "Finish with parsley and serve."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Patatas Bravas, Croquetas & Spanish Tortilla  #asmr #satisfying",
+        creator: "SatisfyBites",
+        url: "https://www.youtube.com/shorts/58H-eVIpr9c",
+        creatorUrl: "https://www.youtube.com/@SatisfyBites07"
+      },
+    },
+    {
+      id: "IYnv_9nQA9U",
+      name: "Simple Spanish Tortilla",
+      description: "A home-kitchen take on Simple Spanish Tortilla with potato, eggs, onion. Inspired by a verified Shorts post.",
+      minutes: 26,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Spanish", "Eggs"],
+      cuisine: "spanish",
+      ingredients: ["potato", "egg", "onion", "oil", "salt"],
+      qty: {"potato":"2", "egg":"2", "onion":"1", "oil":"For cooking", "salt":"To taste"},
+      steps: ["Fry sliced potato and onion gently until golden.", "Drain and mix into beaten eggs.", "Cook the mixture in a nonstick pan over low heat.", "Flip once and cook until the center is set."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Making Tortilla de Patatas",
+        creator: "Nadine Bico",
+        url: "https://www.youtube.com/shorts/IYnv_9nQA9U",
+        creatorUrl: "https://www.youtube.com/@Nadinevocals"
+      },
+    },
+    {
+      id: "eE2qZoA3Ew4",
+      name: "Chicken Adobo",
+      description: "A home-kitchen take on Chicken Adobo with chicken, soy sauce, Vinegar. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.9,
+      tags: ["Filipino", "Classic"],
+      cuisine: "filipino",
+      ingredients: ["chicken", "soy-sauce", "vinegar", "garlic", "bay-leaf", "black-pepper", "rice"],
+      qty: {"chicken":"1 lb", "soy-sauce":"2 tbsp", "vinegar":"2 tbsp", "garlic":"3 cloves", "bay-leaf":"1 leaf", "black-pepper":"To taste", "rice":"1 cup"},
+      steps: ["Pat chicken dry and brown it lightly.", "Add soy sauce, vinegar, garlic, bay leaf, and black pepper.", "Simmer uncovered until the sauce reduces and coats the chicken.", "Serve with rice and spoon over the sauce."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "My family's favorite FILIPINO CHICKEN ADOBO recipe #shorts",
+        creator: "RoseAustinCooks",
+        url: "https://www.youtube.com/shorts/eE2qZoA3Ew4",
+        creatorUrl: "https://www.youtube.com/@RoseAustinCooks"
+      },
+    },
+    {
+      id: "-QD-4hpTUJY",
+      name: "Crispy Chicken Adobo",
+      description: "A home-kitchen take on Crispy Chicken Adobo with chicken, soy sauce, Vinegar. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Filipino", "Classic"],
+      cuisine: "filipino",
+      ingredients: ["chicken", "soy-sauce", "vinegar", "garlic", "bay-leaf", "rice"],
+      qty: {"chicken":"1 lb", "soy-sauce":"2 tbsp", "vinegar":"2 tbsp", "garlic":"3 cloves", "bay-leaf":"1 leaf", "rice":"1 cup"},
+      steps: ["Simmer chicken with soy, vinegar, garlic, and bay leaf until tender.", "Remove the chicken and reduce the sauce.", "Return chicken to the pan and brown in the reduced sauce.", "Serve with rice and the pan juices."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Stop Making Chicken Adobo Wrong (Do This Instead) #Shorts #recipe #Filipino",
+        creator: "Cooking With Mr. Cooper",
+        url: "https://www.youtube.com/shorts/-QD-4hpTUJY",
+        creatorUrl: "https://www.youtube.com/@CookingwithMrCooper"
+      },
+    },
+    {
+      id: "JoFK7hwrmuA",
+      name: "Adobo with Eggs",
+      description: "A home-kitchen take on Adobo with Eggs with chicken, eggs, soy sauce. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Filipino", "One pot"],
+      cuisine: "filipino",
+      ingredients: ["chicken", "egg", "soy-sauce", "vinegar", "garlic", "rice"],
+      qty: {"chicken":"1 lb", "egg":"2", "soy-sauce":"2 tbsp", "vinegar":"2 tbsp", "garlic":"3 cloves", "rice":"1 cup"},
+      steps: ["Brown chicken pieces in a little oil.", "Add soy, vinegar, and garlic, then simmer until cooked through.", "Add peeled hard boiled eggs to the sauce.", "Warm through and serve over rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "The Only Chicken Adobo Recipe You’ll Ever Need",
+        creator: "Chili Pepper Madness",
+        url: "https://www.youtube.com/shorts/JoFK7hwrmuA",
+        creatorUrl: "https://www.youtube.com/@ChiliPepperMadness"
+      },
+    },
+    {
+      id: "gwNY6A31yx8",
+      name: "Lumpiang Shanghai",
+      description: "A home-kitchen take on Lumpiang Shanghai with Spring roll wrappers, Pork, cabbage. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Filipino", "Snack"],
+      cuisine: "filipino",
+      ingredients: ["spring-roll-wrappers", "pork", "cabbage", "carrot", "soy-sauce", "oil"],
+      qty: {"spring-roll-wrappers":"8 sheets", "pork":"1/2 lb", "cabbage":"2 cups", "carrot":"2", "soy-sauce":"2 tbsp", "oil":"For cooking"},
+      steps: ["Mix ground pork with shredded cabbage, carrot, and soy sauce.", "Spoon filling onto wrappers and roll tightly.", "Fry in hot oil until golden and crisp.", "Drain well and serve with a simple dipping sauce."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Lumpiang Shanghai Recipe 🥢 | Filipino Spring Rolls #Shorts",
+        creator: "Yummy Kitchen",
+        url: "https://www.youtube.com/shorts/gwNY6A31yx8",
+        creatorUrl: "https://www.youtube.com/@YummyKitchenTV"
+      },
+    },
+    {
+      id: "seSofKZb95A",
+      name: "Cheesy Lumpia",
+      description: "A home-kitchen take on Cheesy Lumpia with Spring roll wrappers, bacon, cheddar. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Filipino", "Snack"],
+      cuisine: "filipino",
+      ingredients: ["spring-roll-wrappers", "bacon", "cheddar", "cream-cheese", "oil"],
+      qty: {"spring-roll-wrappers":"8 sheets", "bacon":"4 slices", "cheddar":"1/2 cup", "cream-cheese":"2 tbsp", "oil":"For cooking"},
+      steps: ["Cook bacon until crisp and chop it fine.", "Mix with cheddar and cream cheese.", "Roll small spoonfuls in wrappers, folding the edges tight.", "Fry until golden and let the cheese set before biting."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Bacon, Sweet Longanisa & Cheese LumpiaCrispy/Cheesy & Savory Sweet Filipino Spring Rolls  #pinoyfood",
+        creator: "FOOD RECIPE BY FERDZ",
+        url: "https://www.youtube.com/shorts/seSofKZb95A",
+        creatorUrl: "https://www.youtube.com/@FOODRECIPEBYFERDZ"
+      },
+    },
+    {
+      id: "0oDk1c8o5x0",
+      name: "Filipino Chicken and Rice",
+      description: "A home-kitchen take on Filipino Chicken and Rice with chicken, rice, soy sauce. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Filipino", "Meal prep"],
+      cuisine: "filipino",
+      ingredients: ["chicken", "rice", "soy-sauce", "garlic", "egg", "bay-leaf"],
+      qty: {"chicken":"1 lb", "rice":"1 cup", "soy-sauce":"2 tbsp", "garlic":"3 cloves", "egg":"2", "bay-leaf":"1 leaf"},
+      steps: ["Cook rice and keep it warm.", "Simmer chicken with soy, garlic, bay leaf, and water until tender.", "Shred the chicken and boil the eggs.", "Pack into bowls with rice and sauce."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Filipino Comfort Food Meal Prep",
+        creator: "Matt Santos",
+        url: "https://www.youtube.com/shorts/0oDk1c8o5x0",
+        creatorUrl: "https://www.youtube.com/@DrMattCooks"
+      },
+    },
+    {
+      id: "QkbQqA-nmRY",
+      name: "Turkish Menemen",
+      description: "A home-kitchen take on Turkish Menemen with eggs, tomato, bell pepper. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Turkish", "Breakfast"],
+      cuisine: "turkish",
+      ingredients: ["egg", "tomato", "bell-pepper", "onion", "garlic", "parsley", "bread"],
+      qty: {"egg":"2", "tomato":"2", "bell-pepper":"1", "onion":"1", "garlic":"3 cloves", "parsley":"1 handful", "bread":"4 slices"},
+      steps: ["Soften onion and garlic in oil.", "Add tomato and bell pepper and cook until saucy.", "Push the vegetables aside and scramble in the eggs.", "Stir everything together and finish with parsley."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Ready in Minutes! Turkish Menemen | Easy Turkish Breakfast Recipe #shorts #quickrecipe #easyrecipe",
+        creator: "Hot Plate by Hiba",
+        url: "https://www.youtube.com/shorts/QkbQqA-nmRY",
+        creatorUrl: "https://www.youtube.com/@byHibaZuhaib"
+      },
+    },
+    {
+      id: "ytM-GpnDwzM",
+      name: "Cheesy Menemen",
+      description: "A home-kitchen take on Cheesy Menemen with eggs, tomato, bell pepper. Inspired by a verified Shorts post.",
+      minutes: 22,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Turkish", "Breakfast"],
+      cuisine: "turkish",
+      ingredients: ["egg", "tomato", "bell-pepper", "feta", "parsley", "bread"],
+      qty: {"egg":"2", "tomato":"2", "bell-pepper":"1", "feta":"1/3 cup", "parsley":"1 handful", "bread":"4 slices"},
+      steps: ["Cook tomato and bell pepper down in a pan.", "Beat eggs and pour them over the vegetables.", "Crumble over feta and cover until soft set.", "Sprinkle with parsley and serve with bread."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Yummy Menemen Recipe 🍳Turkish One-pan Breakfast #shorts",
+        creator: "Yumchief",
+        url: "https://www.youtube.com/shorts/ytM-GpnDwzM",
+        creatorUrl: "https://www.youtube.com/@yumchief"
+      },
+    },
+    {
+      id: "nzO-HI0z8Ew",
+      name: "One Pan Menemen",
+      description: "A home-kitchen take on One Pan Menemen with eggs, tomato, onion. Inspired by a verified Shorts post.",
+      minutes: 18,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Turkish", "Quick"],
+      cuisine: "turkish",
+      ingredients: ["egg", "tomato", "onion", "bell-pepper", "oil", "bread"],
+      qty: {"egg":"2", "tomato":"2", "onion":"1", "bell-pepper":"1", "oil":"For cooking", "bread":"4 slices"},
+      steps: ["Warm oil and soften onion and tomato.", "Add bell pepper and cook until the pan is saucy.", "Scramble in eggs gently, keeping them soft.", "Serve straight from the pan with bread."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Make this Turkish Menemen for breakfast! #shorts #breakfast #recipe",
+        creator: "The Food Flamingo",
+        url: "https://www.youtube.com/shorts/nzO-HI0z8Ew",
+        creatorUrl: "https://www.youtube.com/@thefoodflamingo"
+      },
+    },
+    {
+      id: "gEwOBwtzGgY",
+      name: "Speedy Menemen",
+      description: "A home-kitchen take on Speedy Menemen with eggs, tomato, bell pepper. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Turkish", "Quick"],
+      cuisine: "turkish",
+      ingredients: ["egg", "tomato", "bell-pepper", "garlic", "parsley", "bread"],
+      qty: {"egg":"2", "tomato":"2", "bell-pepper":"1", "garlic":"3 cloves", "parsley":"1 handful", "bread":"4 slices"},
+      steps: ["Dice tomato and bell pepper small so they cook fast.", "Sauté with garlic until soft.", "Add beaten eggs and stir gently.", "Finish with parsley and serve warm."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Turkish Menemen! Recipe in bio",
+        creator: "Cooking with Kian",
+        url: "https://www.youtube.com/shorts/gEwOBwtzGgY",
+        creatorUrl: "https://www.youtube.com/@cookingwithkian"
+      },
+    },
+    {
+      id: "80X2vWiGDME",
+      name: "Iskender Style Chicken",
+      description: "A home-kitchen take on Iskender Style Chicken with chicken, Pita bread, Yogurt. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Turkish", "Comfort"],
+      cuisine: "turkish",
+      ingredients: ["chicken", "pita", "yogurt", "tomato", "butter", "garlic"],
+      qty: {"chicken":"1 lb", "pita":"2", "yogurt":"1/2 cup", "tomato":"2", "butter":"2 tbsp", "garlic":"3 cloves"},
+      steps: ["Cook chicken with garlic until browned and tender.", "Warm pita and cut it into strips.", "Spoon over tomato sauce and melted butter.", "Serve with yogurt on the side."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "This Iskender Kebap will make you forget other kebabs",
+        creator: "HK’s Keto & Low Carb Recipes",
+        url: "https://www.youtube.com/shorts/80X2vWiGDME",
+        creatorUrl: "https://www.youtube.com/@HKKetoRecipes"
+      },
+    },
+    {
+      id: "2IvM6au6iJo",
+      name: "Fried Lamb Kofte",
+      description: "A home-kitchen take on Fried Lamb Kofte with ground beef, parsley, onion. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Turkish", "Snack"],
+      cuisine: "turkish",
+      ingredients: ["ground-beef", "parsley", "onion", "garlic", "bread", "pita"],
+      qty: {"ground-beef":"1/2 lb", "parsley":"1 handful", "onion":"1", "garlic":"3 cloves", "bread":"4 slices", "pita":"2"},
+      steps: ["Mix minced meat with grated onion, garlic, parsley, and breadcrumbs.", "Shape into small oval patties.", "Pan fry until browned and cooked through.", "Serve in pita or with a simple salad."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Anatolian Feast - Fried Lamb Köfte -  Perfect with Turkish Wines",
+        creator: "My Culinary Journey",
+        url: "https://www.youtube.com/shorts/2IvM6au6iJo",
+        creatorUrl: "https://www.youtube.com/@HeribertTH"
+      },
+    },
+    {
+      id: "1NrWFRF3ly4",
+      name: "Creole Jambalaya",
+      description: "A home-kitchen take on Creole Jambalaya with rice, chicken, shrimp. Inspired by a verified Shorts post.",
+      minutes: 40,
+      difficulty: "Medium",
+      score: 4.8,
+      tags: ["Cajun", "One pot"],
+      cuisine: "cajun",
+      ingredients: ["rice", "chicken", "shrimp", "tomato", "bell-pepper", "onion", "celery", "cajun-seasoning"],
+      qty: {"rice":"1 cup", "chicken":"1 lb", "shrimp":"1/2 lb", "tomato":"2", "bell-pepper":"1", "onion":"1", "celery":"To taste", "cajun-seasoning":"1 tbsp"},
+      steps: ["Brown chicken in a large pot with cajun seasoning.", "Add onion, celery, and bell pepper and cook until soft.", "Stir in tomato, rice, and water, then simmer covered.", "Add shrimp at the end and cook until pink."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Creole Jambalaya🎭🦐🔥 #short #jambalaya #creole #jambalayarecipe #recipe",
+        creator: "MF Cookin",
+        url: "https://www.youtube.com/shorts/1NrWFRF3ly4",
+        creatorUrl: "https://www.youtube.com/@mfcookin"
+      },
+    },
+    {
+      id: "0X7ChuHFMEQ",
+      name: "Spicy Jambalaya",
+      description: "A home-kitchen take on Spicy Jambalaya with rice, chicken, sausage. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Cajun", "One pot"],
+      cuisine: "cajun",
+      ingredients: ["rice", "chicken", "sausage", "tomato", "onion", "celery", "cajun-seasoning"],
+      qty: {"rice":"1 cup", "chicken":"1 lb", "sausage":"2 links", "tomato":"2", "onion":"1", "celery":"To taste", "cajun-seasoning":"1 tbsp"},
+      steps: ["Slice sausage and brown it with chicken.", "Add onion, celery, and cajun seasoning.", "Stir in tomato and rice, then add water and simmer.", "Cook until rice is tender and liquid is absorbed."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Spicy Creole Jambalaya Recipe! #cooking #foodie #recipe",
+        creator: "Cooking With Mr. Cooper",
+        url: "https://www.youtube.com/shorts/0X7ChuHFMEQ",
+        creatorUrl: "https://www.youtube.com/@CookingwithMrCooper"
+      },
+    },
+    {
+      id: "YRy_M_8VsJU",
+      name: "One Pot Jambalaya",
+      description: "A home-kitchen take on One Pot Jambalaya with rice, shrimp, sausage. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Cajun", "One pot"],
+      cuisine: "cajun",
+      ingredients: ["rice", "shrimp", "sausage", "tomato", "bell-pepper", "onion", "cajun-seasoning"],
+      qty: {"rice":"1 cup", "shrimp":"1/2 lb", "sausage":"2 links", "tomato":"2", "bell-pepper":"1", "onion":"1", "cajun-seasoning":"1 tbsp"},
+      steps: ["Brown sausage in a pot, then add onion and bell pepper.", "Stir in cajun seasoning, tomato, rice, and water.", "Simmer covered until the rice is nearly tender.", "Add shrimp and cook until just pink."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "How to Make Jambalaya-Easy Jambalaya Recipe",
+        creator: "Onyx Food Hill",
+        url: "https://www.youtube.com/shorts/YRy_M_8VsJU",
+        creatorUrl: "https://www.youtube.com/@OnyxFoodHill"
+      },
+    },
+    {
+      id: "ycUcazPzWH4",
+      name: "Chicken Sausage Jambalaya",
+      description: "A home-kitchen take on Chicken Sausage Jambalaya with rice, chicken, sausage. Inspired by a verified Shorts post.",
+      minutes: 40,
+      difficulty: "Medium",
+      score: 4.7,
+      tags: ["Cajun", "One pot"],
+      cuisine: "cajun",
+      ingredients: ["rice", "chicken", "sausage", "tomato", "celery", "onion", "cajun-seasoning"],
+      qty: {"rice":"1 cup", "chicken":"1 lb", "sausage":"2 links", "tomato":"2", "celery":"To taste", "onion":"1", "cajun-seasoning":"1 tbsp"},
+      steps: ["Brown chicken sausage with onion and celery.", "Add cajun seasoning and tomato, scraping the pan.", "Stir in rice and water, then cover and simmer.", "Fluff once the liquid is gone and serve hot."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "One pot creole-style combination Jambalaya | Made with chicken sausage and seafood #neworleansfood",
+        creator: "Charlie Andrews",
+        url: "https://www.youtube.com/shorts/ycUcazPzWH4",
+        creatorUrl: "https://www.youtube.com/@CharlieTheCookAndrews"
+      },
+    },
+    {
+      id: "LPqMVkzzKOQ",
+      name: "Cabbage Jambalaya",
+      description: "A home-kitchen take on Cabbage Jambalaya with rice, chicken, sausage. Inspired by a verified Shorts post.",
+      minutes: 40,
+      difficulty: "Medium",
+      score: 4.6,
+      tags: ["Cajun", "One pot"],
+      cuisine: "cajun",
+      ingredients: ["rice", "chicken", "sausage", "cabbage", "onion", "cajun-seasoning"],
+      qty: {"rice":"1 cup", "chicken":"1 lb", "sausage":"2 links", "cabbage":"2 cups", "onion":"1", "cajun-seasoning":"1 tbsp"},
+      steps: ["Brown chicken and sausage in a wide pot.", "Add onion and cabbage and cook until wilted.", "Season with cajun spice, then add rice and water.", "Simmer covered until the rice is tender."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Cabbage, Chicken, & Smoked Sausage Jambalaya in this back porch cook off!",
+        creator: "Nicky Dimonde",
+        url: "https://www.youtube.com/shorts/LPqMVkzzKOQ",
+        creatorUrl: "https://www.youtube.com/@nickydimonde"
+      },
+    },
+    {
+      id: "Ic8ncwA33Yk",
+      name: "Shrimp Po Boy",
+      description: "A home-kitchen take on Shrimp Po Boy with bread, shrimp, lettuce. Inspired by a verified Shorts post.",
+      minutes: 20,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Cajun", "Sandwich"],
+      cuisine: "cajun",
+      ingredients: ["bread", "shrimp", "lettuce", "tomato", "mayo", "cajun-seasoning"],
+      qty: {"bread":"4 slices", "shrimp":"1/2 lb", "lettuce":"4 leaves", "tomato":"2", "mayo":"To taste", "cajun-seasoning":"1 tbsp"},
+      steps: ["Toss shrimp with cajun seasoning and pan cook until pink.", "Split and toast the bread.", "Spread with mayo and add lettuce and tomato.", "Pile on the shrimp and press the sandwich closed."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "best poboy ever #bayareafoodies",
+        creator: "Sachi (Lisa)",
+        url: "https://www.youtube.com/shorts/Ic8ncwA33Yk",
+        creatorUrl: "https://www.youtube.com/@foodandsachi"
+      },
+    },
+    {
+      id: "aB5SnA1_maM",
+      name: "Creamy Hummus",
+      description: "A home-kitchen take on Creamy Hummus with Chickpeas, sesame paste, lemon. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Middle Eastern", "Dip"],
+      cuisine: "middle-eastern",
+      ingredients: ["chickpeas", "sesame-paste", "lemon", "garlic", "oil", "salt"],
+      qty: {"chickpeas":"1 can", "sesame-paste":"2 tbsp", "lemon":"1", "garlic":"3 cloves", "oil":"For cooking", "salt":"To taste"},
+      steps: ["Drain and rinse chickpeas.", "Blend with sesame paste, lemon, garlic, and salt.", "Add cold water a spoonful at a time until smooth.", "Finish with oil and serve with warm bread."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Hummus Recipe #shorts",
+        creator: "Cooking with Coit",
+        url: "https://www.youtube.com/shorts/aB5SnA1_maM",
+        creatorUrl: "https://www.youtube.com/@cookingwithcoit"
+      },
+    },
+    {
+      id: "_-SfeUVo6PY",
+      name: "Quick Hummus",
+      description: "A home-kitchen take on Quick Hummus with Chickpeas, sesame paste, lemon. Inspired by a verified Shorts post.",
+      minutes: 8,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Middle Eastern", "Dip"],
+      cuisine: "middle-eastern",
+      ingredients: ["chickpeas", "sesame-paste", "lemon", "garlic", "parsley"],
+      qty: {"chickpeas":"1 can", "sesame-paste":"2 tbsp", "lemon":"1", "garlic":"3 cloves", "parsley":"1 handful"},
+      steps: ["Add chickpeas, sesame paste, lemon, and garlic to a blender.", "Blend until creamy, adding water as needed.", "Taste for salt and spoon into a bowl.", "Sprinkle with parsley."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Quick & Easy Hummus Recipe #Shorts",
+        creator: "Sivanslife",
+        url: "https://www.youtube.com/shorts/_-SfeUVo6PY",
+        creatorUrl: "https://www.youtube.com/@Sivanslife"
+      },
+    },
+    {
+      id: "0Uk2h61eLsw",
+      name: "Classic Hummus",
+      description: "A home-kitchen take on Classic Hummus with Chickpeas, sesame paste, lemon. Inspired by a verified Shorts post.",
+      minutes: 10,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Middle Eastern", "Dip"],
+      cuisine: "middle-eastern",
+      ingredients: ["chickpeas", "sesame-paste", "lemon", "garlic", "oil"],
+      qty: {"chickpeas":"1 can", "sesame-paste":"2 tbsp", "lemon":"1", "garlic":"3 cloves", "oil":"For cooking"},
+      steps: ["Blend chickpeas with sesame paste, lemon, and garlic.", "Drizzle in oil while the machine runs.", "Stop when the texture is light and smooth.", "Serve at room temperature."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Homemade Hummus Recipe l हम्मस बनाने का आसान तरीका  l #YouTubeShorts #Hummus #Shorts #Viral #howto",
+        creator: "Go Vegan Life",
+        url: "https://www.youtube.com/shorts/0Uk2h61eLsw",
+        creatorUrl: "https://www.youtube.com/@GoVeganLifeRecipes"
+      },
+    },
+    {
+      id: "_SO-U7z0FLI",
+      name: "Crispy Falafel",
+      description: "A home-kitchen take on Crispy Falafel with Chickpeas, parsley, onion. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Middle Eastern", "Snack"],
+      cuisine: "middle-eastern",
+      ingredients: ["chickpeas", "parsley", "onion", "garlic", "cumin", "flour", "oil"],
+      qty: {"chickpeas":"1 can", "parsley":"1 handful", "onion":"1", "garlic":"3 cloves", "cumin":"1 tsp", "flour":"1 cup", "oil":"For cooking"},
+      steps: ["Mash chickpeas with parsley, onion, garlic, and cumin.", "Add a little flour so the mixture holds.", "Shape into small balls or patties.", "Fry in hot oil until deeply golden."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Falafel",
+        creator: "Khalid Ahmad Khattak",
+        url: "https://www.youtube.com/shorts/_SO-U7z0FLI",
+        creatorUrl: "https://www.youtube.com/@KhalidAhmadKhattak"
+      },
+    },
+    {
+      id: "7ImFOxHokzc",
+      name: "Tabbouleh",
+      description: "A home-kitchen take on Tabbouleh with parsley, Bulgur, tomato. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Middle Eastern", "Salad"],
+      cuisine: "middle-eastern",
+      ingredients: ["parsley", "bulgur", "tomato", "cucumber", "lemon", "oil"],
+      qty: {"parsley":"1 handful", "bulgur":"1/2 cup", "tomato":"2", "cucumber":"1", "lemon":"1", "oil":"For cooking"},
+      steps: ["Soak bulgur in hot water until tender, then cool.", "Finely chop parsley and dice tomato and cucumber.", "Toss everything with lemon juice and oil.", "Season and serve fresh."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Tabouli (Parsley Salad with Bulgur)",
+        creator: "Nico's Recipes",
+        url: "https://www.youtube.com/shorts/7ImFOxHokzc",
+        creatorUrl: "https://www.youtube.com/@nico.recipes"
+      },
+    },
+    {
+      id: "MML2dgYVDyA",
+      name: "Lebanese Seven Spice Rice",
+      description: "A home-kitchen take on Lebanese Seven Spice Rice with rice, bell pepper, onion. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Middle Eastern", "Rice"],
+      cuisine: "middle-eastern",
+      ingredients: ["rice", "bell-pepper", "onion", "garlic", "cumin", "paprika", "parsley"],
+      qty: {"rice":"1 cup", "bell-pepper":"1", "onion":"1", "garlic":"3 cloves", "cumin":"1 tsp", "paprika":"1 tsp", "parsley":"1 handful"},
+      steps: ["Cook rice until tender.", "Soften onion, garlic, and bell pepper in oil.", "Add cumin and paprika and stir 1 minute.", "Fold in rice and parsley before serving."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "A secret ingredient in Lebanese food #shorts #spices #shortsvideo #foodie",
+        creator: "Cooking and Baking Around the Globe",
+        url: "https://www.youtube.com/shorts/MML2dgYVDyA",
+        creatorUrl: "https://www.youtube.com/@cookingandbakingaroundtheglobe"
+      },
+    },
+    {
+      id: "3mY9cDwe8Nk",
+      name: "Brazilian Brigadeiro",
+      description: "A home-kitchen take on Brazilian Brigadeiro with Condensed milk, Chocolate, butter. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Brazilian", "Dessert"],
+      cuisine: "brazilian",
+      ingredients: ["condensed-milk", "chocolate", "butter", "milk"],
+      qty: {"condensed-milk":"1 can", "chocolate":"2 tbsp", "butter":"2 tbsp", "milk":"1 cup"},
+      steps: ["Stir condensed milk, chocolate, butter, and milk in a pan.", "Cook over low heat until the mixture pulls away from the sides.", "Chill until firm enough to scoop.", "Roll into balls and coat with chocolate."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Brigadeiro recipe | Brazilian Chocolate Truffles #shorts",
+        creator: "In The Kitchen With Matt",
+        url: "https://www.youtube.com/shorts/3mY9cDwe8Nk",
+        creatorUrl: "https://www.youtube.com/@inthekitchenwithmatt"
+      },
+    },
+    {
+      id: "k3vmuqlJvNI",
+      name: "Chocolate Brigadeiro Bites",
+      description: "A home-kitchen take on Chocolate Brigadeiro Bites with Condensed milk, Chocolate, butter. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Brazilian", "Dessert"],
+      cuisine: "brazilian",
+      ingredients: ["condensed-milk", "chocolate", "butter", "milk"],
+      qty: {"condensed-milk":"1 can", "chocolate":"2 tbsp", "butter":"2 tbsp", "milk":"1 cup"},
+      steps: ["Mix condensed milk, chocolate, and butter in a small pot.", "Cook and stir until thick and glossy.", "Cool, then scoop into small portions.", "Roll each portion between your palms and serve chilled."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Brigadeiro with #Loureiro! #food #brazil #shorts #recipe",
+        creator: "Electra Mustaine",
+        url: "https://www.youtube.com/shorts/k3vmuqlJvNI",
+        creatorUrl: "https://www.youtube.com/@ElectraMustaine"
+      },
+    },
+    {
+      id: "a1ySAUellcQ",
+      name: "Pistachio Brigadeiro",
+      description: "A home-kitchen take on Pistachio Brigadeiro with Condensed milk, Chocolate, Pistachios. Inspired by a verified Shorts post.",
+      minutes: 18,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Brazilian", "Dessert"],
+      cuisine: "brazilian",
+      ingredients: ["condensed-milk", "chocolate", "pistachio", "butter"],
+      qty: {"condensed-milk":"1 can", "chocolate":"2 tbsp", "pistachio":"2 tbsp", "butter":"2 tbsp"},
+      steps: ["Cook condensed milk, chocolate, and butter until thick.", "Let the mixture cool enough to handle.", "Fold in chopped pistachios.", "Scoop into bite size balls."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Pistachio Brigadeiro Recipe #brigadeiro #pistachio #brazil #recipe #recipes #tasty",
+        creator: "Mattaroons",
+        url: "https://www.youtube.com/shorts/a1ySAUellcQ",
+        creatorUrl: "https://www.youtube.com/@Mattaroons"
+      },
+    },
+    {
+      id: "_zqpagS52D8",
+      name: "Pao de Queijo",
+      description: "A home-kitchen take on Pao de Queijo with Tapioca flour, cheddar, eggs. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Brazilian", "Baked"],
+      cuisine: "brazilian",
+      ingredients: ["tapioca-flour", "cheddar", "egg", "milk", "butter"],
+      qty: {"tapioca-flour":"1 cup", "cheddar":"1/2 cup", "egg":"2", "milk":"1 cup", "butter":"2 tbsp"},
+      steps: ["Warm milk and butter, then stir in tapioca flour.", "Beat in eggs until the dough is smooth.", "Fold in grated cheese.", "Scoop into small rounds and bake until puffed."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Pão De Queijo 🧀",
+        creator: "Tasty",
+        url: "https://www.youtube.com/shorts/_zqpagS52D8",
+        creatorUrl: "https://www.youtube.com/@buzzfeedtasty"
+      },
+    },
+    {
+      id: "WqK9tqE0B6E",
+      name: "Brazilian Cheese Balls",
+      description: "A home-kitchen take on Brazilian Cheese Balls with Tapioca flour, cheddar, eggs. Inspired by a verified Shorts post.",
+      minutes: 28,
+      difficulty: "Easy",
+      score: 4.7,
+      tags: ["Brazilian", "Baked"],
+      cuisine: "brazilian",
+      ingredients: ["tapioca-flour", "cheddar", "egg", "milk", "parmesan"],
+      qty: {"tapioca-flour":"1 cup", "cheddar":"1/2 cup", "egg":"2", "milk":"1 cup", "parmesan":"1/4 cup"},
+      steps: ["Mix tapioca flour with milk and melted butter.", "Add eggs one at a time until the dough comes together.", "Stir in both cheeses.", "Bake small balls until golden and chewy."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Pão de Queijo Recipe (Brazilian Cheese Balls)",
+        creator: "Kane Bergman",
+        url: "https://www.youtube.com/shorts/WqK9tqE0B6E",
+        creatorUrl: "https://www.youtube.com/@TastelessBaker"
+      },
+    },
+    {
+      id: "7y1UIVcURsI",
+      name: "Brazilian Fish Stew",
+      description: "A home-kitchen take on Brazilian Fish Stew with shrimp, tomato, onion. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Brazilian", "One pot"],
+      cuisine: "brazilian",
+      ingredients: ["shrimp", "tomato", "onion", "garlic", "coconut-milk", "rice"],
+      qty: {"shrimp":"1/2 lb", "tomato":"2", "onion":"1", "garlic":"3 cloves", "coconut-milk":"1 can", "rice":"1 cup"},
+      steps: ["Soften onion and garlic in a pot.", "Add tomato and cook until saucy.", "Pour in coconut milk and simmer with shrimp until cooked.", "Serve over rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Brazilian fish stew | #shorts | Spanish  mackerel fish stew",
+        creator: "Praba & Sujee's Kitchen",
+        url: "https://www.youtube.com/shorts/7y1UIVcURsI",
+        creatorUrl: "https://www.youtube.com/@prabasujeeskitchen"
+      },
+    },
+    {
+      id: "BEfIwvbmcqs",
+      name: "Jerk Chicken and Rice",
+      description: "A home-kitchen take on Jerk Chicken and Rice with chicken, rice, Jerk seasoning. Inspired by a verified Shorts post.",
+      minutes: 35,
+      difficulty: "Easy",
+      score: 4.8,
+      tags: ["Jamaican", "Classic"],
+      cuisine: "jamaican",
+      ingredients: ["chicken", "rice", "jerk-seasoning", "onion", "garlic", "scallion", "coconut-milk"],
+      qty: {"chicken":"1 lb", "rice":"1 cup", "jerk-seasoning":"1 tbsp", "onion":"1", "garlic":"3 cloves", "scallion":"2", "coconut-milk":"1 can"},
+      steps: ["Rub chicken with jerk seasoning, garlic, and scallion.", "Brown the chicken in a hot pan.", "Add coconut milk and onion, then simmer until tender.", "Serve with rice and the pan sauce."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Jamaican Jerk Chicken with rice recipe🐔🍗🍚🥘 #chicken #cooking #chickenrecipe #shorts",
+        creator: "Ashkan Sadeghi",
+        url: "https://www.youtube.com/shorts/BEfIwvbmcqs",
+        creatorUrl: "https://www.youtube.com/@ashkan_ws"
+      },
+    },
+    {
+      id: "mDyLdtk30J8",
+      name: "Oven Jerk Chicken",
+      description: "A home-kitchen take on Oven Jerk Chicken with chicken, Jerk seasoning, onion. Inspired by a verified Shorts post.",
+      minutes: 40,
+      difficulty: "Medium",
+      score: 4.7,
+      tags: ["Jamaican", "Baked"],
+      cuisine: "jamaican",
+      ingredients: ["chicken", "jerk-seasoning", "onion", "scallion", "lime", "rice"],
+      qty: {"chicken":"1 lb", "jerk-seasoning":"1 tbsp", "onion":"1", "scallion":"2", "lime":"1", "rice":"1 cup"},
+      steps: ["Coat chicken with jerk seasoning and a little oil.", "Add onion and scallion to the tray.", "Roast until browned and cooked through.", "Squeeze over lime and serve with rice."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Oven Jerk Chicken Recipe | Easy Smoky Jamaican Trick",
+        creator: "Jerk Tavern",
+        url: "https://www.youtube.com/shorts/mDyLdtk30J8",
+        creatorUrl: "https://www.youtube.com/@JerkTavern"
+      },
+    },
+    {
+      id: "0xw_s4WO3qY",
+      name: "Rice and Peas",
+      description: "A home-kitchen take on Rice and Peas with rice, coconut milk, onion. Inspired by a verified Shorts post.",
+      minutes: 45,
+      difficulty: "Medium",
+      score: 4.7,
+      tags: ["Jamaican", "One pot"],
+      cuisine: "jamaican",
+      ingredients: ["rice", "coconut-milk", "onion", "garlic", "scallion", "thyme"],
+      qty: {"rice":"1 cup", "coconut-milk":"1 can", "onion":"1", "garlic":"3 cloves", "scallion":"2", "thyme":"1 tsp"},
+      steps: ["Rinse rice and drain coconut milk, keeping the liquid.", "Simmer onion, garlic, scallion, and thyme with the coconut liquid.", "Add rice and the milk, then cook gently until tender.", "Fluff and serve with chicken or fish."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Jamaican Rice and Peas with Coconut Milk 🇯🇲 | Easy Sunday Dinner #shorts #riceandpeas",
+        creator: "Nkechi Ajaeroh, MPH",
+        url: "https://www.youtube.com/shorts/0xw_s4WO3qY",
+        creatorUrl: "https://www.youtube.com/@NkechiAjaeroh"
+      },
+    },
+    {
+      id: "4lYj6lRrWIs",
+      name: "Jerk Mushroom Rice",
+      description: "A home-kitchen take on Jerk Mushroom Rice with mushrooms, rice, coconut milk. Inspired by a verified Shorts post.",
+      minutes: 30,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Jamaican", "Vegetarian"],
+      cuisine: "jamaican",
+      ingredients: ["mushroom", "rice", "coconut-milk", "jerk-seasoning", "scallion"],
+      qty: {"mushroom":"8 oz", "rice":"1 cup", "coconut-milk":"1 can", "jerk-seasoning":"1 tbsp", "scallion":"2"},
+      steps: ["Cook rice with coconut milk until tender.", "Sauté mushrooms with jerk seasoning until browned.", "Shred the mushrooms and fold into the rice.", "Finish with scallion."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Shredded Jerk Mushrooms 🍄 and Coconut 🥥 Rice",
+        creator: "Nicky's Savory Vegan Eats",
+        url: "https://www.youtube.com/shorts/4lYj6lRrWIs",
+        creatorUrl: "https://www.youtube.com/@NickysSavoryVeganEats"
+      },
+    },
+    {
+      id: "YORyVa55w90",
+      name: "Jamaican Callaloo",
+      description: "A home-kitchen take on Jamaican Callaloo with Spinach, onion, tomato. Inspired by a verified Shorts post.",
+      minutes: 15,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Jamaican", "Side"],
+      cuisine: "jamaican",
+      ingredients: ["spinach", "onion", "tomato", "garlic", "thyme", "oil"],
+      qty: {"spinach":"2 cups", "onion":"1", "tomato":"2", "garlic":"3 cloves", "thyme":"1 tsp", "oil":"For cooking"},
+      steps: ["Wilt spinach in a pan with a little water.", "Soften onion, garlic, and thyme in oil.", "Add tomato and cook until saucy.", "Fold in the greens and season to taste."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Jamaican Callaloo",
+        creator: "caribbeanpot",
+        url: "https://www.youtube.com/shorts/YORyVa55w90",
+        creatorUrl: "https://www.youtube.com/@caribbeanpot"
+      },
+    },
+    {
+      id: "lPjTJjd3FJs",
+      name: "Jamaican Shrimp Patty",
+      description: "A home-kitchen take on Jamaican Shrimp Patty with shrimp, flour, bell pepper. Inspired by a verified Shorts post.",
+      minutes: 25,
+      difficulty: "Easy",
+      score: 4.6,
+      tags: ["Jamaican", "Snack"],
+      cuisine: "jamaican",
+      ingredients: ["shrimp", "flour", "bell-pepper", "onion", "scallion", "jerk-seasoning", "oil"],
+      qty: {"shrimp":"1/2 lb", "flour":"1 cup", "bell-pepper":"1", "onion":"1", "scallion":"2", "jerk-seasoning":"1 tbsp", "oil":"For cooking"},
+      steps: ["Chop cooked shrimp with onion, bell pepper, scallion, and jerk seasoning.", "Stir in flour to make a thick mixture.", "Shape into small patties and pan fry until crisp.", "Serve warm with a simple salad."],
+      source: {
+        platform: 'YouTube Shorts',
+        title: "Part 3 making Jamaican shrimp patty",
+        creator: "How we Rowes cook",
+        url: "https://www.youtube.com/shorts/lPjTJjd3FJs",
+        creatorUrl: "https://www.youtube.com/@Howwerowescook"
+      },
     }
   ];
 
@@ -3156,6 +4933,10 @@
     sortSelect: document.getElementById('sortSelect'),
     cuisineSelect: document.getElementById('cuisineSelect'),
     readyOnly: document.getElementById('readyOnly'),
+    resultsPanel: document.getElementById('resultsPanel'),
+    modeBtns: [...document.querySelectorAll('[data-mode]')],
+    shoppingBtn: document.getElementById('shoppingBtn'),
+    shoppingCount: document.getElementById('shoppingCount'),
     resultSummary: document.getElementById('resultSummary'),
     recipeGrid: document.getElementById('recipeGrid'),
     emptyState: document.getElementById('emptyState'),
@@ -3175,7 +4956,12 @@
     sourcesBtn: document.getElementById('sourcesBtn'),
     sourcesDialog: document.getElementById('sourcesDialog'),
     sourcesClose: document.getElementById('sourcesClose'),
-    sourceList: document.getElementById('sourceList')
+    sourceList: document.getElementById('sourceList'),
+    shoppingDialog: document.getElementById('shoppingDialog'),
+    shoppingClose: document.getElementById('shoppingClose'),
+    shoppingList: document.getElementById('shoppingList'),
+    copyShopping: document.getElementById('copyShopping'),
+    clearShopping: document.getElementById('clearShopping')
   };
 
   const state = {
@@ -3184,9 +4970,12 @@
     completed: loadSet(STORAGE.steps),
     category: 'All',
     query: '',
-    sort: 'best',
+    sort: 'taste',
     cuisine: 'all',
     readyOnly: false,
+    mode: 'pantry',
+    expanded: new Set(),
+    shopping: loadSet(STORAGE.shopping),
     currentRecipe: null,
     servings: 2,
     cooking: false,
@@ -3271,19 +5060,47 @@
     };
   }
 
+  function tasteRank(item) {
+    const readyBonus = state.mode === 'pantry' && item.status.ready ? 60 : 0;
+    return readyBonus + tasteScore(item.recipe) + item.status.coverage * 8;
+  }
+
   function rankedItems() {
     const allItems = RECIPES.map(recipe => ({ recipe, status: statusFor(recipe) }));
     const byKitchen = state.cuisine === 'all'
       ? allItems
       : allItems.filter(item => (item.recipe.cuisine || 'japanese') === state.cuisine);
-    const visible = state.readyOnly ? byKitchen.filter(item => item.status.ready) : byKitchen;
+    const visible = state.mode === 'pantry' && state.readyOnly
+      ? byKitchen.filter(item => item.status.ready)
+      : byKitchen;
     visible.sort((a, b) => {
-      if (state.sort === 'fast') return a.recipe.minutes - b.recipe.minutes || b.status.rank - a.status.rank;
-      if (state.sort === 'missing') return a.status.missing.length - b.status.missing.length || b.status.rank - a.status.rank;
-      if (state.sort === 'rating') return b.recipe.score - a.recipe.score || b.status.rank - a.status.rank;
-      return b.status.rank - a.status.rank;
+      if (state.sort === 'fast') return a.recipe.minutes - b.recipe.minutes || tasteRank(b) - tasteRank(a);
+      if (state.sort === 'missing') return a.status.missing.length - b.status.missing.length || tasteRank(b) - tasteRank(a);
+      if (state.sort === 'rating') return b.recipe.score - a.recipe.score || tasteRank(b) - tasteRank(a);
+      if (state.sort === 'best') return b.status.rank - a.status.rank;
+      return tasteRank(b) - tasteRank(a);
     });
     return visible;
+  }
+
+  function buildGroups(items) {
+    const groups = [];
+    const byKey = new Map();
+    items.forEach(item => {
+      const family = familyFor(item.recipe);
+      let group = byKey.get(family.key);
+      if (!group) {
+        group = { family, items: [] };
+        byKey.set(family.key, group);
+        groups.push(group);
+      }
+      group.items.push(item);
+    });
+    return groups;
+  }
+
+  function groupLimit() {
+    return state.mode === 'discovery' ? 3 : 2;
   }
 
   function matchesQuery(ingredient) {
@@ -3336,17 +5153,24 @@
     `).join('');
   }
 
-  function cardHTML(item, index) {
+  function cardHTML(item, index, extra) {
     const { recipe, status } = item;
     const saved = state.favorites.has(recipe.id);
+    const discovery = state.mode === 'discovery';
+    const shopItems = status.missing.filter(id => !PANTRY_FREEBIES.has(id));
     const missingCopy = status.missing.length ? `${status.missing.length} missing` : 'Ready now';
+    const badgeCopy = discovery ? (shopItems.length ? `${shopItems.length} to shop` : 'Ready now') : `${status.match}% match`;
+    const needCopy = discovery && shopItems.length ? `${shopItems.length} to shop` : missingCopy;
+    const shopButton = discovery && shopItems.length
+      ? `<button type="button" class="shop-btn" data-shop="${recipe.id}" aria-label="Add ingredients for ${recipe.name} to shopping list">Add ${shopItems.length} ingredients to list +</button>`
+      : '';
     return `
-      <article class="recipe-card">
+      <article class="recipe-card"${extra ? ' data-extra="true"' : ''}>
         <button type="button" class="card-image" data-open="${recipe.id}" aria-label="Open ${recipe.name} recipe">
           <img src="${thumbnailFor(recipe)}" alt="${thumbnailAlt(recipe)}" loading="lazy">
           ${index === 0 ? '<span class="top-badge">TOP PICK</span>' : ''}
           <span class="score-badge">★ ${recipe.score.toFixed(1)}</span>
-          <span class="match-badge">${status.match}% match</span>
+          <span class="match-badge${discovery ? ' shop-badge' : ''}">${badgeCopy}</span>
         </button>
         <div class="card-body">
           <div class="card-kicker"><span>${recipe.minutes} min</span><span>${recipe.difficulty}</span><span>${recipe.cuisine ? recipe.cuisine.charAt(0).toUpperCase() + recipe.cuisine.slice(1) : 'Japanese'}</span></div>
@@ -3355,8 +5179,9 @@
           <a class="source-link" href="${recipe.source.url}" target="_blank" rel="noopener noreferrer">YouTube Shorts source &#8599;</a>
           <div class="card-ingredients">
             <span class="mini-pill">${status.have.length} have</span>
-            <span class="mini-pill${status.missing.length ? ' need' : ''}">${missingCopy}</span>
+            <span class="mini-pill${status.missing.length ? ' need' : ''}">${needCopy}</span>
           </div>
+          ${shopButton}
           <div class="card-foot">
             <button type="button" class="card-btn" data-open="${recipe.id}">View recipe &#8594;</button>
             <button type="button" class="fav-btn${saved ? ' saved' : ''}" data-fav="${recipe.id}" aria-label="${saved ? 'Remove saved recipe' : 'Save recipe'}: ${recipe.name}">${saved ? '♥' : '♡'}</button>
@@ -3377,14 +5202,45 @@
 
     el.readyCount.textContent = String(readyTotal);
     el.emptyState.hidden = items.length > 0;
-    el.recipeGrid.innerHTML = items.map(cardHTML).join('');
 
-    if (!state.selected.size) {
-      el.resultSummary.textContent = `These are source linked Shorts recipes. Add a few ingredients to see personalized matches across ${kitchenLabel}.`;
+    const groups = buildGroups(items);
+    const limit = groupLimit();
+    let cursor = 0;
+    el.recipeGrid.innerHTML = groups.map(group => {
+      const key = group.family.key;
+      const expanded = state.expanded.has(key);
+      const hiddenCount = Math.max(0, group.items.length - limit);
+      const cards = group.items.map((item, i) => cardHTML(item, cursor++, !expanded && i >= limit)).join('');
+      const toggle = hiddenCount
+        ? expanded
+          ? `<button class="group-more" type="button" data-less="${key}">Show fewer &#8593;</button>`
+          : `<button class="group-more" type="button" data-more="${key}">Show ${hiddenCount} more ${group.family.label.toLowerCase()} &#8595;</button>`
+        : '';
+      return `
+        <section class="dish-group" data-group="${key}">
+          <div class="group-head">
+            <span class="group-icon" aria-hidden="true">${group.family.icon}</span>
+            <div class="group-copy">
+              <h3>${group.family.label}</h3>
+              <p>${group.items.length} ${group.items.length === 1 ? 'recipe' : 'recipes'}</p>
+            </div>
+          </div>
+          <div class="recipe-grid group-grid">${cards}</div>
+          ${toggle}
+        </section>
+      `;
+    }).join('');
+
+    renderShopping();
+
+    if (state.mode === 'discovery') {
+      el.resultSummary.textContent = `Discovery picks are curated foods worth cooking next, ranked by taste whether or not you have the ingredients. Add anything you need from a card, then switch back to Pantry matches when you are stocked.`;
+    } else if (!state.selected.size) {
+      el.resultSummary.textContent = `These are source linked Shorts recipes, grouped by dish and ordered with the best to cook first. Add a few ingredients to see personalized matches across ${kitchenLabel}.`;
     } else if (readyTotal > 0) {
-      el.resultSummary.textContent = `${readyTotal} of ${kitchenItems.length} ${kitchenLabel} are ready now. The rest show the smallest gaps first.`;
+      el.resultSummary.textContent = `${readyTotal} of ${kitchenItems.length} ${kitchenLabel} are ready now. Similar dishes are grouped and the best to cook rise to the top.`;
     } else {
-      el.resultSummary.textContent = 'Nothing is fully stocked yet. These are the closest fits, sorted by what you already have.';
+      el.resultSummary.textContent = 'Nothing is fully stocked yet. Similar dishes are grouped and the best ones to cook rise to the top.';
     }
   }
 
@@ -3393,6 +5249,70 @@
     renderIngredients();
     renderSelected();
     renderResults();
+  }
+
+  function shoppingItems() {
+    return INGREDIENTS.filter(ingredient => state.shopping.has(ingredient.id));
+  }
+
+  function renderShopping() {
+    const items = shoppingItems();
+    el.shoppingCount.textContent = String(items.length);
+    if (!items.length) {
+      el.shoppingList.innerHTML = '<p class="tray-empty">Nothing on the list yet. Switch to Discovery and add ingredients from a recipe you want to try.</p>';
+      return;
+    }
+    el.shoppingList.innerHTML = `
+      <ul class="shopping-rows">${items.map(ingredient => `
+        <li><span><b aria-hidden="true">${ingredient.emoji}</b> ${ingredient.name}</span><button type="button" data-remove-shop="${ingredient.id}" aria-label="Remove ${ingredient.name} from shopping list">&times;</button></li>
+      `).join('')}</ul>
+    `;
+  }
+
+  function addToShopping(recipeId) {
+    const recipe = recipeById.get(recipeId);
+    if (!recipe) return;
+    const missing = statusFor(recipe).missing.filter(id => !PANTRY_FREEBIES.has(id));
+    if (!missing.length) {
+      showToast('You already have everything for this one');
+      return;
+    }
+    missing.forEach(id => state.shopping.add(id));
+    saveSet(STORAGE.shopping, state.shopping);
+    renderShopping();
+    showToast(`${missing.length} ingredient${missing.length === 1 ? '' : 's'} added to your list`);
+  }
+
+  async function copyShopping() {
+    const names = shoppingItems().map(ingredient => ingredient.name);
+    if (!names.length) {
+      showToast('Shopping list is empty');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(names.join('\n'));
+      showToast('Shopping list copied');
+    } catch (error) {
+      showToast('Copy is unavailable in this browser');
+    }
+  }
+
+  function setMode(mode) {
+    if (state.mode === mode) return;
+    state.mode = mode;
+    state.expanded.clear();
+    el.resultsPanel.classList.toggle('discovery-mode', mode === 'discovery');
+    el.modeBtns.forEach(button => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    if (mode === 'discovery') {
+      state.sort = 'taste';
+      el.sortSelect.value = 'taste';
+    }
+    renderResults();
+    showToast(mode === 'discovery' ? 'Discovery: best foods to cook next' : 'Pantry matches');
   }
 
   function ingredientLine(id, factor) {
@@ -3544,6 +5464,7 @@
           <h3>Method</h3>
           <div class="steps-head-actions">
             <button class="mini-btn" type="button" id="copyMissing">Copy missing list</button>
+            <button class="mini-btn" type="button" id="addMissingToShopping">Add missing to shopping list</button>
             <button class="mini-btn primary" type="button" id="startCook">Start cooking mode</button>
           </div>
         </div>
@@ -3702,6 +5623,10 @@
     showToast('Pantry cleared');
   });
 
+  el.modeBtns.forEach(button => {
+    button.addEventListener('click', () => setMode(button.dataset.mode));
+  });
+
   el.sortSelect.addEventListener('change', event => {
     state.sort = event.target.value;
     renderResults();
@@ -3720,9 +5645,34 @@
   el.resetFilterBtn.addEventListener('click', () => {
     state.readyOnly = false;
     state.cuisine = 'all';
+    state.expanded.clear();
     el.readyOnly.checked = false;
     el.cuisineSelect.value = 'all';
     renderResults();
+  });
+
+  el.shoppingBtn.addEventListener('click', () => {
+    renderShopping();
+    openDialog(el.shoppingDialog);
+  });
+
+  el.shoppingClose.addEventListener('click', () => closeDialog(el.shoppingDialog));
+
+  el.copyShopping.addEventListener('click', copyShopping);
+
+  el.clearShopping.addEventListener('click', () => {
+    state.shopping.clear();
+    saveSet(STORAGE.shopping, state.shopping);
+    renderShopping();
+    showToast('Shopping list cleared');
+  });
+
+  el.shoppingList.addEventListener('click', event => {
+    const remove = event.target.closest('[data-remove-shop]');
+    if (!remove) return;
+    state.shopping.delete(remove.dataset.removeShop);
+    saveSet(STORAGE.shopping, state.shopping);
+    renderShopping();
   });
 
   el.surpriseBtn.addEventListener('click', () => {
@@ -3736,6 +5686,23 @@
   });
 
   el.recipeGrid.addEventListener('click', event => {
+    const more = event.target.closest('[data-more]');
+    if (more) {
+      state.expanded.add(more.dataset.more);
+      renderResults();
+      return;
+    }
+    const less = event.target.closest('[data-less]');
+    if (less) {
+      state.expanded.delete(less.dataset.less);
+      renderResults();
+      return;
+    }
+    const shop = event.target.closest('[data-shop]');
+    if (shop) {
+      addToShopping(shop.dataset.shop);
+      return;
+    }
     const open = event.target.closest('[data-open]');
     if (open) {
       openRecipe(open.dataset.open);
@@ -3787,6 +5754,11 @@
       return;
     }
 
+    if (event.target.closest('#addMissingToShopping')) {
+      addToShopping(recipe.id);
+      return;
+    }
+
     if (event.target.closest('#startCook')) {
       state.cooking = true;
       state.focusIndex = 0;
@@ -3829,7 +5801,7 @@
   el.sourcesBtn.addEventListener('click', () => openDialog(el.sourcesDialog));
   el.sourcesClose.addEventListener('click', () => closeDialog(el.sourcesDialog));
 
-  [el.recipeDialog, el.helpDialog, el.creditsDialog, el.sourcesDialog].forEach(dialog => {
+  [el.recipeDialog, el.helpDialog, el.creditsDialog, el.sourcesDialog, el.shoppingDialog].forEach(dialog => {
     dialog.addEventListener('click', event => {
       if (event.target === dialog) closeDialog(dialog);
     });
