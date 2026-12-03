@@ -84,11 +84,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const labels = ['FIG', 'MIS', 'DCF', '4.0', 'AI', 'VC', 'BofA', 'ROGO', '300', 'TRUMPET', 'CSV', 'SAS', 'CRE', 'AYCE', 'BU', 'SVG', 'CFA', 'HTML', 'TAB', 'PY'];
 
   const WEAPONS = [
-    { name: 'PULSE PISTOL', unlock: 0, cooldown: 250, mode: 'single', bolts: 1, color: '#38bdf8', thick: 3, rate: '4.0/s', radius: 1 },
-    { name: 'TRI-BURST', unlock: 6, cooldown: 470, mode: 'burst', bolts: 3, gap: 70, color: '#a78bfa', thick: 3, rate: '6.4/s', radius: 1 },
-    { name: 'ARC SMG', unlock: 11, cooldown: 95, mode: 'auto', bolts: 1, color: '#f6b95f', thick: 2.5, rate: '10.5/s', radius: 1 },
-    { name: 'RAIL LANCE', unlock: 19, cooldown: 850, mode: 'single', bolts: 1, color: '#f472b6', thick: 7, rate: '1.2/s', radius: 1.7 },
-    { name: 'NOVA STORM', unlock: 24, cooldown: 120, mode: 'spread', bolts: 5, gap: 22, color: '#a3e635', thick: 2.5, rate: '8.3/s', radius: 1.1 }
+    { name: 'PULSE PISTOL', unlock: 0, cooldown: 250, mode: 'single', bolts: 1, color: '#c8a44d', thick: 3, rate: '4.0/s', radius: 1 },
+    { name: 'TRI-BURST', unlock: 6, cooldown: 470, mode: 'burst', bolts: 3, gap: 70, color: '#e8cfa0', thick: 3, rate: '6.4/s', radius: 1 },
+    { name: 'ARC SMG', unlock: 11, cooldown: 95, mode: 'auto', bolts: 1, color: '#a37b32', thick: 2.5, rate: '10.5/s', radius: 1 },
+    { name: 'RAIL LANCE', unlock: 19, cooldown: 850, mode: 'single', bolts: 1, color: '#f0c75e', thick: 7, rate: '1.2/s', radius: 1.7 },
+    { name: 'NOVA STORM', unlock: 24, cooldown: 120, mode: 'spread', bolts: 5, gap: 22, color: '#d9b968', thick: 2.5, rate: '8.3/s', radius: 1.1 }
   ];
 
   const WEAPON_TIPS = [
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   // Hit sparks live on one canvas as crisp strokes, not soft glow sprites.
-  const FIREWORK_COLORS = ['#ffffff', '#22d3ee', '#c084fc', '#fb7185', '#fbbf24', '#34d399', '#a3e635', '#f472b6'];
+  const FIREWORK_COLORS = ['#ffffff', '#e8cfa0', '#b99a55', '#c96f52', '#e0b96a', '#b8a56a', '#d9b968', '#f0c75e'];
   let particles = [];
   let fxRunning = false;
   let fxLast = 0;
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tip = ultimateActive ? 'ULTIMATE ACTIVE // AUTO-FIRE ENGAGED' : WEAPON_TIPS[weaponIndex];
     if (introTip.textContent !== tip) introTip.textContent = tip;
-    const color = ultimateActive ? '#fbbf24' : weapon().color;
+    const color = ultimateActive ? '#e0b96a' : weapon().color;
     if (lastTipColor !== color) {
       introTip.style.setProperty('--tip', color);
       lastTipColor = color;
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
     spark.className = 'shot-spark';
     spark.style.left = `${x}px`;
     spark.style.top = `${y}px`;
-    spark.style.setProperty('--spark', color || '#38bdf8');
+    spark.style.setProperty('--spark', color || '#c8a44d');
     overlay.appendChild(spark);
     addTimer(() => spark.remove(), 360);
   }
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function fireBolt(x, y, withFlash) {
     if (!active) return;
     const w = ultimateActive
-      ? { ...weapon(), color: '#fbbf24', thick: 3.5, radius: 1.3, mode: 'auto' }
+      ? { ...weapon(), color: '#e0b96a', thick: 3.5, radius: 1.3, mode: 'auto' }
       : weapon();
     shots += 1;
     drawLaser(x, y, w, withFlash);
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const toast = document.createElement('div');
     toast.className = 'ult-toast';
-    toast.style.setProperty('--toast', '#fbbf24');
+    toast.style.setProperty('--toast', '#e0b96a');
     toast.innerHTML = '<b>ULTIMATE READY</b><span>DEPLOY FOR 3.2s OF AUTO-FIRE</span>';
     overlay.appendChild(toast);
     addTimer(() => toast.remove(), 1900);
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const goldenHit = target.golden && !ultimateSpent && !ultimateActive;
-    burst(x, y, goldenHit ? '#fbbf24' : weapon().color);
+    burst(x, y, goldenHit ? '#e0b96a' : weapon().color);
     if (goldenHit) grantUltimate(x, y);
     else popupAt(x, y, '+' + (100 + hits * 10));
     upgradeWeapon();
