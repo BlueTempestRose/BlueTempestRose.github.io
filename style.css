@@ -1308,6 +1308,41 @@ body[data-spotlight] [data-hi].spot-on {
   .nav-links a { white-space: nowrap; }
 }
 
+/* Life list teaser under the off-the-clock cards */
+.life-cta {
+  margin: 1.6rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.life-cta .mono {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.life-cta a {
+  font-family: var(--display, 'Barlow Condensed', 'Helvetica Neue', Arial, sans-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--red-ink, #7f6117);
+  text-decoration: none;
+  border-bottom: 2px solid var(--red, #c8a44d);
+  padding-bottom: 1px;
+  transition: color var(--ease, 0.2s ease), border-color var(--ease, 0.2s ease);
+}
+
+.life-cta a:hover {
+  color: var(--red-dark, #9d7c2c);
+  border-color: var(--red-dark, #9d7c2c);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

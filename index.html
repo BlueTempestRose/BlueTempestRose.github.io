@@ -293,6 +293,7 @@
       <button class="filter-btn" data-filter="ai">AI</button>
       <button class="filter-btn" data-filter="tools">Tools</button>
       <button class="filter-btn" data-filter="campus">Campus</button>
+      <button class="filter-btn" data-filter="life">Life</button>
     </div>
 
     <div class="projects-grid" id="projectsGrid">
@@ -396,6 +397,23 @@
           <span class="project-link no-link">2026 to Present</span>
         </div>
         <div class="card-actions"><button class="detail-btn" data-detail="diligence">View details <span>&#8594;</span></button></div>
+      </div>
+
+      <div class="project-card" data-tags="life tools" data-hi="neutral">
+        <div class="project-top">
+          <div class="project-header">
+            <h3 class="project-title">The Whole Life List</h3>
+            <span class="project-category">Life / Field guide</span>
+          </div>
+          <p class="project-desc">
+            161 things worth waking up for, ordered from free to once-in-a-lifetime across six price tiers. Filter by cost or life area, tick off what you have done, print it as a brochure, or hit draw-one for the days you cannot decide.
+          </p>
+        </div>
+        <div class="project-bottom">
+          <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Print</span></div>
+          <a href="life-list/index.html" target="_blank" rel="noopener noreferrer" class="project-link project-open">Open the guide &#8599;</a>
+        </div>
+        <div class="card-actions"><button class="detail-btn" data-detail="lifelist">View details <span>&#8594;</span></button></div>
       </div>
 
     </div>
@@ -564,6 +582,11 @@
         </div>
       </div>
     </div>
+
+    <p class="life-cta">
+      <span class="mono">The full list</span>
+      <a href="life-list/index.html">The Whole Life List &mdash; 161 things, cheapest first &#8599;</a>
+    </p>
 
     <p class="projects-note" style="margin-top:1.2rem">Photographs via Unsplash.</p>
 
@@ -1196,6 +1219,52 @@
     </div>
   </template>
 
+  <template id="detail-lifelist">
+    <p class="detail-kicker">Project / Life / Field guide</p>
+    <h2 class="detail-title">The Whole Life List</h2>
+    <p class="detail-sub">161 entries &middot; six price tiers &middot; ten life areas &middot; no build step</p>
+    <p class="detail-lede">I wanted a list that answered the question I actually ask on a free Saturday: what is worth doing next, and what does it cost? So I built a field guide to being alive, ordered from free to once-in-a-lifetime, with every entry small enough to start this week and big enough to aim a decade at.</p>
+
+    <div class="detail-metrics">
+      <div class="detail-metric"><strong>161</strong><span>Entries</span></div>
+      <div class="detail-metric"><strong>6</strong><span>Price tiers</span></div>
+      <div class="detail-metric"><strong>10</strong><span>Life areas</span></div>
+      <div class="detail-metric"><strong>0</strong><span>Build steps</span></div>
+    </div>
+
+    <div class="detail-note"><b>Honest label:</b> this is my personal list, not a prescription for anyone else and not advice on health, money, or safety. The prices are rough per-person ranges, the time estimates are guesses, and the whole thing is meant to be argued with and edited.</div>
+
+    <div class="detail-block" style="margin-top:1.5rem">
+      <h3>1. Ordered by what it costs</h3>
+      <p>Most bucket lists put the expensive things first, which makes them feel like rewards for a life you have not lived yet. This one runs the other way. Free is a full tier with 38 entries: watch the sun come up from somewhere high, ride an empty road before the town wakes, read a whole book in one sitting. Then under $25, $25 to $100, $100 to $500, $500 to $2,500, and finally the once-in-a-lifetime tier. You can start today and keep going for forty years.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>2. Sorted by how you want to feel</h3>
+      <p>Every entry is tagged with one of ten life areas: Alone, Together, Outside, Move, Make, Taste, Learn, Witness, Give, or Rest. Filtering to Move surfaces the ice skating, the fifty-mile ride, and the race longer than you think you can run. Filtering to Give surfaces the long table, the friend who has never seen the ocean, and the tradition people keep after you are gone. The tags are the difference between a to-do list and a life with range.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>3. The long table</h3>
+      <p>The entry I care most about is in the last tier: host the Thanksgiving dinner you wish existed, with real plates and people who would otherwise eat alone, then do it again at Christmas. It is the same idea as the rest of the list, just louder. A life list should end with other people at a table, not with a purchase.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>4. Tick it off, draw one, print it</h3>
+      <p>Checkboxes save to localStorage, so progress survives a refresh without an account or a server. The draw-one button pulls a random unfinished entry from whatever filter is active, which is the answer to decision fatigue at 9 p.m. on a Tuesday. The print stylesheet hides the toolbar, expands every filtered-out entry, starts each tier on its own page, and turns the whole thing into a real brochure you can fold and carry.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>5. Design and stack</h3>
+      <p>The page is a paper field guide inserted into the dossier: cream stock, a serif headline, mono labels, numbered entries, and a route line on the cover that runs from START to KEEP GOING to SOMEDAY. It is plain HTML, CSS, and JavaScript with no framework, no build step, and no dependencies beyond the fonts. Drop the folder on GitHub Pages and it works.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>Stack</h3>
+      <div class="detail-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span><span>Print CSS</span></div>
+    </div>
+  </template>
+
   <template id="detail-portfolio">
     <p class="detail-kicker">Project / Tools</p>
     <h2 class="detail-title">Luke Cha Portfolio Site</h2>
@@ -1203,7 +1272,7 @@
     <p class="detail-lede">This site is the most recent thing I spent real time on. I wanted one place that showed the work, let a recruiter jump straight into the real artifacts, and still felt like something you could play with for a minute before reading anything.</p>
 
     <div class="detail-metrics">
-      <div class="detail-metric"><strong>18</strong><span>Deep dives</span></div>
+      <div class="detail-metric"><strong>19</strong><span>Deep dives</span></div>
       <div class="detail-metric"><strong>0</strong><span>Build steps</span></div>
       <div class="detail-metric"><strong>10</strong><span>Spotlight keys</span></div>
       <div class="detail-metric"><strong>36</strong><span>Targets to unlock</span></div>
@@ -1213,7 +1282,7 @@
 
     <div class="detail-block" style="margin-top:1.5rem">
       <h3>1. The page itself</h3>
-      <p>The layout is a set of paper colored sections: hero, stats, logo wall, About, Education, Experience, Projects, Lab, and Life. Each experience and project card has a short version on the card and a full breakdown behind a View details button. The deep dives open in one dialog that reads from matching templates on the page, so the same modal works for all 18 cards.</p>
+      <p>The layout is a set of paper colored sections: hero, stats, logo wall, About, Education, Experience, Projects, Lab, and Life. Each experience and project card has a short version on the card and a full breakdown behind a View details button. The deep dives open in one dialog that reads from matching templates on the page, so the same modal works for all 19 cards.</p>
     </div>
 
     <div class="detail-block">

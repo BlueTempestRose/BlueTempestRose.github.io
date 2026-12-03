@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Whole Life List — Luke Cha</title>
+<meta name="description" content="A field guide to being alive: 161 things worth waking up for, ordered from free to once-in-a-lifetime.">
+<meta name="theme-color" content="#0c2b4e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="back-link" href="../index.html#projects">&#8592; Luke Cha</a>
+
+<div class="sheet">
+  <div class="sheet-edge" aria-hidden="true"></div>
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="cover-top">
+      <span class="mono">Luke Cha &middot; Personal Field Guide</span>
+      <span class="mono">Vol. 01 &middot; Dec 2026</span>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <p class="cover-kicker">A guide to being alive</p>
+        <h1 class="cover-title">The Whole<br><em>Life</em> List</h1>
+        <p class="cover-sub">
+          A reason to get up, ordered by price. Every entry is doable by one
+          person with an ordinary amount of money and an above-average amount of
+          nerve &mdash; starting at free, ending with the table everyone comes back to.
+        </p>
+      </div>
+
+      <div class="cover-art" aria-hidden="true">
+        <svg viewBox="0 0 220 300" role="presentation">
+          <path class="art-route" d="M24 276 C 62 250, 38 214, 74 192 S 150 168, 138 132 S 70 104, 96 74 S 186 52, 176 22" />
+          <circle class="art-dot" cx="24" cy="276" r="5"></circle>
+          <circle class="art-dot" cx="96" cy="74" r="5"></circle>
+          <circle class="art-dot art-dot-hollow" cx="176" cy="22" r="6"></circle>
+          <text class="art-label" x="34" y="290">START</text>
+          <text class="art-label" x="108" y="66">KEEP GOING</text>
+          <text class="art-label" x="150" y="16">SOMEDAY</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div><span class="mono">Entries</span><b data-total>161</b></div>
+      <div><span class="mono">Price range</span><b>$0 &rarr; once in a lifetime</b></div>
+      <div><span class="mono">Order</span><b>Cheapest first</b></div>
+      <div><span class="mono">Use</span><b>Tick them off</b></div>
+    </div>
+
+    <p class="cover-note">
+      <span class="stamp">START ANYWHERE</span>
+      Nothing here is a competition. The point is to have a next thing.
+    </p>
+  </header>
+
+  <!-- ============ START HERE ============ -->
+  <section class="start-here" aria-labelledby="startTitle">
+    <div class="start-head">
+      <p class="mono kicker">If you only do six</p>
+      <h2 id="startTitle">Start with these.</h2>
+      <p>No money, no permission, no perfect weekend required. Pick one before the week ends.</p>
+    </div>
+    <ol class="start-list">
+      <li><span class="start-num">01</span><span class="start-text">Watch the sun come up from somewhere high.</span><span class="start-price">$0</span></li>
+      <li><span class="start-num">02</span><span class="start-text">Ride an empty road before the town wakes up.</span><span class="start-price">$0</span></li>
+      <li><span class="start-num">03</span><span class="start-text">Read a whole book in one sitting.</span><span class="start-price">$0</span></li>
+      <li><span class="start-num">04</span><span class="start-text">Go ice skating and stay until your ankles hurt.</span><span class="start-price">$</span></li>
+      <li><span class="start-num">05</span><span class="start-text">Host the long table &mdash; a real Thanksgiving or Christmas for people who would otherwise be alone.</span><span class="start-price">$$$$$</span></li>
+      <li><span class="start-num">06</span><span class="start-text">Start a tradition people will still keep after you are gone.</span><span class="start-price">$$$$$</span></li>
+    </ol>
+  </section>
+
+  <!-- ============ TOOLBAR ============ -->
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-main">
+      <div class="tier-filters" role="group" aria-label="Filter by price">
+        <button class="chip is-active" data-tier="all" type="button">All</button>
+        <button class="chip" data-tier="0" type="button"><b>$0</b> Free</button>
+        <button class="chip" data-tier="1" type="button"><b>$</b> Under 25</button>
+        <button class="chip" data-tier="2" type="button"><b>$$</b> 25&ndash;100</button>
+        <button class="chip" data-tier="3" type="button"><b>$$$</b> 100&ndash;500</button>
+        <button class="chip" data-tier="4" type="button"><b>$$$$</b> 500&ndash;2.5k</button>
+        <button class="chip" data-tier="5" type="button"><b>$$$$$</b> 2.5k+</button>
+      </div>
+
+      <div class="progress-box" aria-live="polite">
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <span class="progress-label mono" id="progressLabel">0 / 161 lived</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn tool-btn-accent" id="drawBtn" type="button">Draw one</button>
+        <button class="tool-btn" id="printBtn" type="button">Print</button>
+      </div>
+    </div>
+
+    <div class="toolbar-sub">
+      <div class="cat-filters" role="group" aria-label="Filter by category">
+        <button class="cat-chip is-active" data-cat="all" type="button">Everything</button>
+        <button class="cat-chip" data-cat="alone" type="button">Alone</button>
+        <button class="cat-chip" data-cat="together" type="button">Together</button>
+        <button class="cat-chip" data-cat="outside" type="button">Outside</button>
+        <button class="cat-chip" data-cat="move" type="button">Move</button>
+        <button class="cat-chip" data-cat="make" type="button">Make</button>
+        <button class="cat-chip" data-cat="taste" type="button">Taste</button>
+        <button class="cat-chip" data-cat="learn" type="button">Learn</button>
+        <button class="cat-chip" data-cat="witness" type="button">Witness</button>
+        <button class="cat-chip" data-cat="give" type="button">Give</button>
+        <button class="cat-chip" data-cat="rest" type="button">Rest</button>
+      </div>
+
+      <label class="search-box">
+        <span class="visually-hidden">Search the list</span>
+        <input type="search" id="searchInput" placeholder="Search 161 things&hellip;" autocomplete="off">
+      </label>
+
+      <label class="done-toggle">
+        <input type="checkbox" id="hideDone">
+        <span>Hide done</span>
+      </label>
+    </div>
+  </div>
+
+  <p class="filter-status mono" id="filterStatus" aria-live="polite"></p>
+
+  <!-- ============ THE LIST ============ -->
+  <main id="list" class="list"></main>
+
+  <div class="empty-state" id="emptyState" hidden>
+    <p class="mono">Nothing matches.</p>
+    <p>Loosen a filter, or clear the search and start again.</p>
+    <button class="tool-btn" id="resetBtn" type="button">Reset filters</button>
+  </div>
+
+  <!-- ============ COLOPHON ============ -->
+  <footer class="colophon">
+    <div class="colophon-mark" aria-hidden="true">&#10022;</div>
+    <p class="colophon-line">
+      Compiled December 2026. One hundred and sixty-one entries, six price tiers,
+      ten ways to spend a life. Tick them off, print it, fold it, take it with you.
+    </p>
+    <p class="colophon-small mono">
+      Progress saves in this browser &middot; No account, no tracking, no server
+    </p>
+    <a class="colophon-link" href="../index.html#projects">&#8592; Back to the projects</a>
+  </footer>
+</div>
+
+<!-- ============ DRAW DIALOG ============ -->
+<dialog id="drawDialog" class="draw-dialog" aria-labelledby="drawTitle">
+  <div class="draw-head">
+    <span class="mono" id="drawKicker">DRAW ONE</span>
+    <button class="draw-close" id="drawClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="draw-body">
+    <span class="draw-tier" id="drawTier">$0</span>
+    <h2 id="drawTitle">Watch the sun come up</h2>
+    <p id="drawDesc"></p>
+    <p class="draw-meta mono" id="drawMeta"></p>
+  </div>
+  <div class="draw-actions">
+    <button class="tool-btn" id="drawAgain" type="button">Draw another</button>
+    <button class="tool-btn tool-btn-accent" id="drawDone" type="button">I did this</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
